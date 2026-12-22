@@ -27,6 +27,7 @@ fi
 
 # No --delete: the server also holds the /photography gallery and its own
 # .htaccess, which are not part of this build and must be left alone.
-rsync -avz --human-readable "$@" dist/ "${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH%/}/"
+# .deployignore lists files that stay in the repo but must never go live.
+rsync -avz --human-readable --exclude-from=.deployignore "$@" dist/ "${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH%/}/"
 
 echo "Deployed to https://merissahermanson.com"

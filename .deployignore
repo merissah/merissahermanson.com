@@ -1,0 +1,23 @@
+# Files kept in the repo but never uploaded to the live site.
+# Paths are relative to dist/ (rsync --exclude-from patterns).
+# These were removed from the live site in Nov 2022 (proprietary work).
+
+# Emptied on the server; the full text stays in the repo only.
+/static/strings/design/b2b-sensorly.json
+
+# Portfolio images withheld from the live site.
+/static/images/port-cal1.jpg
+/static/images/port-csepp*.jpg
+/static/images/port-cspire*.jpg
+/static/images/port-eat*.jpg
+/static/images/port-guardian*.jpg
+/static/images/port-si*.jpg
+/static/images/port-theorypicker*.jpg
+/static/images/sti-backwards.svg*
+/static/images/sti-flow2.svg*
+/static/images/Artboard 1.svg
+/static/images/me-screenshot 2.png
+
+# Editor / placeholder files.
+_notes/
+.gitkeep
