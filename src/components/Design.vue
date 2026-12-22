@@ -39,9 +39,9 @@
             <b-col>
               <h4>Product</h4>
               <p>{{ product }}</p>
-              <h4>Ship Date</h4>
+              <h4>Ship date</h4>
               <p v-html="date"></p>
-              <h4>My Role</h4>
+              <h4>My role</h4>
               <p>{{ role }}</p>
             </b-col>
           </b-row>

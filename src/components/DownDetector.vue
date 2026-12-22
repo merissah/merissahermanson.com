@@ -30,7 +30,7 @@
         </section>
         <section class="port-section" id="challenge">
           <b-container>
-            <h2>The Challenge</h2>
+            <h2>The challenge</h2>
             <p>After acquiring Downdetector Ookla wanted to improve the look and feel of the website. The initial goals were to give it a more professional look as well as improve the overall user experience. One of the most valuable aspects of Downdetector was it’s SEO ranking. When users searched for ‘Is Comcast down’ Downdetector would usually be the top result. Whatever we decided to do to improve the website could not negatively impact the SEO and ideally we would find ways to improve it. Being a free service, Downdetector recieved revenue from ads. This was also something that could not be negatively impacted from the redesign.</p>
             <ul>
               <li>Fully understand the business’s goals for the redesign</li>
@@ -71,7 +71,7 @@
         </section>
         <section class="port-section dark">
           <b-container>
-            <h2>My Role</h2>
+            <h2>My role</h2>
             <p>Starting in March 2019 I lead a redesign of the Downdetector website. I ran the various rounds of user interviews, and user testing, then used those insights throughout the process to inform my design. I worked very closely with the Project Manager, Software Engineers and the Branding Designer. Most decisions were made collectively by me and the Project Manager. </p>
           </b-container>
         </section>
@@ -81,15 +81,15 @@
             <p>First impression of the site was that it indeed lacked a professional look and feel. The logo took up a lot of vertical space and wasn’t in the traditional location users are used to. The home page didn’t give much of a description as to what the site was. Did users use the tiles to navigate to the status pages or did they search? The status pages were very busy. It was difficult to know where to look first. How easily were users able to figure out if there was a problem or not? What exactly did the graph represent? Was everything on the page really necessary? Other sections of the website like Companies or Problems seemed redundant, were they actually useful?</p>
             <p>Meeting with the original team helped answer a lot of questions I had after going through the website. Many of the redundant pages, choice of copy, or seemingly unneeded elements were there for SEO purposes. The website was built with Bootstrap by a developer and there wasn’t much time or attention put into design and branding. Their focus for improvement was focused on improving SEO, add revenue, and improving development infrastructure. </p>
             <p>Before working on any solutions it was important to fully understand what I was working with. I created a sitemap of the current website to keep track of the current information architecture and keep everyone on the same page</p>
-            <h5>Original Site User Flow</h5>
+            <h5>Original site user flow</h5>
             <b-img-lazy fluid src="/static/images/dd-flow1.svg" alt="Original website user flow"/>
           </b-container>
         </section>
         <section class="port-section" id="discovery">
           <b-container>
-            <h2>The Discovery</h2>
+            <h2>The discovery</h2>
             <p>Insights were gathered from four different user interviews and user analytic tools, Google Analytics, and Freshmarketer.</p>
-            <h3>User Testing</h3>
+            <h3>User testing</h3>
             <p>Users' first impressions of the site were that it looked busy and not very professional. Starting on the home page, most users said they would use the search to find the company they were looking for, but actually used the tiles.</p>
             <p>On the status page users usually looked at the graph first, then the map, then the comments at the bottom of the page. 3 out of 4 people missed the red banner at the top indicating that there was a problem. All users were able to figure out that there was a problem, however it usually took them a minute to figure it out.</p>
             <p>When reporting a problem some of the options were a bit confusing. Users also expressed wanting to select more than one problem at a time but they only had the option of selecting one.</p>
@@ -109,7 +109,7 @@
         </section>
         <section class="port-section white">
           <b-container>
-            <h2>Reframing the Problem</h2>
+            <h2>Reframing the problem</h2>
             <p>Since SEO was so important for this project the team decided to hire an SEO consultant. The consultant would both analyze the current site to make recommendations, as well as review any design changes we planned to make.</p>
             <p>To further ease concerns, it was decided that the new design would be implemented in a gradual, agile fashion. That way it would be easier to adjust the design if there were any unforeseen negative impacts on the site. </p>
             <b-row>
@@ -128,23 +128,23 @@
         </section>
         <section class="port-section" id="focus">
           <b-container>
-            <h2>Creating Focus</h2>
+            <h2>Creating focus</h2>
             <p>After going back over all of our research we decided to focus on four main areas for the redesign:</p>
             <ol>
               <li>
-                <h5>More Professional Look and Feel</h5>
+                <h5>More professional look and feel</h5>
                 <p>Improved branding and design would give users a more professional, high quality feel. </p>
               </li>
               <li>
-                <h5>Improving Clarity</h5>
+                <h5>Improving clarity</h5>
                 <p>Users weren’t able to determine if there was a problem quickly or with confidence. The lack of visual hierarchy and consistency made users work harder than necessary to find what they were looking for. </p>
               </li>
               <li>
-                <h5>Improve Mobile Experience</h5>
+                <h5>Improve mobile experience</h5>
                 <p>Element sizing, unnecessary scrolling, not being able to scroll down the page when viewing the map page, were some of the items that needed to be addressed to improve the mobile experience. </p>
               </li>
               <li>
-                <h5>Maintain or Improve SEO and Advertising</h5>
+                <h5>Maintain or improve SEO and advertising</h5>
                 <p>Everything we did had to be reviewed by our SEO consultant. Compromises or creative solutions might have to be implemented to make sure SEO and advertising weren’t negatively affected. </p>
               </li>
             </ol>
@@ -152,7 +152,7 @@
         </section>
         <section class="port-section white no-shadow" id="info">
           <b-container>
-            <h2>Information Architecture</h2>
+            <h2>Information architecture</h2>
             <p>The companies and problems sections on the main nav were created mainly for SEO. Not only did they get very little traffic our SEO consultant discovered they weren’t actually helping SEO all that much. The Top 10 section was created as potentially something interesting to do with the data, but again it didn’t get much traffic. The footer only had a few links, and was so far down the page rarely anyone would actually see it. </p>
             <p>The new organizational structure below did two main things:</p>
             <ol>
@@ -192,23 +192,23 @@
         </section>
         <section class="port-section white">
           <b-container>
-            <h2>Bringing it all Together</h2>
+            <h2>Bringing it all together</h2>
             <p>After many iterations, and more user feedback the team agreed on a final design. </p>
             <ol>
               <li>
-                <h5>More Professional Look and Feel</h5>
+                <h5>More professional look and feel</h5>
                 <p>Branding typography, color, and consistency were improved across all domains as well as Downdetector’s respective social media platforms. More consistent user patterns, like having the logo in the top left corner of the navigation bar, were implemented to provide a more consistent experience to what users expect from a professional site. Visual clutter was reduced as much as possible.</p>
               </li>
               <li>
-                <h5>Improving Clarity</h5>
+                <h5>Improving clarity</h5>
                 <p>Visual hierarchy, spacing, sizing, and typography were improved to draw the users eye to the most important information first. A descriptive title and subtitle were added to the home page to clarify what the site was and how it could benefit them. Messaging was added to the graph baseline, and other various graphs to better explain what they were. Problems, possible problems, and no problems labeling was made larger and more prominent. The graphs were also color coordinated to further communicate to users if their service was having problems or not.</p>
               </li>
               <li>
-                <h5>Improve Mobile Experience</h5>
+                <h5>Improve mobile experience</h5>
                 <p>The navigation bar was fixed to the top so users wouldn’t have to scroll all the way back up to search or navigate to a new page. Search was taken out of the hamburger menu and made more accessible to users. Scrolling issues were addressed, spacing and sizing was improved.    </p>
               </li>
               <li>
-                <h5>Maintain or Improve SEO and Advertising</h5>
+                <h5>Maintain or improve SEO and advertising</h5>
                 <p>Some design compromises were made to ensure SEO was not impacted. The company descriptions on the page had to stay even though they provided no real benefit to the user. Instead they were made smaller, lighter, and condensed so the long descriptions didn’t get in the way of the important content. </p>
               </li>
             </ol>
@@ -246,7 +246,7 @@
         </section>
         <section class="port-section" id="results">
           <b-container>
-            <h2>The Results</h2>
+            <h2>The results</h2>
             <p>Due to SEO concerns, and a previously bad redesign experience with another designer in the team’s past, they wanted to take it slow. The redesign was developed in steps over about a 5 month period. The branding was implemented first along with the header and footer, then the color scheme and button style, then certain graph types, etc. </p>
             <p>SEO and Ad revenue were not negatively impacted, in fact both were improved. We received a lot of positive feedback on the look and feel from users. Smaller improvements to the site are ongoing. </p>
             <h5 class="quotes">“This is really nice looking. I like this. Everything is easier to look at”.</h5>
@@ -255,11 +255,11 @@
             <b-row>
               <b-col>
                 <div class="large-numbers">+91%</div>
-                <h5>Problem Reporting</h5>
+                <h5>Problem reporting</h5>
               </b-col>
               <b-col>
                 <div class="large-numbers">+20%</div>
-                <h5>New Users</h5>
+                <h5>New users</h5>
               </b-col>
               <b-col>
                 <div class="large-numbers">+25%</div>

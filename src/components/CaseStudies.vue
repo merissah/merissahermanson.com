@@ -2,7 +2,7 @@
   <div class="study-page">
     <vue-headful
       image="/static/images/home.png"
-      title="Enterprise Case Studies | Merissa Hermanson"
+      title="Enterprise case studies | Merissa Hermanson"
     />
     <nav-bar />
       <div class=" jumbotron port-bkg">
@@ -18,7 +18,7 @@
       <article >
         <section class="port-section dark">
           <b-container>
-            <h2>Enterprise Case Studies</h2>
+            <h2>Enterprise case studies</h2>
             <p>Due to the proprietary nature of enterprise products, case studies can only be shared upon request.</p>
           </b-container>
         </section>

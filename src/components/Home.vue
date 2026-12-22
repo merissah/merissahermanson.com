@@ -23,7 +23,7 @@
             <b-img fluid src="/static/images/computer.png" alt="computer" data-rjs="2"/>
             <div class="screen">
               <h3 id="text-first">A digital design is like. . .</h3>
-              <div id="learnMore" v-on:click="buttonScroll" class="btn btn-primary inverse">Learn More</div>
+              <div id="learnMore" v-on:click="buttonScroll" class="btn btn-primary inverse">Learn more</div>
             </div>
           </div>
         </div>
@@ -116,27 +116,27 @@
     </section>
     <section id="about">
       <b-container class="container blue">
-        <h2>A little <strong>ABOUT</strong> me</h2>
+        <h2>About me</h2>
         <p>I’m a Senior Manager of Product Design with 16+ years of experience in enterprise software, AI experiences, and design systems. I lead and grow design teams, partnering with Product, Engineering, and Research to turn ambiguous customer problems into clear, scalable experiences. My background as a hands-on designer keeps me close to the craft: I know what great design takes, and I help my teams get there.</p>
         <b-row>
           <b-col md="4">
               <b-img-lazy fluid src="/static/images/about-leadership.svg" alt=""/>
             <div class="title">
-              <h3>DESIGN LEADERSHIP</h3>
+              <h3>Design leadership</h3>
               <p>Great products come from great teams. I build trust through clear expectations, coaching, and candid feedback, helping designers grow while aligning Product, Engineering, and Research around a shared vision of the customer experience.</p>
             </div>
           </b-col>
           <b-col md="4">
               <b-img-lazy fluid src="/static/images/about-ai.svg" alt=""/>
             <div class="title">
-              <h3>AI-ASSISTED DESIGN</h3>
+              <h3>AI-assisted design</h3>
               <p>AI is changing how products are made. I lean into it to find the most effective ways to work faster, collaborate more closely with Engineering, smooth the hand-off from design to code, and raise the quality of every design.</p>
             </div>
           </b-col>
           <b-col md="4">
               <b-img-lazy fluid src="/static/images/about-research.svg" alt=""/>
             <div class="title">
-              <h3>DATA-DRIVEN DESIGN</h3>
+              <h3>Data-driven design</h3>
               <p>Even in the age of AI, designers are still solving problems for people. Data is always better than guessing. Testing designs with real users shows how well they solve the problem, and iterating on what we learn leads to the best solutions.</p>
             </div>
           </b-col>
@@ -145,10 +145,10 @@
     </section>
     <section id="portfolio">
       <b-container>
-        <h2>My <strong>PORTFOLIO</strong></h2>
+        <h2>Portfolio</h2>
           <b-row class="portfolio-section" id="case-studies">
             <b-col sm="12">
-              <h3>Case Studies</h3>
+              <h3>Case studies</h3>
               <hr />
             </b-col>
             <img-feed img-category="study"></img-feed>
@@ -161,7 +161,7 @@
             <img-feed img-category="design"></img-feed>
           </b-row>
         <div class="portfolio-section" id="other-works">
-          <h3>Other Works</h3>
+          <h3>Other work</h3>
           <hr />
           <b-row class="icons">
             <b-col md="6">
@@ -173,7 +173,7 @@
                       </g>
                   </g>
               </svg>
-                <h3>PAINTING</h3>
+                <h3>Painting</h3>
               </a>
             </b-col>
             <b-col md="6">
@@ -183,7 +183,7 @@
                       <path d="M98.7825476,42.9998469 L103.808,51.576 L137.582577,51.5761847 C142.173239,51.5761847 145.747099,55.6007776 145.87554,60.3891723 L145.87554,60.3891723 L145.879115,60.6559593 L145.879115,122.5778 C145.879115,127.493152 142.251965,131.717683 137.582577,131.717683 L137.582577,131.717683 L38.1775769,131.717683 C33.3917707,131.717683 28.9998846,127.346035 28.9998846,122.5778 L28.9998846,122.5778 L28.9998846,60.6559593 C28.9998846,55.8959582 33.3833342,51.5761847 38.1775769,51.5761847 L38.1775769,51.5761847 L71.999,51.576 L76.5466922,42.9998469 L98.7825476,42.9998469 Z M97.636,44.999 L77.749,44.999 L73.2026924,53.5761847 L38.1775769,53.5761847 C34.4814058,53.5761847 30.9998846,57.0071316 30.9998846,60.6559593 L30.9998846,60.6559593 L30.9998846,122.5778 C30.9998846,126.239393 34.4942775,129.717683 38.1775769,129.717683 L38.1775769,129.717683 L137.582577,129.717683 C141.073956,129.717683 143.879115,126.450523 143.879115,122.5778 L143.879115,122.5778 L143.879115,60.6559593 C143.879115,56.7975083 141.085371,53.5761847 137.582577,53.5761847 L137.582577,53.5761847 L102.662222,53.5761847 L97.636,44.999 Z M85.4210769,66.7559668 C98.1699321,66.7559668 108.507038,77.0457638 108.507038,89.7411574 C108.507038,102.436551 98.1699321,112.726348 85.4210769,112.726348 C72.6722217,112.726348 62.3351154,102.436551 62.3351154,89.7411574 C62.3351154,77.0457638 72.6722217,66.7559668 85.4210769,66.7559668 Z M85.4210769,68.8909668 C73.8491629,68.8909668 64.4701154,78.2270896 64.4701154,89.7411574 C64.4701154,101.255225 73.8491629,110.591348 85.4210769,110.591348 C96.992991,110.591348 106.372038,101.255225 106.372038,89.7411574 C106.372038,78.2270896 96.992991,68.8909668 85.4210769,68.8909668 Z" id="Combined-Shape"></path>
                   </g>
                 </svg>
-              <h3>PHOTOGRAPHY</h3>
+              <h3>Photography</h3>
               </a>
             </b-col>
           </b-row>
@@ -192,7 +192,7 @@
     </section>
     <section id="reading">
       <div class="container">
-        <h2>Reading List</h2>
+        <h2>Reading list</h2>
         <p>Some of my favorite books.</p>
         <ul class="row">
           <template v-for="read in reads">
@@ -205,11 +205,11 @@
     </section>
     <section id="contact">
       <div class="container">
-        <h2><strong>CONTACT</strong></h2>
+        <h2>Contact</h2>
         <p>Whether you're growing a design team or want to talk about design leadership, I'd be glad to connect.</p>
         <div class="contact-actions">
           <a class="btn btn-primary inverse btn-lg" href="https://www.linkedin.com/in/merissa-hermanson-8758588b/" target="_blank" rel="noopener">Connect on LinkedIn</a>
-          <a class="btn btn-secondary inverse btn-lg" href="mailto:merissa.hermanson@gmail.com">Email Me</a>
+          <a class="btn btn-secondary inverse btn-lg" href="mailto:merissa.hermanson@gmail.com">Email me</a>
         </div>
       </div>
     </section>

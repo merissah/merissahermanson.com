@@ -1,18 +1,22 @@
 <template>
   <b-navbar toggleable="lg" type="light" id="navbar" fixed="top" class="navbar-default">
       <b-navbar-brand>
-        <a href="/">
-          <b-img fluid src="/static/images/logo.svg" alt="Merissa Hermanson Design"/>
+        <a href="/" class="logo" aria-label="Merissa Hermanson, Design Leader, home">
+          <img class="logo-mark" src="/static/images/logo-mark.svg" alt="" />
+          <span class="logo-text">
+            <span class="logo-name">Merissa Hermanson</span>
+            <span class="logo-role">Design Leader</span>
+          </span>
         </a>
       </b-navbar-brand>
       <b-navbar-toggle target="navbar-toggle-collapse"></b-navbar-toggle>
       <b-collapse is-nav id="navbar-toggle-collapse">
        <b-navbar-nav class="ml-auto">
-          <b-nav-item id="startLink" v-on:click="scroll('#start')" href="/#start">START</b-nav-item>
-          <b-nav-item id="aboutLink" v-on:click="scroll('#about')" href="/#about">ABOUT</b-nav-item>
-          <b-nav-item id="portfolioLink" v-on:click="scroll('#portfolio')" href="/#portfolio">PORTFOLIO</b-nav-item>
-          <b-nav-item id="readsLink" v-on:click="scroll('#reading')" href="/#reading">READING</b-nav-item>
-          <b-nav-item id="contactLink" v-on:click="scroll('#contact')" href="/#contact">CONTACT</b-nav-item>
+          <b-nav-item id="startLink" v-on:click="scroll('#start')" href="/#start">Start</b-nav-item>
+          <b-nav-item id="aboutLink" v-on:click="scroll('#about')" href="/#about">About</b-nav-item>
+          <b-nav-item id="portfolioLink" v-on:click="scroll('#portfolio')" href="/#portfolio">Portfolio</b-nav-item>
+          <b-nav-item id="readsLink" v-on:click="scroll('#reading')" href="/#reading">Reading</b-nav-item>
+          <b-nav-item id="contactLink" v-on:click="scroll('#contact')" href="/#contact">Contact</b-nav-item>
         </b-navbar-nav>
       </b-collapse>
   </b-navbar>
@@ -55,10 +59,47 @@ export default {
     }
     .navbar-brand {
       padding: 5px 15px;
+    }
+  }
 
-      img {
-        height:60px;
-      }
+  /* Text logo: two lines, 60px tall, same space the old logo image used */
+  .logo {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Quicksand', sans-serif;
+    color: #1f2a33;
+    white-space: nowrap;
+    text-decoration: none;
+
+    &:hover {
+      color: #1f2a33;
+      text-decoration: none;
+    }
+    .logo-mark {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .logo-name {
+      font-weight: 400;
+      font-size: 27px;
+      line-height: 1;
+    }
+    .logo-role {
+      font-weight: 400;
+      font-size: 13px;
+      letter-spacing: 5px;
+      line-height: 1;
+      color: #4a5763;
+      margin-top: 7px;
+      padding-left: 2px;
     }
   }
 
@@ -72,7 +113,20 @@ export default {
     #navbar .navbar-brand {
       padding-right:0;
       margin-right:0;
-      width:200px;
+    }
+    .logo {
+      gap: 9px;
+    }
+    .logo .logo-mark {
+      width: 38px;
+      height: 38px;
+    }
+    .logo .logo-name {
+      font-size: 21px;
+    }
+    .logo .logo-role {
+      font-size: 11px;
+      letter-spacing: 3.5px;
     }
     #navbar.navbar-default li a {
         padding:20px 15px;
@@ -86,3 +140,4 @@ export default {
   }
 
 </style>
+

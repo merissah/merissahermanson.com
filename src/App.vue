@@ -16,7 +16,7 @@ export default {
 #app {
   font-family: 'Quicksand', sans-serif;
   font-weight: 500;
-  color: #5E5E5E;
+  color: #4a5763;
   position: relative;
   overflow-x: hidden;
 }
