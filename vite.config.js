@@ -14,6 +14,8 @@ const copyStaticDir = () => ({
   apply: 'build',
   closeBundle () {
     cpSync(`${root}static`, `${root}dist/static`, { recursive: true })
+    // Some browsers and bookmark tools ask for /favicon.ico directly.
+    cpSync(`${root}static/images/favicon/favicon.ico`, `${root}dist/favicon.ico`)
   }
 })
 
