@@ -3,15 +3,15 @@
     <vue-headful
       image="/static/images/home.png"
       title="Merissa Hermanson Portfolio"
-      description="I’m a Product Designer specializing in complex enterprise solutions and data visualization. I have 10+ years of experience in design and 5+ years balancing product, development, and user centered goals for enterprise products."
+      description="I’m a Senior Manager of Product Design with 16+ years of experience in enterprise software, AI experiences, and design systems. I lead and grow design teams that turn ambiguous customer problems into clear, scalable experiences."
     />
     <nav-bar />
     <section class="jumbotron start" id="start">
       <div id="table"></div>
       <div class="container">
         <div class="text-container">
-          <h1>Merissa Hermanson's Studio</h1>
-          <h2>Where beautiful user interfaces are created.</h2>
+          <h1>Merissa Hermanson</h1>
+          <h2>Design Leader - building teams that build great products</h2>
         </div>
         <ul id="clock" class="hidden-xs">
           <li id="sec"></li>
@@ -117,27 +117,27 @@
     <section id="about">
       <b-container class="container blue">
         <h2>A little <strong>ABOUT</strong> me</h2>
-        <p>I’m a Product Designer specializing in complex enterprise solutions and data visualization. I have 10+ years of experience in design and 5+ years balancing product, development, and user centered goals for mostly enterprise products. In collaboration with Project Managers, and Engineers I’m involved in every aspect of the product development process, from brainstorming, user research, product strategy, to tweaking pixels right before launch.</p>
+        <p>I’m a Senior Manager of Product Design with 16+ years of experience in enterprise software, AI experiences, and design systems. I lead and grow design teams, partnering with Product, Engineering, and Research to turn ambiguous customer problems into clear, scalable experiences. My background as a hands-on designer keeps me close to the craft: I know what great design takes, and I help my teams get there.</p>
         <b-row>
           <b-col md="4">
-              <b-img-lazy fluid src="/static/images/about-research.svg" alt="Start and end HTML tags"/>
+              <b-img-lazy fluid src="/static/images/about-leadership.svg" alt=""/>
             <div class="title">
-              <h3>USER RESEARCH</h3>
-              <p>Data is always better than guessing. Users can be unpredictable and don't always do what they say they do. Filling knowledge gaps with data instead of assumptions forms a solid foundation for solving the right people problems.</p>
+              <h3>DESIGN LEADERSHIP</h3>
+              <p>Great products come from great teams. I build trust through clear expectations, coaching, and candid feedback, helping designers grow while aligning Product, Engineering, and Research around a shared vision of the customer experience.</p>
             </div>
           </b-col>
           <b-col md="4">
-              <b-img-lazy fluid src="/static/images/about-ui.svg" alt="Computer Icon"/>
+              <b-img-lazy fluid src="/static/images/about-ai.svg" alt=""/>
             <div class="title">
-              <h3>USER EXPERIENCE</h3>
-              <p>Creating a great user experience is about solving people problems. I enhance people’s satisfaction with a product by refining the usability, accessibility, and pleasure given in the interaction between a person and a product.</p>
+              <h3>AI-ASSISTED DESIGN</h3>
+              <p>AI is changing how products are made. I lean into it to find the most effective ways to work faster, collaborate more closely with Engineering, smooth the hand-off from design to code, and raise the quality of every design.</p>
             </div>
           </b-col>
           <b-col md="4">
-              <b-img-lazy fluid src="/static/images/about-graphic.svg" alt="Image Icon"/>
+              <b-img-lazy fluid src="/static/images/about-research.svg" alt=""/>
             <div class="title">
-              <h3>VISUAL DESIGN</h3>
-              <p>I design beautiful things that communicate effectively in order to achieve optimal results. Aesthetic products appear easier to use, have a higher probability of being used, are more effective at forming positive attitudes.</p>
+              <h3>DATA-DRIVEN DESIGN</h3>
+              <p>Even in the age of AI, designers are still solving problems for people. Data is always better than guessing. Testing designs with real users shows how well they solve the problem, and iterating on what we learn leads to the best solutions.</p>
             </div>
           </b-col>
         </b-row>
@@ -221,18 +221,6 @@
         </div>
       </b-container>
     </section>
-    <section id="tools">
-      <div class="container">
-        <h2>Some <strong>TOOLS</strong> I use</h2>
-        <ul class="row">
-          <template v-for="tool in tools">
-            <li class="col-md-3 col-sm-6 col tool-container">
-              <b-img-lazy fluid v-bind:src="tool.img"/>
-            </li>
-          </template>
-        </ul>
-      </div>
-    </section>
     <section id="reading">
       <div class="container">
         <h2>Reading List</h2>
@@ -270,34 +258,18 @@ import MainFooter from './MainFooter'
     resource: 'Home',
     data() {
       return {
-        tools: [
-          {img: '/static/images/tools_ps.svg'},
-          {img: '/static/images/tools_css.svg'},
-          {img: '/static/images/tools_jquery.svg'},
-          {img: '/static/images/tools_sublime.svg'},
-          {img: '/static/images/tools_invision.svg'},
-          {img: '/static/images/tools_sketch.svg'},
-          {img: '/static/images/tools_bootstrap.svg'},
-          {img: '/static/images/tools_html.svg'},
-          {img: '/static/images/tools_illustrator.svg'},
-          {img: '/static/images/tools_github.svg'},
-          {img: '/static/images/tools_js.svg'},
-          {img: '/static/images/tools_sass.svg'},
-          {img: '/static/images/tools_vue.svg'},
-          {img: '/static/images/tools_xd.svg'},
-          {img: '/static/images/tools_google.svg'},
-          {img: '/static/images/tools_fresh.svg'}
-        ],
         reads: [
           {img: '/static/images/read-manager.jpg'},
+          {img: '/static/images/read-leaders-eat-last.jpg'},
+          {img: '/static/images/read-dare-to-lead.jpg'},
+          {img: '/static/images/read-multipliers.jpg'},
+          {img: '/static/images/read-learning-to-lead.jpg'},
           {img: '/static/images/read-culture-code.jpg'},
-          {img: '/static/images/read-friends.jpg'},
+          {img: '/static/images/read-team-one.jpg'},
           {img: '/static/images/read-100.jpg'},
           {img: '/static/images/read-design.jpg'},
           {img: '/static/images/read-think.jpg'},
-          {img: '/static/images/read-team-one.jpg'},
           {img: '/static/images/read-lean.jpg'},
-          {img: '/static/images/read-blink.jpg'},
           {img: '/static/images/read-interviewing.jpg'}
         ]
       }
@@ -544,34 +516,10 @@ import MainFooter from './MainFooter'
     padding-bottom: 50px;
   }
 }
-  /*tools*/
-#tools {
-  padding: 30px 0;
-  margin-bottom:20px;
-  background-color: #edf2f7;
-
-  ul {
-    padding:0;
-    margin-top:25px;
-
-    li {
-      list-style: none;
-      display: inline-block;
-      padding:20px;
-      text-align: center;
-
-      img {
-        max-width: 160px;
-        text-align: center;
-        line-height: 150px;
-        height:130px;
-      }
-    }
-  }
-}
 #reading {
   padding: 30px 0;
   margin-bottom:0;
+  background-color: #edf2f7;
 
   ul {
     padding:0;
