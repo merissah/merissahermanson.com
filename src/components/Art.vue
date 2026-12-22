@@ -30,7 +30,7 @@
   </div>
 </template>
 <script>
-import simpleLightbox from '../plugins/resource/simplelightbox.js'
+import '../plugins/resource/simplelightbox.js'
 
 import NavBar from './NavBar'
 import MainFooter from './MainFooter'

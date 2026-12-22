@@ -1,22 +1,31 @@
 # merissahermanson.com
 
-> Portfolio Website
+> Portfolio Website — Vue 2.7, built with Vite.
 
-## Build Setup
+## Setup
 
-``` bash
-# install dependencies
+Requires Node 20 or newer.
+
+```bash
 npm install
-
-# serve with hot reload at localhost:8080
-npm run dev
-
-# build for production with minification
-npm run build
-
-# build for production and view the bundle analyzer report
-npm run build --report
 ```
 
-For a detailed explanation on how things work, check out the [guide](http://vuejs-templates.github.io/webpack/) and [docs for vue-loader](http://vuejs.github.io/vue-loader).
-# merissahermanson.com
+## Develop
+
+```bash
+npm run dev       # dev server with hot reload at http://localhost:8080
+npm run build     # production build into dist/
+npm run preview   # serve the dist/ build locally at http://localhost:8080
+npm run lint      # check src/ with ESLint
+```
+
+Images, videos and JSON strings live in `static/` and are served at `/static/...`;
+the build copies them into `dist/static`.
+
+## Deploy (DreamHost)
+
+1. Copy `.env.deploy.example` to `.env.deploy` and fill in your DreamHost SSH user, host and site path.
+2. Set up an SSH key once: `ssh-copy-id USER@HOST`.
+3. `./deploy.sh --dry-run` to preview, then `npm run deploy` to build and upload.
+
+The deploy never deletes files on the server, so the `/photography` gallery is left alone.
