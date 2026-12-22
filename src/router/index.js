@@ -2,7 +2,6 @@ import Vue from 'vue'
 import Router from 'vue-router'
 import Home from '@/components/Home'
 import Art from '@/components/Art'
-import Animations from '@/components/Animations'
 import Design from '@/components/Design'
 import CaseStudies from '@/components/CaseStudies'
 import DownDetector from '@/components/DownDetector'
@@ -17,7 +16,6 @@ export default new Router({
     { path: '/', name: 'home', component: Home },
     { path: '/index', name: 'index', component: Home },
     { path: '/paintings', name: 'art', component: Art },
-    { path: '/animations', name: 'animations', component: Animations },
     { path: '/study/CaseStudies', name: 'case-studies', component: CaseStudies, props: true },
     { path: '/study/downDetector', name: 'down-detector', component: DownDetector, props: true },
     { path: '/design/:post', name: 'design', component: Design, props: true }

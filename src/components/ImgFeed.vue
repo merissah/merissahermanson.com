@@ -27,6 +27,8 @@
 </template>
 
 <script>
+import '../plugins/resource/simplelightbox.js'
+
 export default {
   name: 'img-feed',
   resource: 'ImgFeed',
@@ -41,7 +43,17 @@ export default {
     this.$getResource(this.imgCategory)
       .then(images => {
         this.images = images
+        // The lightbox has to attach after the images are on the page,
+        // otherwise clicking a painting opens the raw image file instead.
+        if (this.art) {
+          this.$nextTick(() => {
+            this.lightbox = $(this.$el).find('a').simpleLightbox()
+          })
+        }
       })
+  },
+  beforeDestroy() {
+    if (this.lightbox) this.lightbox.destroy()
   },
   methods: { 
            scrollToTop() {

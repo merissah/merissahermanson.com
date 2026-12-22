@@ -3,18 +3,13 @@
     <div class="container">
       <ul class="social-media">
         <li>
-          <a href="https://www.linkedin.com/in/merissa-hermanson-8758588b/" target="_blank">
-            <b-img fluid src="/static/images/sm_linkedin.svg" alt="Linkedin"/>
+          <a href="https://www.linkedin.com/in/merissa-hermanson-8758588b/" target="_blank" rel="noopener">
+            <b-img fluid src="/static/images/sm_linkedin.svg" alt="LinkedIn"/>
           </a>
         </li>
         <li>
-          <a href="https://github.com/MerissaHermanson" target="_blank">
-            <b-img fluid src="/static/images/sm_github.svg" alt="Twitter"/>
-          </a>
-        </li>
-        <li>
-          <a href="https://www.facebook.com/merissa.wisehermanson" target="_blank">
-            <b-img fluid src="/static/images/sm_fb.svg" alt="Facebook"/>
+          <a href="https://github.com/MerissaHermanson" target="_blank" rel="noopener">
+            <b-img fluid src="/static/images/sm_github.svg" alt="GitHub"/>
           </a>
         </li>
       </ul>

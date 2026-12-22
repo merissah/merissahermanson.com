@@ -2,6 +2,7 @@
   <div class="study-page">
     <vue-headful
       image="/static/images/home.png"
+      title="Downdetector Case Study | Merissa Hermanson"
     />
     <nav-bar />
       <div class="jumbotron port-bkg"">

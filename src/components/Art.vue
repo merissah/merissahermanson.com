@@ -1,5 +1,6 @@
 <template>
   <div class="art-page">
+    <vue-headful title="Paintings | Merissa Hermanson" />
     <nav-bar />
       <div class="jumbotron painting-bkg">
       </div>
@@ -30,8 +31,6 @@
   </div>
 </template>
 <script>
-import '../plugins/resource/simplelightbox.js'
-
 import NavBar from './NavBar'
 import MainFooter from './MainFooter'
 import ImgFeed from './ImgFeed'
@@ -42,12 +41,6 @@ import ImgFeed from './ImgFeed'
     components: { NavBar, ImgFeed, MainFooter},
     props: { 
       post: String
-    },
-    mounted(){
-
-    $(function(){
-        var $gallery = $('.art a').simpleLightbox();  
-      });
     }
   }
 </script>

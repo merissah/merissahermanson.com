@@ -35,7 +35,9 @@ export default {
     z-index:1000;
 
     &.navbar-default {
-      background-color: rgba(255, 255, 255, 0.7);
+      background-color: rgba(255, 255, 255, 0.92);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
       border: 1px solid transparent;
       border-color: #cfd6e0;
 

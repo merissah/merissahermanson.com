@@ -21,19 +21,27 @@ export default defineConfig({
   plugins: [vue(), copyStaticDir()],
   publicDir: false,
   resolve: {
-    alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url)),
+    // Exact-match (regex) aliases, so a replacement that starts with the
+    // package name is not matched again.
+    alias: [
+      { find: '@', replacement: fileURLToPath(new URL('./src', import.meta.url)) },
       // main.js mounts the app with a template string, which needs the
       // full (compiler-included) build of Vue.
-      vue: 'vue/dist/vue.esm.js',
+      { find: /^vue$/, replacement: 'vue/dist/vue.esm.js' },
       // Its package.json "module" entry points at a file it never shipped;
       // use the prebuilt bundle (includes GSAP 1.x + ScrollMagic globals).
-      'ks-vue-scrollmagic': 'ks-vue-scrollmagic/dist/ks-vue-scrollmagic.common.js'
-    },
+      { find: /^ks-vue-scrollmagic$/, replacement: 'ks-vue-scrollmagic/dist/ks-vue-scrollmagic.common.js' }
+    ],
     // Components are imported without the .vue extension.
     extensions: ['.mjs', '.js', '.json', '.vue']
   },
+  // Only the site's own page is an entry point; the PHP photography gallery
+  // (and its hundreds of cached .html files) is not part of this app.
+  optimizeDeps: {
+    entries: ['index.html']
+  },
   server: {
-    port: 8080
+    port: 8080,
+    watch: { ignored: ['**/photography/**', '**/dist/**'] }
   }
 })

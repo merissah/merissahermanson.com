@@ -2,7 +2,7 @@
   <div class="design-page" :id="post">
     <vue-headful
       image="/static/images/home.png"
-      :title="'Merissa Hermanson - ' + title"
+      :title="title + ' | Merissa Hermanson'"
     />
     <nav-bar />
       <div class="jumbotron port-bkg" :style="getBgImg(image)">
