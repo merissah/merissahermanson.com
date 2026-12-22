@@ -15,3 +15,18 @@ yarn-error.log*
 
 # Deploy settings (server login details)
 .env.deploy
+
+# Withheld from the public repo and the live site (proprietary work).
+# Kept locally only; deploy.sh also skips them via .deployignore.
+/static/strings/design/b2b-sensorly.json
+/static/images/port-cal1.jpg
+/static/images/port-csepp*.jpg
+/static/images/port-cspire*.jpg
+/static/images/port-eat*.jpg
+/static/images/port-guardian*.jpg
+/static/images/port-si*.jpg
+/static/images/port-theorypicker*.jpg
+/static/images/sti-backwards.svg alias
+/static/images/sti-flow2.svg alias
+/static/images/Artboard 1.svg
+/static/images/me-screenshot 2.png
