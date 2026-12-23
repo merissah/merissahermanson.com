@@ -1,10 +1,10 @@
 <template>
-  <div class="study-page">
+  <div class="study-page page-dark">
     <vue-headful
       image="/static/images/home.png"
       title="Enterprise case studies | Merissa Hermanson"
     />
-    <nav-bar />
+    <nav-bar dark />
       <div class=" jumbotron port-bkg">
         <ul class="nav-buttons">
           <li>
@@ -53,7 +53,7 @@
           </b-container>
         </section>
       </article>
-    <main-footer />
+    <main-footer dark />
   </div>
 </template>
 <script>
@@ -63,7 +63,10 @@ import VideoTemp from './VideoTemp'
 export default {
   name: 'caseStudies',
   resource: 'caseStudies',
-  components: { NavBar, MainFooter, VideoTemp}
+  components: { NavBar, MainFooter, VideoTemp},
+  mounted () {
+    this.$revealAll('.port-section h2, .port-section h3, .port-section h4, .port-section h5, .port-section p, .port-section li, .port-section img, .port-section video, .port-section .btn, .large-numbers')
+  },
 }
 </script>
 <style lang="scss" scoped>
@@ -187,7 +190,7 @@ export default {
   }
 
   .large-numbers {
-    color: #5691B6;
+    color: #7A6AEE;
     font-weight: bold;
     font-size: 2.5rem;
   }

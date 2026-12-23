@@ -1,12 +1,13 @@
 // Type and color system
-// One font family (Quicksand, loaded in index.html), sentence-case headings,
+// Inter for text, JetBrains Mono for small labels (both loaded in index.html),
+// sentence-case headings,
 // and a small palette. Use these instead of new one-off values.
-$font: 'Quicksand', sans-serif;
+$font: 'Inter', -apple-system, sans-serif;
 $text-heading: #1f2a33;
 $text-body: #4a5763;
 $text-muted: #798a99;
-$accent: #5691B6;
-$accent-hover: #3f7499;
+$accent: #7A6AEE;
+$accent-hover: #5e4fd4;
 $bg-alt: #edf2f7;
 $bg-tile: #d7e4f3;
 $border: #cfd6e0;
@@ -402,68 +403,6 @@ hr {
 
 .btn {
   margin:5px;
-}
-
-.btn-default {
-  -webkit-transition: all 0.5s ease-in-out;
-  -moz-transition: all 0.5s ease-in-out;
-  -o-transition: all 0.5s ease-in-out;
-  -ms-transition: all 0.5s ease-in-out;
-  transition: all 0.5s ease-in-out;
-  background-color: transparent;
-  border: 1px solid $accent;
-  color: $accent;
-}
-.btn-default:hover {
-  background-color: $accent;
-  color: #fff;
-  border: 1px solid $accent;
-}
-
-.btn-primary {
-  -webkit-transition: all 0.5s ease-in-out;
-  -moz-transition: all 0.5s ease-in-out;
-  -o-transition: all 0.5s ease-in-out;
-  -ms-transition: all 0.5s ease-in-out;
-  transition: all 0.5s ease-in-out;
-  background-color: $accent;
-  border: 1px solid $accent;
-  color: #fff;
-}
-.btn-primary:hover {
-  background-color: $accent-hover;
-  border-color:$accent-hover;
-}
-
-.btn-primary.inverse {
-  -webkit-transition: all 0.5s ease-in-out;
-  -moz-transition: all 0.5s ease-in-out;
-  -o-transition: all 0.5s ease-in-out;
-  -ms-transition: all 0.5s ease-in-out;
-  transition: all 0.5s ease-in-out;
-  background-color: white;
-  color: $accent;
-}
-.btn-primary.inverse:hover {
-  background-color: #FFF;
-  border-color: #FFF;
-  color: $accent-hover;
-}
-
-.btn-secondary.inverse {
-  -webkit-transition: all 0.5s ease-in-out;
-  -moz-transition: all 0.5s ease-in-out;
-  -o-transition: all 0.5s ease-in-out;
-  -ms-transition: all 0.5s ease-in-out;
-  transition: all 0.5s ease-in-out;
-  background-color: transparent;
-  border: 1px solid white;
-  color: #FFF;
-}
-.btn-secondary.inverse:hover {
-  background-color: #FFF;
-  border-color: #FFF;
-  color: $accent-hover;
 }
 
 /* Lightbox */
@@ -1468,4 +1407,313 @@ opacity: 1;
   -webkit-animation-name: fadeIn;
           animation-name: fadeIn;
       visibility:visible !important;
+}
+
+// Type style: Inter for text, JetBrains Mono for small labels.
+// Scoped under html so it wins over component and older rules.
+$font-inter: 'Inter', -apple-system, sans-serif;
+$font-mono: 'JetBrains Mono', ui-monospace, monospace;
+html {
+  #app, body, .btn {
+    font-family: $font-inter;
+  }
+  #app {
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: $font-inter;
+  }
+  // Hero name: heavy and tight
+  #start h1 {
+    font-weight: 800;
+    letter-spacing: -0.035em;
+  }
+  #start h2 {
+    font-weight: 400;
+    letter-spacing: -0.015em;
+  }
+  // Section headings: bold and tight
+  h2 {
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  h3, h4, h5 {
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  // Small labels in mono: portfolio sub-headings, reading subtitle, nav links
+  #portfolio h3,
+  #reading p {
+    font-family: $font-mono;
+    font-weight: 500;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  // Project title on the hover overlay: larger Inter, not the small mono label
+  #portfolio .portfolio-item .info h3 {
+    font-family: $font-inter;
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-transform: none;
+    letter-spacing: -0.015em;
+    padding: 0 24px;
+  }
+  #other-works a h3 {
+    font-family: $font-inter;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: -0.015em;
+  }
+  #navbar.navbar-default li a {
+    font-family: $font-mono;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  #navbar .logo .logo-name {
+    font-family: $font-inter;
+    font-weight: 600;
+    font-size: 24px;
+    letter-spacing: -0.02em;
+  }
+  #navbar .logo .logo-role {
+    font-family: $font-mono;
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  // One button size everywhere, matching the hero buttons in Figma
+  .btn,
+  .btn-lg {
+    padding: 7px 12px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    border-radius: 6px;
+  }
+}
+
+// Scroll reveal (see src/plugins/reveal.js). Only hidden for people who
+// have not asked for reduced motion; the plugin adds .rv and then .rv-in.
+@media (prefers-reduced-motion: no-preference) {
+  .rv {
+    opacity: 0;
+    translate: 0 24px;
+  }
+  .rv.rv-in {
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity 0.7s ease var(--rv-delay, 0s),
+      translate 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--rv-delay, 0s);
+  }
+  // Labels: no slide, a quick fade while the text decodes
+  .rv.rv-label {
+    translate: none;
+  }
+  .rv.rv-label.rv-in {
+    transition: opacity 0.15s linear var(--rv-delay, 0s);
+  }
+  // Rules draw outward from the center
+  .rv.rv-line {
+    translate: none;
+    transform: scaleX(0);
+  }
+  .rv.rv-line.rv-in {
+    transform: scaleX(1);
+    transition:
+      opacity 0.4s ease var(--rv-delay, 0s),
+      transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--rv-delay, 0s);
+  }
+  // Images wipe in from the left
+  .rv.rv-wipe img {
+    opacity: 0;
+    -webkit-mask: linear-gradient(90deg, #000 25%, rgba(0, 0, 0, 0.9) 50%, transparent) 150% 0 / 400% auto no-repeat;
+    mask: linear-gradient(90deg, #000 25%, rgba(0, 0, 0, 0.9) 50%, transparent) 150% 0 / 400% auto no-repeat;
+  }
+  .rv.rv-wipe.rv-in img {
+    animation: rv-wipe 0.9s ease calc(var(--rv-delay, 0s) + 0.15s) both;
+  }
+  @keyframes rv-wipe {
+    to {
+      opacity: 1;
+      -webkit-mask-position: 0 0;
+      mask-position: 0 0;
+    }
+  }
+}
+
+/* =============================================================================================== */
+/* Dark inner pages: case studies, design posts and paintings, matching the dark homepage.        */
+/* Pages opt in with the .page-dark class. The #app prefix outranks the pages' scoped styles.     */
+/* =============================================================================================== */
+$dk-bg: #0d1820;
+$dk-surface: #1b2730;
+$dk-text: #cfd6e0;
+$dk-muted: #798a99;
+$dk-accent: #7A6AEE;
+
+#app .page-dark {
+  background-color: $dk-bg;
+  color: $dk-text;
+
+  h1, h2, h3, h4, h5, h6, p, li, small, ol, ul {
+    color: $dk-text;
+  }
+  strong {
+    color: #fff;
+  }
+  a:not(.btn) {
+    color: lighten($dk-accent, 12%);
+  }
+  hr {
+    height: 2px;
+    background-color: $dk-text;
+    border: 0;
+  }
+
+  /* Banner with the project mockups */
+  .jumbotron.port-bkg,
+  .jumbotron.painting-bkg {
+    position: relative;
+    background-color: $dk-surface;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  /* Previous / next arrows on the banner */
+  .nav-buttons li a {
+    background-color: rgba(13, 24, 32, 0.7) !important;
+    border: 1px solid rgba(207, 214, 224, 0.25);
+    transition: background-color 0.2s, border-color 0.2s;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+    }
+    &:hover, &:focus {
+      background-color: $dk-surface !important;
+      border-color: $dk-accent;
+    }
+    &.disabled, &.disabled:hover {
+      opacity: 0.35;
+      background-color: rgba(13, 24, 32, 0.7) !important;
+      border-color: rgba(207, 214, 224, 0.25);
+    }
+  }
+  // The arrow artwork is dark gray; flip it to light without touching the circle
+  #left-arrow, #right-arrow {
+    background-image: none !important;
+  }
+  #left-arrow::after, #right-arrow::after {
+    background: url(/static/images/left-arrow.svg) center/15px no-repeat;
+    filter: invert(1) brightness(1.6);
+  }
+  #right-arrow::after {
+    background-image: url(/static/images/right-arrow.svg);
+  }
+
+  /* Content sections alternate between the two dark tones, like the homepage */
+  .port-section {
+    background-color: $dk-surface;
+
+    img {
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
+      border-radius: 6px;
+    }
+    &.white,
+    &.dark {
+      background-color: $dk-bg;
+    }
+    &.no-shadow img {
+      box-shadow: none;
+    }
+  }
+  // Downdetector intro keeps its red outage line, on the site's navy
+  #background {
+    background-color: $dk-bg;
+    background-image: url('/static/images/dd-background.svg'), radial-gradient(circle 590px, $dk-surface 0, $dk-bg 70%);
+  }
+  .large-numbers {
+    color: lighten($dk-accent, 12%);
+  }
+  small {
+    color: $dk-muted;
+  }
+
+  /* Design post: details column */
+  article > .container h4 {
+    font-family: $font-mono;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: $dk-muted;
+  }
+  .video-web video,
+  .web video {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Paintings: mono section labels like the homepage portfolio */
+  .portfolio-section h3 {
+    font-family: $font-mono;
+    font-weight: 500;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .portfolio-content {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+  .portfolio-item,
+  .portfolio-item img {
+    background-color: $dk-surface;
+  }
+}
+
+/* =============================================================================================== */
+/* Buttons, one style for the whole site                                                          */
+/*   Primary (.btn-primary, .btn-default): light outline, no fill                                 */
+/*   Secondary (.btn-secondary): no outline, no fill                                              */
+/*   Both fill with violet on hover, focus and press. #app outranks Bootstrap's own states.       */
+/* =============================================================================================== */
+#app {
+  .btn-primary,
+  .btn-default,
+  .btn-secondary {
+    background-color: transparent;
+    border: 1px solid transparent;
+    color: $dk-text;
+    box-shadow: none;
+    text-decoration: none;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .btn-primary,
+  .btn-default {
+    border-color: $dk-text;
+  }
+  .btn-primary,
+  .btn-default,
+  .btn-secondary {
+    &:hover,
+    &:focus,
+    &:active,
+    &:not(:disabled):not(.disabled):active {
+      background-color: $dk-accent;
+      border-color: $dk-accent;
+      color: #fff;
+      box-shadow: none;
+    }
+    &:focus-visible {
+      box-shadow: 0 0 0 3px rgba(122, 106, 238, 0.4);
+    }
+  }
 }

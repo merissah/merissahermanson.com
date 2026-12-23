@@ -1,11 +1,11 @@
 <template>
-  <div class="study-page">
+  <div class="study-page page-dark">
     <vue-headful
       image="/static/images/home.png"
       title="Downdetector Case Study | Merissa Hermanson"
     />
-    <nav-bar />
-      <div class="jumbotron port-bkg"">
+    <nav-bar dark />
+      <div class="jumbotron port-bkg">
         <ul class="nav-buttons">
           <li>
             <router-link id="left-arrow" to="/study/caseStudies"></router-link>
@@ -22,7 +22,7 @@
               <h2>Downdetector</h2>
               <p>Downdetector® offers real-time status and outage information for all kinds of services that users consider vital to their everyday lives and work. Downdetecor was acquired by Ookla in August 2018.</p>
               <small class="disclaimer">I have omitted and obfuscated business sensative information in this case study. All information in this case study is my own and does not necessarily reflect the views of Ookla.</small>
-              <b-button target="_blank" href="https://downdetector.com" variant="primary inverse">
+              <b-button target="_blank" href="https://downdetector.com" variant="primary">
                   Website
               </b-button>
             </b-container>
@@ -269,7 +269,7 @@
           </b-container>
         </section>
       </article>
-    <main-footer />
+    <main-footer dark />
   </div>
 </template>
 <script>
@@ -280,6 +280,9 @@ import header from '../../static/images/dd.png'
     name: 'down-detector',
     resource: 'DownDetector',
     components: { NavBar, MainFooter},
+    mounted () {
+      this.$revealAll('.port-section h2, .port-section h3, .port-section h4, .port-section h5, .port-section p, .port-section li, .port-section img, .port-section video, .port-section .btn, .large-numbers')
+    },
     data() {
       return {
         header
@@ -435,7 +438,7 @@ import header from '../../static/images/dd.png'
   }
 
   .large-numbers {
-    color: #5691B6;
+    color: #7A6AEE;
     font-weight: bold;
     font-size: 2.5rem;
   }

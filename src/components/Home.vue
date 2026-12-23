@@ -1,140 +1,45 @@
 <template>
-  <div class="home">
+  <div class="home home-dark">
     <vue-headful
       image="/static/images/home.png"
       title="Merissa Hermanson | Design Leader"
       description="I’m a Senior Manager of Product Design with 16+ years of experience in enterprise software, AI experiences, and design systems. I lead and grow design teams that turn ambiguous customer problems into clear, scalable experiences."
     />
-    <nav-bar />
-    <section class="jumbotron start" id="start">
-      <div id="table"></div>
-      <div class="container">
-        <div class="text-container">
+    <nav-bar dark />
+    <section class="hero" id="start">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <dot-grid dot="207,214,224" highlight="122,106,238" :base-alpha="0.22" />
+      <particle-sphere class="hero-sphere" />
+      <div class="hero-inner">
+        <div class="hero-main">
           <h1>Merissa Hermanson</h1>
-          <h2>Design Leader - building teams that build great products</h2>
-        </div>
-        <ul id="clock" class="hidden-xs">
-          <li id="sec"></li>
-          <li id="hour"></li>
-          <li id="min"></li>
-        </ul>
-        <div id="computer">
-          <div class="computer-inner">
-            <b-img fluid src="/static/images/computer.png" alt="computer" data-rjs="2"/>
-            <div class="screen">
-              <h3 id="text-first">A digital design is like. . .</h3>
-              <div id="learnMore" v-on:click="buttonScroll" class="btn btn-primary inverse">Learn more</div>
-            </div>
+          <p class="hero-intro">Product design leader with 16+ years of experience shaping complex enterprise software, AI-powered experiences, and scalable design systems. Combines hands-on product design expertise with strategic leadership, building high-performing teams and driving cross-organizational alignment. Experienced translating ambiguous customer and business problems into cohesive product strategies, scalable experiences, and measurable organizational impact.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/#about" @click.prevent="scrollTo('#about')">See my profile</a>
           </div>
         </div>
-          <div id="tabletop-easel">
-            <div class="easel-inner">
-              <b-img fluid src="/static/images/easel.png" alt="Table-top Easel" data-rjs="2"/>
-            <div id="painting-text">
-                <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
-                   viewBox="0 0 240 77.3" enable-background="new 0 0 240 77.3" xml:space="preserve">
-                <path id="a1" fill="none" stroke="#f7f7f7" stroke-width="1.5" stroke-linecap="round" stroke-miterlimit="10" d="M10.3,11.8c-1.8,2.4-3.5,5.8-0.4,7.9
-                  c1.1,0.8,2.5,1.1,3.8,1.3c4.5,0.7,9.1,0.5,13.6,0.1c6.6-0.5,13.1-1.2,19.6-2.3"/>
-                <path id="a2" fill="none" stroke="#f7f7f7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="M41.5,30.5
-                  c-1.8-3.4-1.9-7.4-1.9-11.2c0-5.8,0.4-11.6,0.7-17.4l0-0.3C37.4,7.5,34,13.1,30,18.4c-3.5,4.6-7.6,9.1-13.1,10.9
-                  c-5.3,1.7-10.3,1-15.3-1.4"/>
-                <path id="p1" fill="none" stroke="#f7f7f7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="M81.4,7.4
-                  c-1.8,0.4-2.8,2.2-3.3,4c-0.6,2.2-0.7,4.6-0.7,6.9s-0.1,4.7-0.9,6.9c-0.8,2.2-2.3,4.3-4.4,5.1c-1.7,0.7-3.6,0.5-5.3-0.1
-                  c-1.8-0.6-3.2-1.8-4.6-2.9"/>
-                <path id="p2" fill="none" stroke="#f7f7f7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="M70.6,17.9
-                  c-1.3,1.1-3.3,1.9-4.9,2.2c-1.8,0.3-3.7,0.1-5.2-0.9c-2.5-1.6-3.4-4.9-2.6-7.7c0.8-2.8,2.9-5.1,5.4-6.6C68.1,2,74.8,0.5,80.4,1.3
-                  c3.5,0.5,7.2,2.2,9.1,5.4c1.8,3,1.5,7-0.6,9.8c-2.2,2.9-5.9,4-9.3,3.3"/>
-                <path id="ainting" fill="none" stroke="#f7f7f7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="M97.4,22.3
-                  c-1.8-1.1-4.1-1.2-5.7,0.2c-1.3,1-1.9,2.7-1.9,4.3c0,0.6,0.1,1.2,0.4,1.6c0.5,0.8,1.6,1.2,2.5,1.1c1-0.1,1.8-0.7,2.4-1.5
-                  c0.7-0.9,0.9-2.1,1.2-3.2c-0.4,1.3,0.1,3.9,1.5,4.4c0.7,0.3,1.6,0.2,2.3-0.1c1.6-0.6,2.7-2.1,3.3-3.7c0.6-1.5,0.6-3.1,1-4.5
-                  c0.2,2.1-0.5,4.1-0.1,6.2c0.1,0.6,0.3,1.2,0.7,1.7c1.6,2,4.5,0.5,5.7-1.1c1.4-1.9,1.7-6,3.9-7.2c0.9-0.5,1.5,1.2,1.4,2.2
-                  c-0.1,1.8-0.6,4.2-0.6,6.1c-0.1,2.2,1.8-0.5,2.3-1.4c0.8-1.5,1.7-2.9,2.5-4.4c0.4-0.7,1.8-1.7,2.7-1.2c2.4,1.4-1.7,7.1,1.6,7.6
-                  c0.8,0.1,1.6-0.2,2.2-0.7c2.3-1.5,3.8-3.9,4.9-6.3c1.8-4,2.7-8.5,2.5-13c0-0.5-0.1-1.1-0.4-1.5c-1.3-2.1-2.6,0.9-2.8,2
-                  c-0.7,4.4-1,8.8-0.5,13.2c0.2,2,0.7,4.1,2.4,5.2c1.8,1.2,4.4,0.4,5.8-1.2s1.8-3.9,1.8-6.1c0,2.1,0,4.2,0,6.4c0,1.7,0.7,3.1,2.6,2.4
-                  c1.7-0.7,3-2.2,4-3.7c0.7-1.2,1.3-2.5,1.8-3.9c0.1-0.3,0.3-0.7,0.5-1s0.6-0.4,1-0.3c0.3,0.1,0.5,0.3,0.6,0.6
-                  c0.3,0.5,0.4,1.1,0.4,1.6c0.1,2.1-0.8,4.2-0.3,6.3c0,0.1,0.1,0.3,0.2,0.4c0.2,0.1,0.5-0.1,0.6-0.4c1.4-2.5,2.6-5.8,5.1-7.5
-                  c0.2-0.2,0.5-0.3,0.7-0.3c0.5,0,0.8,0.5,1,0.9c0.7,1.7,0.6,3.9,0.8,5.7c0,0.2,0,0.4,0.1,0.5c0.2,0.3,0.7,0.4,1.1,0.3
-                  c3.4-0.5,4.6-4.2,6.9-6.1c0.7-0.6,1.6-1.1,2.5-1.3c0.8-0.2,2-0.2,2.7,0.3c-0.8,0-1.6-0.3-2.4-0.2c-0.8,0-1.6,0.2-2.3,0.5
-                  c-1.8,0.8-3.2,3-2.4,4.9c0.6,1.3,2.2,2.1,3.6,1.8c1.4-0.4,2.4-1.8,2.3-3.2c0.5,6.2,0.7,12.6-0.1,18.7c-0.2,1.5-0.5,3-1.1,4.4
-                  c-0.4,0.8-1,1.7-1.8,1.9c-2,0.5-2.7-1.7-2.6-3.3c0.3-3.2,1.1-6.5,2.8-9.3c1-1.7,2.2-3.3,3.4-4.8c2.4-3,4.7-6.1,6.4-9.6"/>
-                <path id="That" fill="none" stroke="#f7f7f7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="M186.4,24.8
-                  c1.3-1.4,2.2-3.2,2.7-5c0.5-1.9,0.8-3.8,1.1-5.7c0.3-1.4,0.6-2.8,0.6-4.2c0-0.7-0.2-1.4-0.6-1.9c-1.8-2-3,1.7-3.3,3
-                  c-0.8,4.6-1.1,9.5,0.4,13.9c0.3,1,0.7,2,1.4,2.7c3.1,3.5,7.1-1.6,8.3-4.3c2-4.3,3.8-8.8,4.4-13.6c0-0.4,0.1-0.8,0.1-1.1
-                  c0.1-1.7,0.1-3.4-0.5-4.9c-0.2-0.6-0.5-1.2-1.1-1.4c-0.8-0.3-1.7,0.2-2.1,0.9c-0.6,1-0.7,2.2-0.8,3.4c-0.2,3.9-0.3,7.9-0.4,11.8
-                  c-0.1,2.8-0.1,5.6-0.2,8.4c0,0.8,0,1.5,0.2,2.2c0,0.1,0.1,0.2,0.1,0.2c0.1,0.1,0.3,0,0.4-0.2c1.8-1.9,2.6-4.4,4.1-6.5
-                  c0.3-0.4,0.6-0.7,1-0.8c0.9-0.2,1.6,0.6,1.9,1.5c0.4,1.2,0.3,2.4,0.2,3.7c0,0.6,0,1.2,0.3,1.7c0.4,0.8,1.5,1,2.3,0.8
-                  s1.5-0.8,2.1-1.5c1.3-1.6,2.2-3.7,3.8-5c1.5-1.2,3.6-1.5,5.4-0.8c-2.9-1.1-6.5,0.2-7.7,3.2c-0.3,0.8-0.4,1.6-0.2,2.4
-                  c0.3,1.1,1.2,2,2.4,1.9c0.7,0,1.3-0.3,1.8-0.6c1.3-0.8,2.4-2.1,2.9-3.6c-0.3,1.1-0.5,2.5,0.2,3.4c1.5,2.1,4.3,0.2,5.7-1.1
-                  c1.8-1.7,3-3.9,3.9-6.2c0.8-2.2,1.2-4.4,1.6-6.7c0.4-2.2,0.6-4.4,0-6.6c-0.7-2.6-2.9-0.1-3.5,1.2c-0.8,1.8-1,3.8-1.2,5.8
-                  c-0.3,3.4-0.1,6.8,1,10c0.3,0.9,0.7,1.9,1.4,2.7c0.6,0.8,1.5,1.4,2.5,1.6c1.3,0.3,2.7-0.3,3.7-1.3c1.2-1.1,1.8-2.7,2.2-4.2"/>
-                <path id="N" fill="none" stroke="#f7f7f7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="M44,64.3
-                  c-2-1.9-4.7-3.2-7.4-3.3c-2.8-0.1-5.7,1.1-7.2,3.4c-1.5,2.3-1.3,5.7,0.7,7.6c1.2,1.1,2.8,1.7,4.4,2c2.6,0.6,5.3,0.7,7.8,0
-                  c5-1.3,8.6-5.8,10.6-10.6c1.9-4.8,2.4-10,3-15.1c1.2,0.5,1.9,1.8,2.3,3.1c1.3,3.7,2,7.7,3.2,11.5c1.2,3.8,2.3,8.5,4.5,11.8
-                  c0.7-0.3,0.8-1.2,0.9-2c0.2-1.8,0.1-3.6,0.1-5.4c0.1-3.5,0.4-7,1.1-10.5c0.6-2.8,1.4-5.7,3.3-7.9c1.8-2.2,4.7-3.8,7.5-3.3"/>
-                <path id="ever" fill="none" stroke="#f7f7f7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="M67.6,73.1
-                  c1.4-0.2,2.8-0.4,4.1-1s2.4-1.7,2.7-3.1c0.2-0.8,0-1.6-0.5-2.2c-0.5-0.6-1.5-0.8-2.1-0.3c-0.6,0.4-0.7,1.2-0.8,1.9
-                  c-0.1,0.9-0.1,1.8,0,2.7c0.1,1.2,0.5,2.5,1.5,3.2c1.1,0.8,2.6,0.6,3.8,0c1.6-0.8,2.9-2.2,3.5-3.9c0.4-1.3,0.3-2.9,1-4.1
-                  c0.6,0.4,0.2,2.8,0.2,3.5c0,1.3,0.1,2.6,0.8,3.7c0.2,0.4,0.5,0.7,0.8,0.9c0.8,0.3,1.6-0.3,2.2-0.9c0.9-1,1.5-2.2,2-3.4
-                  c0.3-0.8,0.4-1.7,0.5-2.6c0.1-1.3,0.4-1.3,0.9-0.1c0.3,0.7,0.7,1.5,1.2,2.1c1,1.2,2.3,1.3,3.7,1.3c0.1,0,0.2,0,0.4,0
-                  c0.2,0.1,0.3,0.2,0.4,0.3c0.9,0.8,2.4,0.7,3.3,0c1-0.7,1.4-2,1.4-3.2c0-0.4,0-0.7-0.2-1c-0.1-0.3-0.4-0.5-0.6-0.6
-                  c-1.6-0.9-2.8,0.4-3.2,1.8c-0.5,1.7-0.7,3.7,0.3,5.2c1.1,1.5,3.3,2,5.1,1.3c1.8-0.7,3-2.3,3.7-4s0.9-3.6,1-5.5c0-0.3,0-0.6-0.1-0.9
-                  c-0.1-0.3-0.4-0.5-0.7-0.5c-0.2,0-0.4,0.2-0.5,0.3c-0.3,0.3-0.6,0.8-0.5,1.3c0.1,0.5,0.6,0.9,1.2,1c1.3,0.2,2.5-1,3.7-0.1
-                  c0.9,0.7,1,2,0.7,3.1c-0.2,1.1-0.6,2.3-0.2,3.3c0.4,1.2,1.8,1.8,3,1.7c1.2-0.1,2.3-0.9,3.1-1.8c0.8-0.9,1.4-2.1,1.9-3.2"/>
-                <path id="D" fill="none" stroke="#f7f7f7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="M150.1,51.9
-                  c-1.7,0.4-3,1.8-3.6,3.4c-0.6,1.4-0.8,3-1.1,4.5c-0.6,3.7-1.5,8.2-4.1,11.1c-2.2,2.5-5.8,3.9-9.1,3.4c-0.8-0.1-1.7-0.4-2.3-0.9
-                  c-0.7-0.5-1.1-1.4-0.9-2.3c0.3-1.3,1.8-1.9,3.1-2c2.4-0.2,4.8,0.5,7,1.4s4.4,2.1,6.6,2.8c3.6,1.3,7.5,1.6,11.2,0.8
-                  c2-0.5,4.1-1.3,5.6-2.8c1.6-1.6,2.6-3.7,3-5.9c1.1-5.2-1-10.4-5.2-13.6c-2.1-1.6-4.5-2.7-7-3.4c-5.4-1.6-11.2-1.9-16.6-0.1
-                  c-1.5,0.5-3.1,1.2-4.2,2.3c-1.8,1.8-2.5,4.5-1.8,7c0.7,2.4,2.8,4.4,5.3,4.9"/>
-                <path id="ries" fill="none" stroke="#f7f7f7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="M168.4,70
-                  c0.5-1.6,1-3.9,0.6-5.5c-0.1-0.4-0.4-0.8-0.8-0.8c-0.3-0.1-0.7,0.1-0.9,0.4c-0.5,0.6-0.5,1.7,0.1,2.2c1.4,1.3,3.6-0.5,5,0.6
-                  c0.6,0.5,0.7,1.4,0.6,2.2c-0.1,1-0.4,2.1-0.3,3.1c0.1,1.1,0.6,2.2,1.6,2.5c0.8,0.3,1.8,0,2.5-0.5c1.2-0.8,2-1.9,2.7-3.2
-                  c0.8-1.5,1.6-3,1.5-4.8c-0.4,0.3-0.5,0.9-0.5,1.5c-0.1,1.6-0.2,3.2,0,4.8c0.1,0.5,0.2,1.1,0.5,1.6c0.6,0.9,1.9,1.2,2.9,1
-                  s1.9-1,2.7-1.8c0.7-0.8,1.3-1.7,2.1-2.5c0,0.5,0.4,0.9,0.7,1.2c0.7,0.6,1.8,0.5,2.6,0c0.7-0.4,1.2-1.1,1.5-1.8
-                  c0.3-1,0.3-2.1-0.4-2.9c-0.7-0.8-2-0.9-2.7-0.2c-0.3,0.3-0.4,0.6-0.6,1c-0.5,1.6-0.4,3.4,0.6,4.8c1,1.4,2.8,2.1,4.4,1.7
-                  c0.9-0.2,1.8-0.8,2.4-1.5c1.1-1.1,1.8-2.5,2.3-3.9c0.3-0.7,0.5-1.4,0.6-2.2c0.2-0.7,0.2-1.6,0.5-2.2c0.6,2.5,1.8,4.9,2.3,7.4
-                  c0.1,0.7,0.2,1.4-0.2,1.9c-0.4,0.4-1,0.6-1.6,0.5c-0.5-0.1-1-0.4-1.5-0.6c1.3,1.5,3.7,1.9,5.4,1.1c1.4-0.6,2.4-1.8,3.2-3"/>
-                <path id="line1" fill="none" stroke="#f7f7f7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="M121.3,10.7
-                  c8.2,0,16.3,0,24.5,0"/>
-                <path id="line2" fill="none" stroke="#f7f7f7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="M178.7,10.7
-                  c8,0,16,0,24,0"/>
-                <path id="line3" fill="none" stroke="#f7f7f7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="M217,10.7
-                  c9.2,0,12.3,0,21.5,0"/>
-                <path id="dot1" fill="none" stroke="#f7f7f7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="M104.1,18.1c0.4-0.1,0.7-0.3,0.9-0.6"/>
-                <path id="dot2" fill="none" stroke="#f7f7f7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="M180.3,62.6c0.4-0.1,0.7-0.3,0.9-0.6"/>
-                <path id="dot3" fill="none" stroke="#f7f7f7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="M140,18c0.4-0.1,0.7-0.3,0.9-0.6"/>
-                </svg>
-            </div>
-            </div>
-          </div>
-          <div id="pencils"><b-img fluid src="/static/images/pencils.png" alt="pencils"  data-rjs="2" /></div>
-          <div id="brushes"><b-img fluid src="/static/images/brushes.png" alt="brushes" data-rjs="2" /></div>
-          <div id="viewport"></div>
-          <div id="mug"><b-img fluid src="/static/images/coffee-cup.png" alt="mug with hot steam" data-rjs="2" /></div>
-          <div id="books"><b-img fluid src="/static/images/books-plant.png" alt="books" data-rjs="2" /></div>
-          <div id="palette"><b-img fluid src="/static/images/Palette.png" alt="palette" data-rjs="2" /></div>
       </div>
     </section>
     <section id="about">
-      <b-container class="container blue">
-        <h2>About me</h2>
-        <p>I’m a Senior Manager of Product Design with 16+ years of experience in enterprise software, AI experiences, and design systems. I lead and grow design teams, partnering with Product, Engineering, and Research to turn ambiguous customer problems into clear, scalable experiences. My background as a hands-on designer keeps me close to the craft: I know what great design takes, and I help my teams get there.</p>
+      <b-container class="container">
+        <h2 v-reveal>About</h2>
         <b-row>
-          <b-col md="4">
-              <b-img-lazy fluid src="/static/images/about-leadership.svg" alt=""/>
+          <b-col md="4" v-reveal="0">
+            <img class="about-icon" src="/static/images/dark/about-leadership.svg" alt="" width="72" height="72" />
             <div class="title">
               <h3>Design leadership</h3>
               <p>Great products come from great teams. I build trust through clear expectations, coaching, and candid feedback, helping designers grow while aligning Product, Engineering, and Research around a shared vision of the customer experience.</p>
             </div>
           </b-col>
-          <b-col md="4">
-              <b-img-lazy fluid src="/static/images/about-ai.svg" alt=""/>
+          <b-col md="4" v-reveal="90">
+            <img class="about-icon" src="/static/images/dark/about-ai.svg" alt="" width="72" height="72" />
             <div class="title">
               <h3>AI-assisted design</h3>
               <p>AI is changing how products are made. I lean into it to find the most effective ways to work faster, collaborate more closely with Engineering, smooth the hand-off from design to code, and raise the quality of every design.</p>
             </div>
           </b-col>
-          <b-col md="4">
-              <b-img-lazy fluid src="/static/images/about-research.svg" alt=""/>
+          <b-col md="4" v-reveal="180">
+            <img class="about-icon" src="/static/images/dark/about-data.svg" alt="" width="72" height="72" />
             <div class="title">
               <h3>Data-driven design</h3>
               <p>Even in the age of AI, designers are still solving problems for people. Data is always better than guessing. Testing designs with real users shows how well they solve the problem, and iterating on what we learn leads to the best solutions.</p>
@@ -145,58 +50,44 @@
     </section>
     <section id="portfolio">
       <b-container>
-        <h2>Portfolio</h2>
+        <h2 v-reveal>Portfolio</h2>
           <b-row class="portfolio-section" id="case-studies">
             <b-col sm="12">
-              <h3>Case studies</h3>
-              <hr />
+              <h3 v-reveal:label>Case studies</h3>
+              <hr v-reveal:line="150" />
             </b-col>
-            <img-feed img-category="study"></img-feed>
+            <img-feed img-category="study" :reveal="true"></img-feed>
           </b-row>
           <b-row class="portfolio-section" id="web">
             <b-col col sm="12">
-              <h3>Design</h3>
-              <hr />
+              <h3 v-reveal:label>Design</h3>
+              <hr v-reveal:line="150" />
             </b-col>
-            <img-feed img-category="design"></img-feed>
+            <img-feed img-category="design" :reveal="true"></img-feed>
           </b-row>
-        <div class="portfolio-section" id="other-works">
-          <h3>Other work</h3>
-          <hr />
-          <b-row class="icons">
-            <b-col md="6">
-              <a href="/paintings">
-                <svg viewBox="0 0 94 117" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-                  <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-                      <g class="other-icon" transform="translate(-41.000000, -30.000000)" fill-rule="nonzero">
-                          <path d="M133.404697,46 C134.284006,46 135,46.7150374 135,47.5946757 L135,47.5946757 L135,116.404883 C135,117.284779 134.284189,118 133.404697,118 L133.404697,118 L111.771,118 L123.159179,145.52034 L120.840821,146.47966 L109.056,118 L68.981,118 L59.1859704,146.408955 L56.8140296,145.591045 L66.328,118 L42.5953035,118 C41.7646713,118 41.0800397,117.362041 41.0065332,116.549913 L41,116.404883 L41,47.5946757 C41,46.7150374 41.7159936,46 42.5953035,46 L42.5953035,46 Z M133,48 L43,48 L43,116 L133,116 L133,48 Z M88.7545,30 L88.754,37.245 L96,37.2455 L96,39.7545 L80,39.7545 L80,37.2455 L86.245,37.245 L86.2455,30 L88.7545,30 Z" id="Combined-Shape"></path>
-                      </g>
-                  </g>
-              </svg>
-                <h3>Painting</h3>
-              </a>
-            </b-col>
-            <b-col md="6">
-              <a href="http://www.merissahermanson.com/photography" target="_blank">
-                <svg viewBox="0 0 117 89" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-                  <g class="other-icon" transform="translate(-29.000000, -43.000000)" fill-rule="nonzero">
-                      <path d="M98.7825476,42.9998469 L103.808,51.576 L137.582577,51.5761847 C142.173239,51.5761847 145.747099,55.6007776 145.87554,60.3891723 L145.87554,60.3891723 L145.879115,60.6559593 L145.879115,122.5778 C145.879115,127.493152 142.251965,131.717683 137.582577,131.717683 L137.582577,131.717683 L38.1775769,131.717683 C33.3917707,131.717683 28.9998846,127.346035 28.9998846,122.5778 L28.9998846,122.5778 L28.9998846,60.6559593 C28.9998846,55.8959582 33.3833342,51.5761847 38.1775769,51.5761847 L38.1775769,51.5761847 L71.999,51.576 L76.5466922,42.9998469 L98.7825476,42.9998469 Z M97.636,44.999 L77.749,44.999 L73.2026924,53.5761847 L38.1775769,53.5761847 C34.4814058,53.5761847 30.9998846,57.0071316 30.9998846,60.6559593 L30.9998846,60.6559593 L30.9998846,122.5778 C30.9998846,126.239393 34.4942775,129.717683 38.1775769,129.717683 L38.1775769,129.717683 L137.582577,129.717683 C141.073956,129.717683 143.879115,126.450523 143.879115,122.5778 L143.879115,122.5778 L143.879115,60.6559593 C143.879115,56.7975083 141.085371,53.5761847 137.582577,53.5761847 L137.582577,53.5761847 L102.662222,53.5761847 L97.636,44.999 Z M85.4210769,66.7559668 C98.1699321,66.7559668 108.507038,77.0457638 108.507038,89.7411574 C108.507038,102.436551 98.1699321,112.726348 85.4210769,112.726348 C72.6722217,112.726348 62.3351154,102.436551 62.3351154,89.7411574 C62.3351154,77.0457638 72.6722217,66.7559668 85.4210769,66.7559668 Z M85.4210769,68.8909668 C73.8491629,68.8909668 64.4701154,78.2270896 64.4701154,89.7411574 C64.4701154,101.255225 73.8491629,110.591348 85.4210769,110.591348 C96.992991,110.591348 106.372038,101.255225 106.372038,89.7411574 C106.372038,78.2270896 96.992991,68.8909668 85.4210769,68.8909668 Z" id="Combined-Shape"></path>
-                  </g>
-                </svg>
-              <h3>Photography</h3>
-              </a>
-            </b-col>
-          </b-row>
-        </div>
       </b-container>
+    </section>
+    <section id="other-works">
+      <h3 v-reveal:label>Other work</h3>
+      <hr v-reveal:line="150" />
+      <div class="other-cards">
+        <a href="/paintings" v-reveal="0">
+          <img src="/static/images/dark/painting.svg" alt="" width="72" height="72" />
+          <h3>Painting</h3>
+        </a>
+        <a href="http://www.merissahermanson.com/photography" target="_blank" v-reveal="90">
+          <img src="/static/images/dark/photography.svg" alt="" width="72" height="72" />
+          <h3>Photography</h3>
+        </a>
+      </div>
     </section>
     <section id="reading">
       <div class="container">
-        <h2>Reading list</h2>
-        <p>Some of my favorite books.</p>
+        <h2 v-reveal>Reading list</h2>
+        <p v-reveal:label="100">Some of my favorite books.</p>
         <ul class="row">
-          <template v-for="read in reads">
-            <li class="col-md-3 col-sm-6 col-6">
+          <template v-for="(read, i) in reads">
+            <li class="col-md-3 col-sm-6 col-6" v-reveal:wipe="(i % 4) * 90">
               <b-img-lazy fluid v-bind:src="read.img"/>
             </li>
           </template>
@@ -205,26 +96,33 @@
     </section>
     <section id="contact">
       <div class="container">
-        <h2>Contact</h2>
-        <p>Whether you're growing a design team or want to talk about design leadership, I'd be glad to connect.</p>
-        <div class="contact-actions">
-          <a class="btn btn-primary inverse btn-lg" href="https://www.linkedin.com/in/merissa-hermanson-8758588b/" target="_blank" rel="noopener">Connect on LinkedIn</a>
-          <a class="btn btn-secondary inverse btn-lg" href="mailto:merissa.hermanson@gmail.com">Email me</a>
+        <h2 v-reveal>Contact</h2>
+        <p v-reveal="90">Whether you're growing a design team or want to talk about design leadership, I'd be glad to connect.</p>
+        <div class="contact-actions" v-reveal="180">
+          <a class="btn btn-primary" href="https://www.linkedin.com/in/merissa-hermanson-8758588b/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+          <a class="btn btn-secondary" href="mailto:merissa.hermanson@gmail.com">Email me</a>
         </div>
       </div>
     </section>
-    <main-footer />
+    <main-footer dark />
   </div>
 </template>
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
 <script>
 import NavBar from './NavBar'
 import ImgFeed from './ImgFeed'
 import MainFooter from './MainFooter'
+import DotGrid from './DotGrid'
+import ParticleSphere from './ParticleSphere'
   export default {
     name: 'home',
-    components: { NavBar, ImgFeed, MainFooter},
+    components: { NavBar, ImgFeed, MainFooter, DotGrid, ParticleSphere },
     resource: 'Home',
+    methods: {
+      // Same smooth scroll the nav links use
+      scrollTo (target) {
+        $(target).animatescroll()
+      }
+    },
     data() {
       return {
         reads: [
@@ -242,230 +140,6 @@ import MainFooter from './MainFooter'
           {img: '/static/images/read-interviewing.jpg'}
         ]
       }
-    },
-    methods: {
-       // Scroll on button click
-       buttonScroll(){
-        $('#table').animatescroll();
-       },
-      animateStudio(){
-        // init controller
-        const self = this;
-        const controller = new this.$scrollmagic.Controller({
-          globalSceneOptions: {
-            triggerHook:"onLeave"
-          }
-        });
-
-        TweenMax.set("#tabletop-easel", {bottom: "+=1000"});
-        TweenMax.set("#palette", {left: "-=2200"});
-        TweenMax.set("#brushes", {right: "-=950"});
-        var $computer = $("#computer");
-        var $easel = $("#tabletop-easel");
-        var $palette = $("#palette");
-        var $pencils = $("#pencils");
-        var $brushes = $("#brushes");
-        // build tween
-        var swap = new TimelineMax()
-          .to("#computer", 1, {
-              onStart: function () {$computer.addClass("animated bounceOutUp").removeClass("bounceInDown");},
-              onReverseComplete: function () {$computer.removeClass("bounceOutUp").addClass("bounceInDown");}}
-          )
-
-          .to("#tabletop-easel", 1, {bottom: "-=1000",
-              onStart: function () {$easel.addClass("animated bounceInDown").removeClass("bounceOutUp");},
-              onReverseComplete: function () {$easel.removeClass("bounceInDown").addClass("bounceOutUp");}
-              }
-          )
-          .to("#palette", 1, {left: "+=2200",
-              onStart: function () {$palette.addClass("animated bounceInLeft").removeClass("bounceOutLeft");},
-              onReverseComplete: function () {$palette.removeClass("bounceInLeft").addClass("bounceOutLeft");}
-              }
-          )
-          .to("#pencils", 1, {
-              onStart: function () {$pencils.addClass("animated bounceOutUp").removeClass("bounceInDown");},
-              onReverseComplete: function () {$pencils.removeClass("bounceOutUp").addClass("bounceInDown");}}
-          )
-
-          .to("#brushes", 1, {right: "+=950",
-              onStart: function () {$brushes.addClass("animated bounceInRight").removeClass("bounceOutRight");},
-              onReverseComplete: function () {$brushes.removeClass("bounceInRight").addClass("bounceOutRight");}
-              }
-          );
-        function pathPrepare ($el) {
-          var lineLength = $el[0].getTotalLength();
-          $el.css("stroke-dasharray", lineLength);
-          $el.css("stroke-dashoffset", lineLength);
-        }
-
-        var $a1 = $("path#a1");
-        var $a2 = $("path#a2");
-        var $p1 = $("path#p1");
-        var $p2 = $("path#p2");
-        var $ainting = $("path#ainting");
-        var $line1 = $("path#line1");
-        var $dot1 = $("path#dot1");
-        var $dot2 = $("path#dot2");
-        var $That = $("path#That");
-        var $line2 = $("path#line2");
-        var $line3 = $("path#line3");
-        var $N = $("path#N");
-        var $ever = $("path#ever");
-        var $D = $("path#D");
-        var $ries = $("path#ries");
-        var $dot3 = $("path#dot3");
-
-        // prepare SVG
-        pathPrepare($a1);
-        pathPrepare($a2);
-        pathPrepare($p1);
-        pathPrepare($p2);
-        pathPrepare($ainting);
-        pathPrepare($dot1);
-        pathPrepare($dot2);
-        pathPrepare($line1);
-        pathPrepare($That);
-        pathPrepare($line2);
-        pathPrepare($line3);
-        pathPrepare($N);
-        pathPrepare($ever);
-        pathPrepare($D);
-        pathPrepare($ries);
-        pathPrepare($dot3);
-
-        // build tween
-        var tween = new TimelineMax()
-          .add(TweenMax.to($a1, .05, {strokeDashoffset: 0, ease:Linear.easeNone}))
-          .add(TweenMax.to($a2, .05, {strokeDashoffset: 0, ease:Linear.easeNone}))
-          .add(TweenMax.to($p1, .05, {strokeDashoffset: 0, ease:Linear.easeNone}))
-          .add(TweenMax.to($p2, .05, {strokeDashoffset: 0, ease:Linear.easeNone}))
-          .add(TweenMax.to($ainting, .05, {strokeDashoffset: 0, ease:Linear.easeNone})) 
-          .add(TweenMax.to($dot1, .05, {strokeDashoffset: 0, ease:Linear.easeNone}))
-          .add(TweenMax.to($dot2, .05, {strokeDashoffset: 0, ease:Linear.easeNone}))
-          .add(TweenMax.to($line1, .05, {strokeDashoffset: 0, ease:Linear.easeNone}))
-          .add(TweenMax.to($That, .1, {strokeDashoffset: 0, ease:Linear.easeNone}))
-          .add(TweenMax.to($line2, .05, {strokeDashoffset: 0, ease:Linear.easeNone}))
-          .add(TweenMax.to($line3, .05, {strokeDashoffset: 0, ease:Linear.easeNone}))
-          .add(TweenMax.to($N, .05, {strokeDashoffset: 0, ease:Linear.easeNone}))
-          .add(TweenMax.to($ever, .1, {strokeDashoffset: 0, ease:Linear.easeNone}))
-          .add(TweenMax.to($D, .05, {strokeDashoffset: 0, ease:Linear.easeNone}))
-          .add(TweenMax.to($ries, .1, {strokeDashoffset: 0, ease:Linear.easeNone}))  
-          .add(TweenMax.to($dot3, .05, {strokeDashoffset: 0, ease:Linear.easeNone}))
-          .add(TweenMax.from("path", 1, {opacity: 0, ease:Linear.easeNone}), 0)// change color during the whole thing
-          .add(TweenMax.to(".dripwrapper", .5, {opacity: 1, ease:Linear.easeNone}), 0);
-
-
-        // Pin both the Desk and About sections 
-        var startpin = new this.$scrollmagic.Scene({
-          duration: 770
-        })
-        .setPin(".start", {pushFollowers: false})
-        .addTo(controller);
-
-        var startpin1 = new this.$scrollmagic.Scene({
-          duration: 770
-        })
-        .setPin("#about")
-        .addTo(controller);
-
-        // Computer Easel Swap Scene
-        var SceneSwap = new this.$scrollmagic.Scene({
-          duration: 250,
-          offset:100
-        })
-        .setTween(swap)
-        .addTo(controller);
-
-        // Draw on SVG Text Scene
-        var SceneText = new this.$scrollmagic.Scene({
-          duration: 250,
-          offset:350,
-          tweenChanges: true
-        })
-        .setTween(tween)
-        .addTo(controller);
-      },
-      clock(){ 
-        setInterval( function() {
-        var seconds = new Date().getSeconds();
-        var sdegree = seconds * 6;
-        var srotate = "rotate(" + sdegree + "deg)";
-        $("#sec").css({"-moz-transform" : srotate, "-webkit-transform" : srotate});    
-        }, 1000 );
-        
-        setInterval( function() {
-        var hours = new Date().getHours();
-        var mins = new Date().getMinutes();
-        var hdegree = hours * 30 + (mins / 2);
-        var hrotate = "rotate(" + hdegree + "deg)";
-        $("#hour").css({"-moz-transform" : hrotate, "-webkit-transform" : hrotate});     
-        }, 1000 );
-
-        setInterval( function() {
-        var mins = new Date().getMinutes();
-        var mdegree = mins * 6;
-        var mrotate = "rotate(" + mdegree + "deg)";
-        $("#min").css({"-moz-transform" : mrotate, "-webkit-transform" : mrotate}); 
-        }, 1000 );
-      },
-      steam(){
-        (function () {
-          "use strict";
-          var i = 0; for (; i < 5; i += 1) {
-            setTimeout(function addSmoke() {
-              var time = Math.random() * 1000 + 3000,
-                  smoke = $('<div />', {
-                    class: 'smoke',
-                    css: {
-                      opacity: 0,
-                      left: Math.random() * 30
-                    }
-                  });             
-              $(smoke).appendTo('#viewport');
-              $.when(
-                $(smoke).animate({
-                  opacity: 1
-                }, 
-                { duration: time / 2,
-                  easing: 'linear',
-                  queue: false,
-                  complete: function () {
-                    $(smoke).animate({
-                      opacity: 0
-                    }, 
-                    { duration: time / 2,
-                      easing: 'linear',
-                      queue: false
-                    });
-                  }
-                }),
-
-                // animate movement
-                $(smoke).animate({
-                  bottom: $('#viewport').height()
-                }, 
-                { duration: time * 1.4,
-                  easing: 'linear',
-                  queue: false
-                })
-              ).then(function () {
-                $(smoke).remove();
-                addSmoke();
-              });
-            }, Math.random() * 10000);
-          }
-        }());
-      },
-      windowresize(){
-        window.addEventListener('resize', () => {window.location.reload();})
-        console.log(this.windowHeight);
-      },
-    },
-    mounted: function () {
-      this.animateStudio();
-      this.clock();
-      this.steam();
-      //this.windowresize();
     }
   }
 </script>
@@ -511,7 +185,7 @@ import MainFooter from './MainFooter'
 /* Contact */
 
 #contact {
-  background-color: #5691B6;
+  background-color: #7A6AEE;
   color: #FFF;
   padding-bottom: 80px;
 
@@ -530,6 +204,279 @@ import MainFooter from './MainFooter'
     justify-content: center;
     gap: 16px;
     margin-top: 24px;
+  }
+}
+</style>
+<style lang="scss">
+@keyframes hero-rise {
+  from { opacity: 0; translate: 0 18px; }
+}
+@keyframes hero-fade {
+  from { opacity: 0; }
+}
+
+/* Dark homepage, matching the Homepage frame in Figma.
+   Not scoped so it can reach the image feed, buttons and shared sections;
+   everything is keyed to .home-dark so other pages keep their light style. */
+$dk-bg: #0d1820;
+$dk-surface: #1b2730;
+$dk-text: #cfd6e0;
+$dk-muted: #798a99;
+$dk-accent: #7A6AEE;
+
+#app .home-dark {
+  background-color: $dk-bg;
+  color: $dk-text;
+
+  h1, h2, h3, h4, h5, h6, p {
+    color: $dk-text;
+  }
+  hr {
+    height: 2px;
+    background-color: $dk-text;
+    border: 0;
+  }
+
+  /* Hero: intro and quick facts on the dot grid */
+  #start.hero {
+    position: relative;
+    overflow: hidden;
+    height: auto;
+    min-height: 750px;
+    max-height: none;
+    margin: 0;
+    padding: 200px 48px 120px;
+    background: $dk-bg;
+    text-align: left;
+    /* The sphere sits just past the end of the text column, so the gap stays
+       small at every width: text column start + its width, minus the empty
+       margin inside the sphere's canvas (canvas half-width 390 - radius 327),
+       pulled in a little more so the dots nearly meet the text. */
+    --sphere-left: calc(48px + max(0px, (100% - 1440px) / 2) + min(765px, 0.58 * min(1344px, 100% - 96px)) - 40px);
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 48px;
+      max-width: 1344px;
+      margin: 0 auto;
+    }
+    .hero-main {
+      max-width: min(765px, 58%);
+    }
+    h1 {
+      margin: 0;
+      font-size: 48px;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      text-align: left;
+    }
+    .hero-intro {
+      margin: 0;
+      padding: 8px 0;
+      font-size: 16px;
+      line-height: 28px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 24px;
+    }
+    .hero-actions .btn {
+      margin: 0;
+    }
+    /* Spotlight glow from Figma: soft purple and blue light behind the name.
+       Figma's purple is #642EF8 and the blue is the site accent, both at 21%. */
+    .hero-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 820px 440px at 33% 22%, rgba(100, 46, 248, 0.21), transparent 70%),
+        radial-gradient(ellipse 720px 300px at 22% 40%, rgba(122, 106, 238, 0.12), transparent 70%),
+        radial-gradient(ellipse 1300px 520px at 50% -10%, rgba(100, 46, 248, 0.12), transparent 70%);
+    }
+    /* Fade the dot grid out behind the sphere so the two blend instead of
+       overlapping: clear at the sphere's center, back to full at its edge.
+       The center matches .hero-sphere (left 59% + half of 779px, top 142px + half of 788px). */
+    .dot-grid {
+      --sphere-x: calc(var(--sphere-left) + 390px);
+      --sphere-y: 536px;
+      -webkit-mask-image: radial-gradient(circle at var(--sphere-x) var(--sphere-y), transparent 0, transparent 230px, #000 380px);
+      mask-image: radial-gradient(circle at var(--sphere-x) var(--sphere-y), transparent 0, transparent 230px, #000 380px);
+    }
+    /* Sphere on the right, running off the bottom and right edges */
+    .hero-sphere {
+      position: absolute;
+      top: 142px;
+      left: var(--sphere-left);
+      width: 779px;
+      height: 788px;
+      pointer-events: none;
+    }
+  }
+
+  /* Hero text rises in on load, one line after another; sphere fades in */
+  @media (prefers-reduced-motion: no-preference) {
+    #start.hero .hero-main > * {
+      animation: hero-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    #start.hero .hero-main > :nth-child(1) { animation-delay: 0.05s; }
+    #start.hero .hero-main > :nth-child(2) { animation-delay: 0.16s; }
+    #start.hero .hero-main > :nth-child(3) { animation-delay: 0.27s; }
+    #start.hero .hero-sphere {
+      animation: hero-fade 1.6s ease 0.3s both;
+    }
+  }
+
+  /* About: three focus areas */
+  #about {
+    margin-top: 0;
+    padding: 46px 0 16px;
+    background-color: $dk-surface;
+
+    .about-icon {
+      display: block;
+      width: 72px;
+      height: 72px;
+      margin: 20px auto 0;
+    }
+    h3 {
+      margin: 0;
+      padding: 30px 0;
+      font-size: 21.6px;
+    }
+    p {
+      padding: 18px 0 50px;
+      margin: 0;
+      font-size: 16px;
+      line-height: 24px;
+    }
+  }
+
+  /* Portfolio */
+  #portfolio {
+    background-color: $dk-bg;
+
+    h2 {
+      color: $dk-text;
+    }
+    .portfolio-section .portfolio-item,
+    .portfolio-section .portfolio-item img {
+      background-color: $dk-surface;
+    }
+  }
+
+  /* Other work: full-width black band */
+  #other-works {
+    padding: 24px 0 40px;
+    background-color: #000;
+    text-align: center;
+
+    > h3 {
+      margin: 0;
+      font-size: 21.6px;
+      font-family: 'Inter', -apple-system, sans-serif;
+      text-transform: none;
+      letter-spacing: -0.015em;
+      font-weight: 600;
+    }
+    > hr {
+      margin: 8px auto 36px;
+    }
+    .other-cards {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+    a {
+      flex: 0 1 540px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 220px;
+      margin: 0;
+      padding: 20px;
+      border: 2px solid $dk-surface;
+      border-radius: 20px;
+      text-decoration: none;
+      transition: background-color 0.2s, border-color 0.2s;
+
+      img {
+        width: 72px;
+        height: 72px;
+      }
+      h3 {
+        margin: 0;
+        padding: 0;
+        font-size: 21.6px;
+      }
+      &:hover {
+        background-color: $dk-surface;
+        border-color: $dk-accent;
+      }
+    }
+  }
+
+  /* Reading list */
+  #reading {
+    background-color: $dk-surface;
+
+    ul li img {
+      border-color: transparent;
+    }
+  }
+
+  /* Contact */
+  #contact {
+    background-color: $dk-bg;
+  }
+}
+
+@media screen and (max-width: 991px) {
+  #app .home-dark #start.hero {
+    padding: 140px 24px 80px;
+
+    .hero-inner {
+      flex-direction: column;
+    }
+    .hero-main {
+      max-width: none;
+    }
+    .dot-grid {
+      -webkit-mask-image: radial-gradient(circle at calc(100% - 70px) calc(100% - 50px), transparent 0, transparent 130px, #000 230px);
+      mask-image: radial-gradient(circle at calc(100% - 70px) calc(100% - 50px), transparent 0, transparent 130px, #000 230px);
+    }
+    .hero-sphere {
+      top: auto;
+      bottom: -180px;
+      left: auto;
+      right: -160px;
+      width: 460px;
+      height: 460px;
+      opacity: 0.6;
+    }
+  }
+}
+
+@media screen and (max-width: 767px) {
+  #app .home-dark {
+    #start.hero h1 {
+      font-size: 36px;
+    }
+    #other-works .other-cards {
+      flex-direction: column;
+      align-items: stretch;
+    }
   }
 }
 </style>

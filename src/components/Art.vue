@@ -1,33 +1,33 @@
 <template>
-  <div class="art-page">
+  <div class="art-page page-dark">
     <vue-headful title="Paintings | Merissa Hermanson" />
-    <nav-bar />
+    <nav-bar dark />
       <div class="jumbotron painting-bkg">
       </div>
       <b-container class="portfolio-content">
         <b-row class="portfolio-section">
           <b-col col sm="12">
-            <h3>Oil & Acrylic</h3>
-            <hr />
+            <h3 v-reveal:label>Oil & Acrylic</h3>
+            <hr v-reveal:line="150" />
           </b-col>
         </b-row>
-        <img-feed art="art" img-category="paintings"></img-feed>
+        <img-feed art="art" img-category="paintings" :reveal="true"></img-feed>
         <b-row class="portfolio-section">
           <b-col col sm="12">
-            <h3>Watercolor</h3>
-            <hr />
+            <h3 v-reveal:label>Watercolor</h3>
+            <hr v-reveal:line="150" />
           </b-col>
         </b-row>
-        <img-feed art="art" img-category="watercolors"></img-feed>
+        <img-feed art="art" img-category="watercolors" :reveal="true"></img-feed>
         <b-row class="portfolio-section">
           <b-col col sm="12">
-            <h3>Charcoal</h3>
-            <hr />
+            <h3 v-reveal:label>Charcoal</h3>
+            <hr v-reveal:line="150" />
           </b-col>
         </b-row>
-       <img-feed art="art" img-category="charcoal"></img-feed>
+       <img-feed art="art" img-category="charcoal" :reveal="true"></img-feed>
       </b-container>
-    <main-footer />
+    <main-footer dark />
   </div>
 </template>
 <script>

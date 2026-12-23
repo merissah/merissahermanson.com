@@ -1,0 +1,9 @@
+<svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- AI-assisted design: a screen with sparkles. Same style as painting.svg / photography.svg. -->
+  <rect x="16" y="20" width="68" height="48" rx="9" fill="#7A6AEE"/>
+  <rect x="44" y="66" width="12" height="11" fill="#7A6AEE"/>
+  <rect x="31" y="75" width="38" height="7" rx="3.5" fill="#7A6AEE"/>
+  <path d="M46 30Q46 44 60 44Q46 44 46 58Q46 44 32 44Q46 44 46 30Z" fill="#1b2730"/>
+  <path d="M65 26Q65 33 72 33Q65 33 65 40Q65 33 58 33Q65 33 65 26Z" fill="#1b2730"/>
+  <circle cx="66" cy="54" r="3" fill="#1b2730"/>
+</svg>

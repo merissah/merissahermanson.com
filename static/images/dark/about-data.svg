@@ -1,0 +1,8 @@
+<svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Data-driven design: a magnifier over a bar chart. Same style as painting.svg / photography.svg. -->
+  <path d="M62 62L81 81" stroke="#7A6AEE" stroke-width="11" stroke-linecap="round"/>
+  <circle cx="43" cy="43" r="27" fill="#7A6AEE"/>
+  <rect x="29" y="46" width="7" height="13" rx="2" fill="#1b2730"/>
+  <rect x="39.5" y="35" width="7" height="24" rx="2" fill="#1b2730"/>
+  <rect x="50" y="41" width="7" height="18" rx="2" fill="#1b2730"/>
+</svg>

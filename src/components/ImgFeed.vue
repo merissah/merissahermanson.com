@@ -1,6 +1,6 @@
 <template>
   <b-row align-v="stretch" class="portfolio-section">
-    <b-col sm="6" v-for="image in images" :key="image.id" class="portfolio-item" :class="art">
+    <b-col sm="6" v-for="(image, i) in images" :key="image.id" class="portfolio-item" :class="art" v-reveal:wipe="reveal ? (i % 2) * 90 : false">
       <router-link v-on:click.native="scrollToTop" v-if="!art" :to="`${imgCategory}/${image.id}`">
         <b-img fluid :src="image.src" :alt="image.title"/>
         <div class="info">
@@ -32,7 +32,7 @@ import '../plugins/resource/simplelightbox.js'
 export default {
   name: 'img-feed',
   resource: 'ImgFeed',
-  props: ['imgCategory', 'art'],
+  props: ['imgCategory', 'art', 'reveal'],
 
   data() {
     return {

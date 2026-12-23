@@ -1,10 +1,10 @@
 <template>
-  <div class="design-page" :id="post">
+  <div class="design-page page-dark" :id="post">
     <vue-headful
       image="/static/images/home.png"
       :title="title + ' | Merissa Hermanson'"
     />
-    <nav-bar />
+    <nav-bar dark />
       <div class="jumbotron port-bkg" :style="getBgImg(image)">
         <ul class="nav-buttons">
           <li>
@@ -71,7 +71,7 @@
           </b-container>
         </section>
       </article>
-    <main-footer />
+    <main-footer dark />
   </div>
 </template>
 <script>
@@ -140,6 +140,13 @@ import VideoTemp from './VideoTemp'
       getBgImg(src) {
         return { backgroundImage: `url(${src})` }
       }
+    },
+    mounted () {
+      this.$revealAll('article h2, article h4, article p, .port-button .btn, .port-section h2, .port-section h3, .port-section h4, .port-section h5, .port-section p, .port-section li, .port-section img, .port-section video, .port-section .btn, .large-numbers')
+    },
+    // Post content arrives after mount, so pick up the new elements too
+    updated () {
+      this.$revealAll('article h2, article h4, article p, .port-button .btn, .port-section h2, .port-section h3, .port-section h4, .port-section h5, .port-section p, .port-section li, .port-section img, .port-section video, .port-section .btn, .large-numbers')
     },
     beforeMount() {
       if (!this.post) return;

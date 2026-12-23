@@ -14,7 +14,7 @@ export default {
 
 <style>
 #app {
-  font-family: 'Quicksand', sans-serif;
+  font-family: 'Inter', -apple-system, sans-serif;
   font-weight: 500;
   color: #4a5763;
   position: relative;

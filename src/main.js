@@ -9,6 +9,7 @@ import KsVueScrollmagic from 'ks-vue-scrollmagic'
 import VueHeadful from 'vue-headful'
 import * as resources from './resources'
 import resource from './plugins/resource'
+import reveal from './plugins/reveal'
 
 import 'bootstrap/dist/css/bootstrap.css'
 import 'bootstrap-vue/dist/bootstrap-vue.css'
@@ -17,6 +18,7 @@ import './plugins/resource/animatescroll.js'
 
 Vue.use(BootstrapVue)
 Vue.use(KsVueScrollmagic)
+Vue.use(reveal)
 Vue.component('vue-headful', VueHeadful)
 
 Vue.use(resource, {

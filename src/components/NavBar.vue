@@ -1,8 +1,8 @@
 <template>
-  <b-navbar toggleable="lg" type="light" id="navbar" fixed="top" class="navbar-default">
+  <b-navbar toggleable="lg" type="light" id="navbar" fixed="top" class="navbar-default" :class="{ 'navbar-dark-theme': dark }">
       <b-navbar-brand>
         <a href="/" class="logo" aria-label="Merissa Hermanson, Design Leader, home">
-          <img class="logo-mark" src="/static/images/logo-mark.svg" alt="" />
+          <img class="logo-mark" :src="dark ? '/static/images/logo-mark-outline.svg' : '/static/images/logo-mark-outline-dark.svg'" alt="" />
           <span class="logo-text">
             <span class="logo-name">Merissa Hermanson</span>
             <span class="logo-role">Design Leader</span>
@@ -23,6 +23,10 @@
 </template>
 <script type="text/javascript">
 export default {
+  props: {
+    // Light text on a dark, translucent bar (homepage)
+    dark: { type: Boolean, default: false }
+  },
   methods: {
     scroll: function (message) {
       $(message).animatescroll()
@@ -52,7 +56,7 @@ export default {
         color:#798a99;
 
         &:hover {
-          background-color: #5691B6;
+          background-color: #7A6AEE;
           color: white;
         }
       }
@@ -68,7 +72,7 @@ export default {
     display: flex;
     align-items: center;
     gap: 12px;
-    font-family: 'Quicksand', sans-serif;
+    font-family: 'Inter', -apple-system, sans-serif;
     color: #1f2a33;
     white-space: nowrap;
     text-decoration: none;
@@ -78,8 +82,8 @@ export default {
       text-decoration: none;
     }
     .logo-mark {
-      width: 44px;
-      height: 44px;
+      width: 47px;
+      height: 47px;
       flex-shrink: 0;
     }
     .logo-text {
@@ -105,8 +109,34 @@ export default {
 
   .navbar-default .navbar-nav li a:hover, .navbar-default .navbar-nav .active a, 
   .navbar-default .navbar-nav .active a:hover, .navbar-default .navbar-nav .active a:focus {
-    background-color: #5691B6;
+    background-color: #7A6AEE;
     color: white;
+  }
+
+  /* Dark theme: translucent bar with light text, used over the dark homepage */
+  #navbar.navbar-default.navbar-dark-theme {
+    background-color: rgba(13, 24, 32, 0.6);
+    border-color: rgba(207, 214, 224, 0.12);
+
+    .logo,
+    .logo:hover,
+    .logo-role {
+      color: #f5f5f5;
+    }
+    li a {
+      color: #cfd6e0;
+    }
+    .navbar-toggler {
+      border-color: rgba(207, 214, 224, 0.4);
+    }
+    ::v-deep .navbar-toggler-icon {
+      filter: invert(1);
+    }
+    @media screen and (max-width: 991px) {
+      .navbar-collapse {
+        background-color: #0d1820;
+      }
+    }
   }
 
   @media screen and (max-width: 767px) {
