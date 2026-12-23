@@ -473,9 +473,22 @@ $dk-accent: #7A6AEE;
     #start.hero h1 {
       font-size: 36px;
     }
+    /* Painting and Photography stay side by side, just more compact */
     #other-works .other-cards {
-      flex-direction: column;
-      align-items: stretch;
+      gap: 12px;
+    }
+    #other-works a {
+      flex: 1 1 0;
+      width: auto;
+      min-width: 0;
+      height: 160px;
+      padding: 12px;
+      border-radius: 16px;
+
+      img {
+        width: 56px;
+        height: 56px;
+      }
     }
   }
 }

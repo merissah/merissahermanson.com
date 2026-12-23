@@ -6,6 +6,5 @@ import jQuery from 'jquery'
 // (previously injected by webpack's ProvidePlugin).
 window.$ = window.jQuery = jQuery
 
-// GSAP 1.x (bundled in ks-vue-scrollmagic) attaches TweenMax, TimelineMax,
-// Linear etc. to `global` when it exists; Home.vue uses them as globals.
+// Some older browser libraries look for a Node-style `global`.
 window.global = window

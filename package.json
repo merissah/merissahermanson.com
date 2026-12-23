@@ -17,7 +17,6 @@
     "bootstrap": "^4.6.2",
     "bootstrap-vue": "^2.23.1",
     "jquery": "^3.7.1",
-    "ks-vue-scrollmagic": "^1.0.2",
     "lodash.merge": "^4.6.2",
     "vue": "^2.7.16",
     "vue-headful": "^2.1.0",

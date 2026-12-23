@@ -1,5 +1,5 @@
 <template>
-  <b-row align-v="stretch" class="portfolio-section">
+  <b-row align-v="stretch" class="portfolio-section" :class="{ 'art-grid': art }">
     <b-col sm="6" v-for="(image, i) in images" :key="image.id" class="portfolio-item" :class="art" v-reveal:wipe="reveal ? (i % 2) * 90 : false">
       <router-link v-on:click.native="scrollToTop" v-if="!art" :to="`${imgCategory}/${image.id}`">
         <b-img fluid :src="image.src" :alt="image.title"/>
@@ -66,28 +66,37 @@ export default {
 
 @import '../assets/sass/simplelightbox.scss';
 
-  .portfolio-item.art {
+  /* Paintings: a centered grid that always fills the row,
+     4 columns on large screens, 3 on medium, 2 on small */
+  .art-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 1110px;
+    margin: 0 auto 20px;
+    padding: 0;
+  }
+  .art-grid .portfolio-item.art {
+    flex: none;
+    width: 100%;
+    max-width: none;
+    margin: 0;
     text-align: center;
-    -ms-flex: 0 0 22.6%;
-    flex: 0 0 22.6%;
-    max-width: 22.6%;
     img {
-      padding:0;
-      margin:0;
+      padding: 0;
+      margin: 0;
+      width: 100%;
     }
   }
-   @media screen and (min-width: 768px) and (max-width: 991px) {
-    .portfolio-item.art {
-      -ms-flex: 0 0 46.8%;
-      flex: 0 0 46.8%;
-      max-width: 46.8%;
+  @media screen and (max-width: 1199px) {
+    .art-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
   @media screen and (max-width: 767px) {
-    .portfolio-item.art {
-      -ms-flex: 0 0 45.85%;
-      flex: 0 0 45.85%;
-      max-width: 45.85%;
+    .art-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
     }
   }
 
