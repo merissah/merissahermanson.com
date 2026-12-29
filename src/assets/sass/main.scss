@@ -1468,24 +1468,50 @@ html {
     text-transform: none;
     letter-spacing: -0.015em;
   }
+  // Nav and logo type from the Figma nav bar
   #navbar.navbar-default li a {
-    font-family: $font-mono;
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    font-family: 'Quicksand', $font-inter;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 21px;
+    padding: 25px 8px;
+    letter-spacing: 0;
+  }
+  #navbar .logo {
+    gap: 12px;
+  }
+  #navbar .logo .logo-mark {
+    width: 44px;
+    height: 44px;
   }
   #navbar .logo .logo-name {
-    font-family: $font-inter;
-    font-weight: 600;
-    font-size: 24px;
-    letter-spacing: -0.02em;
+    font-family: 'Allison', cursive;
+    font-weight: 400;
+    font-size: 32px;
+    line-height: 27px;
+    letter-spacing: 0;
   }
   #navbar .logo .logo-role {
-    font-family: $font-mono;
-    font-weight: 500;
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-family: $font-inter;
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 13px;
+    letter-spacing: 5px;
+    margin-top: 4px;
+    padding-left: 2px;
+  }
+  @media screen and (max-width: 767px) {
+    #navbar .logo .logo-name {
+      font-size: 28px;
+      line-height: 24px;
+    }
+    #navbar .logo .logo-role {
+      font-size: 11px;
+      letter-spacing: 3.5px;
+    }
+    #navbar.navbar-default li a {
+      padding: 20px 15px;
+    }
   }
   // One button size everywhere, matching the hero buttons in Figma
   .btn,

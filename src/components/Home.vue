@@ -12,7 +12,7 @@
       <particle-sphere class="hero-sphere" />
       <div class="hero-inner">
         <div class="hero-main">
-          <h1>Merissa Hermanson</h1>
+          <h1 class="hero-name">Merissa Hermanson</h1>
           <p class="hero-intro">Product design leader with 16+ years shaping complex enterprise software, AI experiences, and design systems. Combines hands-on design expertise with strategic leadership to build strong teams, align stakeholders, and turn ambiguous customer and business problems into cohesive product strategies and scalable experiences.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="/#about" @click.prevent="scrollTo('#about')">See my profile</a>
@@ -267,6 +267,13 @@ $dk-accent: #7A6AEE;
     .hero-main {
       max-width: min(765px, 58%);
     }
+    /* Name in Inter ExtraLight, as in the Figma hero */
+    h1.hero-name {
+      font-size: 48px;
+      font-weight: 200;
+      line-height: 57.6px;
+      letter-spacing: 0;
+    }
     h1 {
       margin: 0;
       font-size: 48px;
@@ -279,7 +286,9 @@ $dk-accent: #7A6AEE;
       margin: 0;
       padding: 8px 0;
       font-size: 16px;
+      font-weight: 500;
       line-height: 28px;
+      letter-spacing: 0;
     }
     .hero-actions {
       display: flex;
@@ -476,6 +485,10 @@ $dk-accent: #7A6AEE;
   #app .home-dark {
     #start.hero h1 {
       font-size: 36px;
+    }
+    #start.hero h1.hero-name {
+      font-size: 38px;
+      line-height: 46px;
     }
     /* Painting and Photography stay side by side, just more compact */
     #other-works .other-cards {
