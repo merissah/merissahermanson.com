@@ -7,29 +7,40 @@
 <script>
 // Slowly rotating sphere of dots. Based on the Particle Sphere component by
 // AI Canvas (https://aicanvas.me/components/particle-sphere, MIT license),
-// redrawn on a 2D canvas (no three.js) with round dots in the same colors
-// as the DotGrid hero background.
+// redrawn on a 2D canvas (no three.js) with round dots, each a random color
+// from the site palette.
 const PARTICLE_COUNT = 1400
-const SPEED = 0.0008 // radians per frame (the original turns 5x faster)
+// Speeds are per 60fps frame and scaled by real frame time, so the sphere
+// moves the same on 60Hz and 120Hz screens.
+const SPEED = 0.0016 // idle spin, radians per frame
 const TILT_X = 0.28
 // Mouse interaction
 const LEAN_YAW = 0.35 // max turn toward the cursor, left/right (radians)
 const LEAN_PITCH = 0.22 // max tilt toward the cursor, up/down (radians)
-const LEAN_EASE = 0.035 // how quickly the lean follows the cursor
+const LEAN_EASE = 0.068 // how quickly the lean follows the cursor
 const GLOW_RADIUS = 150 // px around the cursor where dots light up
+// Click and drag to spin: while the mouse is pressed on the sphere, moving it
+// drags the surface along with the cursor, and the spin coasts on after
+// release. Hovering only leans the sphere and lights up dots. Faster moves push
+// harder, so a slow drag nudges it while a fast flick (about 1500px/s) carries
+// it all the way around.
+const DRAG_GAIN = 0.55 // surface speed relative to a slow cursor...
+const FLICK_GAIN = 1 / 1200 // ...plus this much more per px/s of cursor speed
+const FRICTION = 0.97 // share of extra spin kept each frame
+const MAX_SPIN = 0.18 // cap on extra spin, radians per frame
 
 export default {
   name: 'ParticleSphere',
   props: {
     // "r,g,b" strings, matching DotGrid
-    dot: { type: String, default: '207,214,224' },
-    highlight: { type: String, default: '122,106,238' }
+    // Each dot gets one of these at random ("r,g,b"). From the Figma palette:
+    // blue #009CEB, violet #7B56DB, teal #00CDAF.
+    colors: { type: Array, default: () => ['0,156,235', '123,86,219', '0,205,175'] }
   },
   mounted () {
     const canvas = this.$refs.canvas
     const ctx = canvas.getContext('2d')
-    const [r0, g0, b0] = this.dot.split(',').map(Number)
-    const [r1, g1, b1] = this.highlight.split(',').map(Number)
+    const palette = this.colors.map(c => c.split(',').map(Number))
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
     // Points spread evenly over a slightly fuzzy sphere shell
@@ -41,13 +52,10 @@ export default {
       const x = r * Math.sin(theta) * Math.cos(phi)
       const y = r * Math.cos(theta)
       const z = r * Math.sin(theta) * Math.sin(phi)
-      // Upper half leans to the accent blue, lower half to the light gray dots
-      const mix = Math.max(0, Math.min(1, (y / r + 1) / 2))
+      const [cr, cg, cb] = palette[Math.floor(Math.random() * palette.length)]
       pts.push({
         x, y, z,
-        cr: r0 + (r1 - r0) * mix,
-        cg: g0 + (g1 - g0) * mix,
-        cb: b0 + (b1 - b0) * mix,
+        cr, cg, cb,
         b: 0 // how lit the dot is by the cursor, 0 to 1
       })
     }
@@ -72,10 +80,43 @@ export default {
     let leanY = 0
     let targetX = 0
     let targetY = 0
+    let spin = 0 // extra spin from flicks, radians per frame
+    let lastX = null
+    let lastTime = 0
+    let dragging = false
     const area = canvas.closest('section') || canvas.parentElement
+    const isOverSphere = (clientX, clientY) => {
+      const c = canvas.getBoundingClientRect()
+      const radius = Math.min(c.width, c.height) * 0.42
+      const ddx = clientX - (c.left + c.width / 2)
+      const ddy = clientY - (c.top + c.height / 2)
+      return radius > 0 && ddx * ddx + ddy * ddy < radius * radius * 1.1
+    }
+    const setCursor = over => {
+      area.style.cursor = dragging ? 'grabbing' : (over ? 'grab' : '')
+    }
     const updateFromClient = (clientX, clientY) => {
       const c = canvas.getBoundingClientRect()
       mouse = { x: clientX - c.left, y: clientY - c.top }
+      const radius = Math.min(c.width, c.height) * 0.42
+      const now = performance.now()
+      // While pressed, sideways movement drags the spin (anywhere, so a
+      // flick that ends off the sphere still counts)
+      if (dragging && lastX !== null && radius > 0) {
+        // cursor speed as radians of sphere per 60fps frame
+        const dt = Math.max(4, now - lastTime)
+        const pxPerSec = ((clientX - lastX) / dt) * 1000
+        const gain = DRAG_GAIN + Math.abs(pxPerSec) * FLICK_GAIN
+        const w = (pxPerSec / 60) / radius * gain
+        // speed it up or turn it around, but a slower move never brakes it
+        if (Math.abs(w) > Math.abs(spin) || (Math.abs(w) > 0.002 && Math.sign(w) !== Math.sign(spin))) {
+          spin += (w - spin) * 0.5
+        }
+        spin = Math.max(-MAX_SPIN, Math.min(MAX_SPIN, spin))
+      }
+      lastX = clientX
+      lastTime = now
+      setCursor(isOverSphere(clientX, clientY))
       const a = area.getBoundingClientRect()
       const inside = clientX >= a.left && clientX <= a.right && clientY >= a.top && clientY <= a.bottom
       if (inside) {
@@ -90,17 +131,42 @@ export default {
       }
     }
     const onMouseMove = e => updateFromClient(e.clientX, e.clientY)
+    const startDrag = (clientX, clientY) => {
+      if (!isOverSphere(clientX, clientY)) return false
+      dragging = true
+      lastX = clientX
+      lastTime = performance.now()
+      setCursor(true)
+      return true
+    }
+    const endDrag = e => {
+      if (!dragging) return
+      dragging = false
+      setCursor(!!(e && e.clientX !== undefined && isOverSphere(e.clientX, e.clientY)))
+    }
+    const onMouseDown = e => {
+      if (e.button !== 0 || (e.target.closest && e.target.closest('a, button'))) return
+      // stop the drag from selecting text
+      if (startDrag(e.clientX, e.clientY)) e.preventDefault()
+    }
+    const onTouchStart = e => {
+      const tp = e.touches[0]
+      if (tp) startDrag(tp.clientX, tp.clientY)
+    }
     const onTouchMove = e => {
       const tp = e.touches[0]
       if (tp) updateFromClient(tp.clientX, tp.clientY)
     }
     const clearPointer = () => {
       mouse = null
+      lastX = null
       targetX = 0
       targetY = 0
+      endDrag()
     }
 
     let t = 0
+    let lastFrame = 0
     let animId = 0
     let alive = true
 
@@ -145,9 +211,11 @@ export default {
         const baseA = 0.18 + depth * 0.72
         const alpha = baseA + (0.95 - baseA) * p.b
         const sz = (1 + depth * 0.9) * dotScale * (1 + p.b * 0.8)
-        const r = Math.round(p.cr + (r1 - p.cr) * p.b)
-        const g = Math.round(p.cg + (g1 - p.cg) * p.b)
-        const b = Math.round(p.cb + (b1 - p.cb) * p.b)
+        // Lit dots brighten toward white, keeping their own color
+        const lift = p.b * 0.45
+        const r = Math.round(p.cr + (255 - p.cr) * lift)
+        const g = Math.round(p.cg + (255 - p.cg) * lift)
+        const b = Math.round(p.cb + (255 - p.cb) * lift)
         ctx.fillStyle = `rgba(${r},${g},${b},${alpha.toFixed(2)})`
         // Round dots: squares read as pixels once the sphere is large
         ctx.beginPath()
@@ -158,9 +226,16 @@ export default {
 
     const frame = () => {
       if (!alive) return
-      t += SPEED
-      leanX += (targetX - leanX) * LEAN_EASE
-      leanY += (targetY - leanY) * LEAN_EASE
+      // k = frames elapsed at 60fps (0.5 on a 120Hz screen)
+      const now = performance.now()
+      const k = lastFrame ? Math.max(0.25, Math.min(4, (now - lastFrame) / (1000 / 60))) : 1
+      lastFrame = now
+      t += (SPEED + spin) * k
+      spin *= Math.pow(FRICTION, k)
+      if (Math.abs(spin) < 0.00005) spin = 0
+      const ease = 1 - Math.pow(1 - LEAN_EASE, k)
+      leanX += (targetX - leanX) * ease
+      leanY += (targetY - leanY) * ease
       draw()
       animId = requestAnimationFrame(frame)
     }
@@ -171,6 +246,10 @@ export default {
       draw()
     } else {
       window.addEventListener('mousemove', onMouseMove, { passive: true })
+      window.addEventListener('mousedown', onMouseDown)
+      window.addEventListener('mouseup', endDrag)
+      window.addEventListener('blur', endDrag)
+      window.addEventListener('touchstart', onTouchStart, { passive: true })
       window.addEventListener('touchmove', onTouchMove, { passive: true })
       window.addEventListener('touchend', clearPointer, { passive: true })
       window.addEventListener('touchcancel', clearPointer, { passive: true })
@@ -188,6 +267,11 @@ export default {
       cancelAnimationFrame(animId)
       ro.disconnect()
       window.removeEventListener('mousemove', onMouseMove)
+      window.removeEventListener('mousedown', onMouseDown)
+      window.removeEventListener('mouseup', endDrag)
+      window.removeEventListener('blur', endDrag)
+      window.removeEventListener('touchstart', onTouchStart)
+      area.style.cursor = ''
       window.removeEventListener('touchmove', onTouchMove)
       window.removeEventListener('touchend', clearPointer)
       window.removeEventListener('touchcancel', clearPointer)

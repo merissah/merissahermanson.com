@@ -13,7 +13,7 @@
       <div class="hero-inner">
         <div class="hero-main">
           <h1>Merissa Hermanson</h1>
-          <p class="hero-intro">Product design leader with 16+ years of experience shaping complex enterprise software, AI-powered experiences, and scalable design systems. Combines hands-on product design expertise with strategic leadership, building high-performing teams and driving cross-organizational alignment. Experienced translating ambiguous customer and business problems into cohesive product strategies, scalable experiences, and measurable organizational impact.</p>
+          <p class="hero-intro">Product design leader with 16+ years shaping complex enterprise software, AI experiences, and design systems. Combines hands-on design expertise with strategic leadership to build strong teams, align stakeholders, and turn ambiguous customer and business problems into cohesive product strategies and scalable experiences.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="/#about" @click.prevent="scrollTo('#about')">See my profile</a>
           </div>
@@ -242,15 +242,15 @@ $dk-accent: #7A6AEE;
     position: relative;
     overflow: hidden;
     height: auto;
-    min-height: 750px;
+    min-height: 600px;
     max-height: none;
     margin: 0;
-    padding: 200px 48px 120px;
+    padding: 150px 48px 90px;
     background: $dk-bg;
     text-align: left;
     /* The sphere sits just past the end of the text column, so the gap stays
        small at every width: text column start + its width, minus the empty
-       margin inside the sphere's canvas (canvas half-width 390 - radius 327),
+       margin inside the sphere's canvas (canvas half-width 350 - radius 294),
        pulled in a little more so the dots nearly meet the text. */
     --sphere-left: calc(48px + max(0px, (100% - 1440px) / 2) + min(765px, 0.58 * min(1344px, 100% - 96px)) - 40px);
 
@@ -303,20 +303,20 @@ $dk-accent: #7A6AEE;
     }
     /* Fade the dot grid out behind the sphere so the two blend instead of
        overlapping: clear at the sphere's center, back to full at its edge.
-       The center matches .hero-sphere (left 59% + half of 779px, top 142px + half of 788px). */
+       The center matches .hero-sphere (its left + half of 700px, top 80px + half of 708px). */
     .dot-grid {
-      --sphere-x: calc(var(--sphere-left) + 390px);
-      --sphere-y: 536px;
-      -webkit-mask-image: radial-gradient(circle at var(--sphere-x) var(--sphere-y), transparent 0, transparent 230px, #000 380px);
-      mask-image: radial-gradient(circle at var(--sphere-x) var(--sphere-y), transparent 0, transparent 230px, #000 380px);
+      --sphere-x: calc(var(--sphere-left) + 350px);
+      --sphere-y: 434px;
+      -webkit-mask-image: radial-gradient(circle at var(--sphere-x) var(--sphere-y), transparent 0, transparent 205px, #000 340px);
+      mask-image: radial-gradient(circle at var(--sphere-x) var(--sphere-y), transparent 0, transparent 205px, #000 340px);
     }
     /* Sphere on the right, running off the bottom and right edges */
     .hero-sphere {
       position: absolute;
-      top: 142px;
+      top: 80px; /* keeps ~50px between the top dots and the nav */
       left: var(--sphere-left);
-      width: 779px;
-      height: 788px;
+      width: 700px;
+      height: 708px;
       pointer-events: none;
     }
   }
@@ -339,6 +339,10 @@ $dk-accent: #7A6AEE;
     margin-top: 0;
     padding: 46px 0 16px;
     background-color: $dk-surface;
+
+    h2 {
+      padding-top: 24px;
+    }
 
     .about-icon {
       display: block;
@@ -444,7 +448,7 @@ $dk-accent: #7A6AEE;
 
 @media screen and (max-width: 991px) {
   #app .home-dark #start.hero {
-    padding: 140px 24px 80px;
+    padding: 120px 24px 64px;
 
     .hero-inner {
       flex-direction: column;
