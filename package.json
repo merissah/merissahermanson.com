@@ -8,8 +8,9 @@
   "scripts": {
     "dev": "vite",
     "start": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --mode work",
     "preview": "vite preview --port 8080",
+    "preview:protected": "./scripts/preview-protected.sh",
     "lint": "eslint src",
     "deploy": "npm run build && ./deploy.sh"
   },

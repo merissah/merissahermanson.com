@@ -56,7 +56,32 @@
               <h3 v-reveal:label>Case studies</h3>
               <hr v-reveal:line="150" />
             </b-col>
-            <img-feed img-category="study" :reveal="true"></img-feed>
+            <img-feed img-category="study" :reveal="true">
+              <template #default>
+                <b-col sm="6" v-for="study in lockedStudies" :key="study.slug" class="portfolio-item" :style="{ order: tileOrder[study.slug] }" v-reveal:wipe="((tileOrder[study.slug] - 1) % 2) * 90">
+                  <a :href="`/work/${study.slug}`">
+                    <b-img v-if="study.thumb" fluid :src="study.thumb" :alt="study.title" />
+                    <template v-else>
+                      <!-- Empty image the shape of the other thumbnails, so this tile sizes like them -->
+                      <b-img fluid :src="blankThumb" alt="" />
+                      <div class="coming-soon">
+                        <h4>{{ study.title }}</h4>
+                        <p>Coming soon</p>
+                      </div>
+                    </template>
+                    <span class="lock-badge"><span class="lock-icon" aria-hidden="true"></span>Password</span>
+                    <div class="info">
+                      <div class="info-content-wrap">
+                        <div class="info-content">
+                          <h3>{{ study.title }}</h3>
+                          <p>Password protected</p>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </b-col>
+              </template>
+            </img-feed>
           </b-row>
           <b-row class="portfolio-section" id="web">
             <b-col col sm="12">
@@ -113,6 +138,9 @@ import ImgFeed from './ImgFeed'
 import MainFooter from './MainFooter'
 import DotGrid from './DotGrid'
 import ParticleSphere from './ParticleSphere'
+// Titles and public thumbnails only; the studies themselves are in the
+// separate /work/ bundle.
+import studies from '../work/studies'
   export default {
     name: 'home',
     components: { NavBar, ImgFeed, MainFooter, DotGrid, ParticleSphere },
@@ -125,6 +153,12 @@ import ParticleSphere from './ParticleSphere'
     },
     data() {
       return {
+        // The navigation study has no public thumbnail yet, so its tile shows text
+        blankThumb: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1080' height='762'/%3E",
+        lockedStudies: [{ slug: 'navigation', title: 'Splunk Unified Navigation', thumb: '' }, ...studies],
+        // Homepage order of the case study tiles: the public Downdetector study is 3
+        // (set in the styles below).
+        tileOrder: { navigation: 1, 'speedtest-intelligence': 2, 'dd-enterprise': 4 },
         reads: [
           {img: '/static/images/read-manager.jpg'},
           {img: '/static/images/read-leaders-eat-last.jpg'},
@@ -145,6 +179,77 @@ import ParticleSphere from './ParticleSphere'
 </script>
 
 <style lang="scss" scoped>
+/* Locked case study cards (link to the password-protected /work/ folder) */
+/* Case study thumbnails are all 1080 x 762 so the tiles match each other */
+/* The public Downdetector tile comes from img-feed; it goes third */
+#case-studies ::v-deep .portfolio-item {
+  order: 3;
+}
+.lock-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(13, 24, 32, 0.8);
+  color: #fff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+.lock-icon {
+  position: relative;
+  width: 10px;
+  height: 8px;
+  margin-top: 4px;
+  border-radius: 2px;
+  background: currentColor;
+  &::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: -5px;
+    width: 6px;
+    height: 7px;
+    border: 1.5px solid currentColor;
+    border-bottom: 0;
+    border-radius: 3px 3px 0 0;
+  }
+}
+
+/* Navigation study tile: text in place of a thumbnail */
+.coming-soon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(ellipse at 50% 0%, rgba(122, 106, 238, 0.16), transparent 70%);
+  text-align: center;
+  pointer-events: none;
+  h4 {
+    margin: 0 0 8px;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  p {
+    margin: 0;
+    color: #798a99;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+}
+
 /* About */
 
 #about {

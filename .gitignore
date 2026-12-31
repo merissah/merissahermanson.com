@@ -30,3 +30,12 @@ yarn-error.log*
 /static/images/sti-flow2.svg alias
 /static/images/Artboard 1.svg
 /static/images/me-screenshot 2.png
+
+# Case studies that must never reach this public repo (pre-release work).
+# Pages go in src/work/private, their images in work/private. They are built
+# into the password-protected /work/ folder only.
+/src/work/private/
+/work/private/
+
+# Local password preview (scripts/preview-protected.sh)
+/.preview-protected/

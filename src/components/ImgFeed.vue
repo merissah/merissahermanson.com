@@ -23,6 +23,8 @@
         </div>
       </a>
     </b-col>
+    <!-- Extra tiles in the same grid (the homepage's locked case studies) -->
+    <slot :count="images.length"></slot>
   </b-row>
 </template>
 

@@ -1,5 +1,6 @@
 import { fileURLToPath, URL } from 'node:url'
-import { cpSync } from 'node:fs'
+import { cpSync, existsSync } from 'node:fs'
+import { extname } from 'node:path'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue2'
 
@@ -19,9 +20,51 @@ const copyStaticDir = () => ({
   }
 })
 
-export default defineConfig({
-  plugins: [vue(), copyStaticDir()],
+// The password-protected case studies (/work/) are a second app with their own
+// entry, work/index.html, built on their own (vite build --mode work) into
+// dist/work/ so their text and images never land in the public bundle or in
+// dist/static. Their images live in work/images and work/video; anything that
+// must stay out of the public git repo goes in work/private (git-ignored).
+const copyWorkDir = () => ({
+  name: 'copy-work-dir',
+  apply: 'build',
+  closeBundle () {
+    for (const dir of ['images', 'video', 'private']) {
+      if (existsSync(`${root}work/${dir}`)) {
+        cpSync(`${root}work/${dir}`, `${root}dist/work/${dir}`, { recursive: true })
+      }
+    }
+    cpSync(`${root}work/.htaccess`, `${root}dist/work/.htaccess`)
+  }
+})
+
+// Single-page fallback for /work/... in the dev and preview servers (on the
+// live site, work/.htaccess does this): any address under /work/ without a
+// file extension loads work/index.html.
+const workFallback = () => {
+  const rewrite = (req, res, next) => {
+    const path = req.url.split('?')[0]
+    if (/^\/work(\/|$)/.test(path) && !extname(path)) req.url = '/work/index.html'
+    next()
+  }
+  return {
+    name: 'work-fallback',
+    configureServer (server) { server.middlewares.use(rewrite) },
+    configurePreviewServer (server) { server.middlewares.use(rewrite) }
+  }
+}
+
+export default defineConfig(({ mode }) => ({
+  plugins: [vue(), workFallback(), mode === 'work' ? copyWorkDir() : copyStaticDir()],
   publicDir: false,
+  build: mode === 'work'
+    ? {
+        // Runs after the main build: keep its output, put everything in dist/work.
+        emptyOutDir: false,
+        assetsDir: 'work/assets',
+        rollupOptions: { input: fileURLToPath(new URL('./work/index.html', import.meta.url)) }
+      }
+    : {},
   resolve: {
     // Exact-match (regex) aliases, so a replacement that starts with the
     // package name is not matched again.
@@ -40,10 +83,10 @@ export default defineConfig({
   // Only the site's own page is an entry point; the PHP photography gallery
   // (and its hundreds of cached .html files) is not part of this app.
   optimizeDeps: {
-    entries: ['index.html']
+    entries: ['index.html', 'work/index.html']
   },
   server: {
     port: 8080,
     watch: { ignored: ['**/photography/**', '**/dist/**'] }
   }
-})
+}))

@@ -1,23 +1,24 @@
 {
-  "results": [{
-    "title": "Downdetector App",
-    "src": "/static/images/dd-apps.png",
-    "id": "dd-apps"
-  }, {
-    "title": "TowerSource",
-    "src": "/static/images/ts.png",
-    "id": "ts"
-  }, {
-    "title": "Sensorly Website",
-    "src": "/static/images/sensorly.png",
-    "id": "sensorly"
-  }, {
-    "title": "Sensorly Apps",
-    "src": "/static/images/sensorly-apps.png",
-    "id": "sensorly-apps"
-  }, {
-    "title": "Map Elements",
-    "src": "/static/images/me.png",
-    "id": "me"
-  }]
+  "results": [
+    {
+      "title": "TowerSource",
+      "src": "/static/images/ts.png",
+      "id": "ts"
+    },
+    {
+      "title": "Sensorly Website",
+      "src": "/static/images/sensorly.png",
+      "id": "sensorly"
+    },
+    {
+      "title": "Sensorly Apps",
+      "src": "/static/images/sensorly-apps.png",
+      "id": "sensorly-apps"
+    },
+    {
+      "title": "Map Elements",
+      "src": "/static/images/me.png",
+      "id": "me"
+    }
+  ]
 }

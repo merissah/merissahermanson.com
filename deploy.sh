@@ -25,6 +25,24 @@ if [[ ! -f dist/index.html ]]; then
   exit 1
 fi
 
+# /work/ (the case studies) is password protected by dist/work/.htaccess.
+# Point it at the password file on the server: WORK_HTPASSWD in .env.deploy,
+# an absolute path outside the web folder. Never upload /work/ unprotected.
+WORK_HTPASSWD="${WORK_HTPASSWD:-}"
+if [[ ! -f dist/work/.htaccess ]]; then
+  echo "dist/work/.htaccess is missing - run 'npm run build'." >&2
+  exit 1
+fi
+if [[ "$WORK_HTPASSWD" != /* ]]; then
+  echo "Set WORK_HTPASSWD in .env.deploy to the absolute path of the /work/ password file on the server." >&2
+  exit 1
+fi
+sed -i.bak "s#__HTPASSWD_FILE__#${WORK_HTPASSWD}#" dist/work/.htaccess && rm dist/work/.htaccess.bak
+if grep -q "__HTPASSWD_FILE__" dist/work/.htaccess || ! grep -q "^Require valid-user" dist/work/.htaccess; then
+  echo "dist/work/.htaccess is not set up for password protection - not deploying." >&2
+  exit 1
+fi
+
 # No --delete: the server also holds the /photography gallery and its own
 # .htaccess, which are not part of this build and must be left alone.
 # .deployignore lists files that stay in the repo but must never go live.

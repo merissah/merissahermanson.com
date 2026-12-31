@@ -5,20 +5,28 @@
       :title="title + ' | Merissa Hermanson'"
     />
     <nav-bar dark />
-      <div class="jumbotron port-bkg" :style="getBgImg(image)">
-        <ul class="nav-buttons">
-          <li>
-            <a id="left-arrow" :href="designNav[0]"></a>
-          </li>
-          <li>
-            <a id="right-arrow" :href="designNav[1]"></a>
-          </li>
-        </ul>
-      </div>
       <article v-if="post" >
-        <b-container>
-          <b-row class="port-button">
-            <b-col>
+        <header class="study-hero">
+          <b-container>
+            <project-nav :current="post" />
+            <p class="study-hero__eyebrow">Design<template v-if="company"> · {{ company }}</template></p>
+            <h1>{{ title }}</h1>
+            <div class="study-hero__lede" v-html="content"></div>
+            <dl class="study-hero__details">
+              <div>
+                <dt>Product</dt>
+                <dd>{{ product }}</dd>
+              </div>
+              <div>
+                <dt>Ship date</dt>
+                <dd v-html="date"></dd>
+              </div>
+              <div>
+                <dt>My role</dt>
+                <dd>{{ role }}</dd>
+              </div>
+            </dl>
+            <div v-if="link || iosLink || androidLink" class="study-hero__actions">
               <b-button v-if="link" target="_blank" v-bind:href="link" variant="primary">
                 View Site
               </b-button>
@@ -28,24 +36,12 @@
               <b-button v-if="androidLink" target="_blank" v-bind:href="androidLink" variant="primary">
                 View on Google Play
               </b-button>
-            </b-col>
-          </b-row>
-          <b-row>
-            <b-col cols="12" md="9">
-              <h2>{{ title }}</h2>
-              <h4>Background</h4>
-              <div v-html="content"></div>
-            </b-col>
-            <b-col>
-              <h4>Product</h4>
-              <p>{{ product }}</p>
-              <h4>Ship date</h4>
-              <p v-html="date"></p>
-              <h4>My role</h4>
-              <p>{{ role }}</p>
-            </b-col>
-          </b-row>
-        </b-container>
+            </div>
+            <div v-if="image" class="study-cover">
+              <img :src="image" :alt="title" />
+            </div>
+          </b-container>
+        </header>
         <section v-if="videosrcs" class="port-section video">
           <b-container>
             <b-row class="video-container">
@@ -71,6 +67,9 @@
           </b-container>
         </section>
       </article>
+      <b-container>
+        <project-nav :current="post" placement="bottom" />
+      </b-container>
     <main-footer dark />
   </div>
 </template>
@@ -78,10 +77,11 @@
 import NavBar from './NavBar'
 import MainFooter from './MainFooter'
 import VideoTemp from './VideoTemp'
+import ProjectNav from './ProjectNav'
   export default {
     name: 'design',
     resource: 'Design',
-    components: { NavBar, MainFooter, VideoTemp},
+    components: { NavBar, MainFooter, VideoTemp, ProjectNav },
     props: { 
       post: String,
       videosrc: String,
@@ -90,6 +90,7 @@ import VideoTemp from './VideoTemp'
     data() {
       return {
         title: '',
+        company: '',
         id: '',
         type: 'apps',
         size: '',
@@ -103,50 +104,15 @@ import VideoTemp from './VideoTemp'
         prototype: '',
         product: '',
         date: '',
-        role: '',
-        posts: [],
-        index: 0,
-        forward: '',
-        back: ''
-      }
-    },
-    computed: {
-      getIndex: function (){
-        return this.index
-      },
-      designNav: function (){
-        const index = this.getIndex
-        this.$getResource('design')
-        .then(posts => {
-          if (index == 0) {
-            this.back = '/study/downDetector'
-            this.forward = posts[index + 1].id
-          }
-          else if (index == posts.length - 1){
-            this.back = posts[index - 1].id
-            this.forward = '/study/speedtestIntelligence'
-          } else {
-            this.back = posts[index - 1].id
-            this.forward = posts[index + 1].id
-          }
-        })
-        return [this.back, this.forward];
-      }
-    },
-    beforeRouteUpdate (to, from, next) {
-      this.$getResource('post', this.post)
-    },
-    methods: {
-      getBgImg(src) {
-        return { backgroundImage: `url(${src})` }
+        role: ''
       }
     },
     mounted () {
-      this.$revealAll('article h2, article h4, article p, .port-button .btn, .port-section h2, .port-section h3, .port-section h4, .port-section h5, .port-section p, .port-section li, .port-section img, .port-section video, .port-section .btn, .large-numbers')
+      this.$revealAll('.study-hero h1, .study-hero p, .study-hero dl > div, .study-hero .btn, .port-section h2, .port-section h3, .port-section h4, .port-section h5, .port-section p, .port-section li, .port-section img, .port-section video, .port-section .btn, .large-numbers')
     },
     // Post content arrives after mount, so pick up the new elements too
     updated () {
-      this.$revealAll('article h2, article h4, article p, .port-button .btn, .port-section h2, .port-section h3, .port-section h4, .port-section h5, .port-section p, .port-section li, .port-section img, .port-section video, .port-section .btn, .large-numbers')
+      this.$revealAll('.study-hero h1, .study-hero p, .study-hero dl > div, .study-hero .btn, .port-section h2, .port-section h3, .port-section h4, .port-section h5, .port-section p, .port-section li, .port-section img, .port-section video, .port-section .btn, .large-numbers')
     },
     beforeMount() {
       if (!this.post) return;
@@ -155,17 +121,6 @@ import VideoTemp from './VideoTemp'
   }
 </script>
 <style lang="scss" scoped>
-  .port-bkg {
-    width: 100%;
-    height: 300px;
-    background-position: center top 80px;
-    background-attachment: fixed;
-    margin-bottom: 40px;
-    text-align: center;
-    background-color: #d7e4f3;
-    background-repeat: no-repeat;
-  }
-
   h2, p {
     text-align: left;
   }
@@ -181,38 +136,6 @@ import VideoTemp from './VideoTemp'
       font-size:0;
     }
   }
-
-  .nav-buttons li {
-    list-style: none;
-      a {
-      height: 50px;
-      width:50px;
-      display: block;
-      position: absolute;
-      top:150px;
-      border-radius: 50%;
-      &.disabled {
-        opacity: 0.5;
-        cursor:default;
-      }
-    }
-    #right-arrow{
-      background: rgba(255,255,255,0.5) url(/static/images/right-arrow.svg) center/15px no-repeat;
-      right:1%;
-    }
-    #left-arrow{
-      background: rgba(255,255,255,0.5) url(/static/images/left-arrow.svg) center/15px no-repeat;
-      left:1%;
-    }
-  }
-
-  .nav-buttons li a:hover, .nav-buttons li a:focus {
-    background-color: rgba(255,255,255,1);
-  }
-
-  .nav-buttons li a.disabled:hover, .nav-buttons li a.disabled:focus {
-    background-color: rgba(255,255,255,0.5);
-  } 
 
   .painting-bkg {
     width: 100%;

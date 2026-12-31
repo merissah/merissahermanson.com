@@ -1,33 +1,28 @@
 <template>
-  <div class="study-page page-dark">
+  <div class="study-page page-dark study-text">
     <vue-headful
       image="/static/images/home.png"
       title="Downdetector Case Study | Merissa Hermanson"
     />
     <nav-bar dark />
-      <div class="jumbotron port-bkg">
-        <ul class="nav-buttons">
-          <li>
-            <router-link id="left-arrow" to="/study/caseStudies"></router-link>
-          </li>
-          <li>
-            <router-link id="right-arrow" to="/design/dd-apps"></router-link>
-          </li>
-        </ul>
-      </div>
       <article >
-        <section class="port-section dark" id="background">
-          <div class="gradient">
-            <b-container>
-              <h2>Downdetector</h2>
-              <p>Downdetector® offers real-time status and outage information for all kinds of services that users consider vital to their everyday lives and work. Downdetecor was acquired by Ookla in August 2018.</p>
-              <small class="disclaimer">I have omitted and obfuscated business sensative information in this case study. All information in this case study is my own and does not necessarily reflect the views of Ookla.</small>
+        <header class="study-hero" id="background">
+          <b-container>
+            <project-nav current="downdetector" />
+            <p class="study-hero__eyebrow">Case study · Ookla</p>
+            <h1>Downdetector</h1>
+            <p class="study-hero__lede">Downdetector® offers real-time status and outage information for all kinds of services that users consider vital to their everyday lives and work. Downdetector was acquired by Ookla in August 2018.</p>
+            <small class="study-hero__note">I have omitted and obfuscated business sensitive information in this case study. All information in this case study is my own and does not necessarily reflect the views of Ookla.</small>
+            <div class="study-hero__actions">
               <b-button target="_blank" href="https://downdetector.com" variant="primary">
                   Website
               </b-button>
-            </b-container>
-          </div>
-        </section>
+            </div>
+            <div class="study-cover">
+              <img src="/static/images/dd.png" alt="Downdetector redesign on desktop and mobile" />
+            </div>
+          </b-container>
+        </header>
         <section class="port-section" id="challenge">
           <b-container>
             <h2>The challenge</h2>
@@ -252,36 +247,31 @@
             <h5 class="quotes">“This is really nice looking. I like this. Everything is easier to look at”.</h5>
             <h5 class="quotes">“I like the colors, the old site didn’t look bad but this looks much cleaner.”</h5>
             <h5 class="quotes">“It looks a lot better, more professional.”</h5>
-            <b-row>
-              <b-col>
-                <div class="large-numbers">+91%</div>
-                <h5>Problem reporting</h5>
-              </b-col>
-              <b-col>
-                <div class="large-numbers">+20%</div>
-                <h5>New users</h5>
-              </b-col>
-              <b-col>
-                <div class="large-numbers">+25%</div>
-                <h5>Pageviews</h5>
-              </b-col>
-            </b-row>
+            <ul class="study-stats">
+              <li><span class="study-stats__num">+91%</span><span>problem reporting</span></li>
+              <li><span class="study-stats__num">+20%</span><span>new users</span></li>
+              <li><span class="study-stats__num">+25%</span><span>pageviews</span></li>
+            </ul>
           </b-container>
         </section>
       </article>
+      <b-container>
+        <project-nav current="downdetector" placement="bottom" />
+      </b-container>
     <main-footer dark />
   </div>
 </template>
 <script>
 import NavBar from './NavBar'
 import MainFooter from './MainFooter'
+import ProjectNav from './ProjectNav'
 import header from '../../static/images/dd.png'
   export default {
     name: 'down-detector',
     resource: 'DownDetector',
-    components: { NavBar, MainFooter},
+    components: { NavBar, MainFooter, ProjectNav },
     mounted () {
-      this.$revealAll('.port-section h2, .port-section h3, .port-section h4, .port-section h5, .port-section p, .port-section li, .port-section img, .port-section video, .port-section .btn, .large-numbers')
+      this.$revealAll('.port-section h2, .port-section h3, .port-section h4, .port-section h5, .port-section p, .port-section li, .port-section img, .port-section video, .port-section .btn, .study-hero p, .study-hero h1, .study-hero .btn, .study-stats li')
     },
     data() {
       return {
@@ -300,38 +290,6 @@ import header from '../../static/images/dd.png'
     text-align: left;
   }
 
-  .nav-buttons li {
-    list-style: none;
-      a {
-      height: 50px;
-      width:50px;
-      display: block;
-      position: absolute;
-      top:150px;
-      border-radius: 50%;
-      &.disabled {
-        opacity: 0.5;
-        cursor:default;
-      }
-    }
-    #right-arrow{
-      background: rgba(255,255,255,0.5) url(/static/images/right-arrow.svg) center/15px no-repeat;
-      right:1%;
-    }
-    #left-arrow{
-      background: rgba(255,255,255,0.5) url(/static/images/left-arrow.svg) center/15px no-repeat;
-      left:1%;
-    }
-  }
-
-  .nav-buttons li a:hover, .nav-buttons li a:focus {
-    background-color: rgba(255,255,255,1);
-  }
-
-  .nav-buttons li a.disabled:hover, .nav-buttons li a.disabled:focus {
-    background-color: rgba(255,255,255,0.5);
-  } 
-
   .port-section {
     background-color:#edf2f7;
     padding-bottom:50px;
@@ -349,16 +307,6 @@ import header from '../../static/images/dd.png'
   }
 
   .port-button {
-    text-align: center;
-  }
-
-  .port-bkg {
-    width: 100%;
-    height: 300px;
-    background: #d7e4f3 url('../../static/images/dd.png') no-repeat;
-    background-position: center top 80px;
-    background-attachment: fixed;
-    margin-bottom: 0;
     text-align: center;
   }
 

@@ -1,7 +1,7 @@
 <template>
   <div id="app">
     <transition name="fade" mode="out-in" appear>
-      <router-view/>
+      <router-view :key="$route.fullPath"/>
     </transition>
   </div>
 </template>

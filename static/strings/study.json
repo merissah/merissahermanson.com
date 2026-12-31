@@ -1,15 +1,10 @@
 {
   "results": [
-      {
-        "title": "Available upon request",
-        "src": "/static/images/case-studies.png",
-        "subtitle": "Available upon request",
-        "id": "caseStudies"
-      }, {
-        "title": "Downdetector",
-        "src": "/static/images/dd.png",
-        "subtitle": "Consumer Website",
-        "id": "downdetector"
-      }
+    {
+      "title": "Downdetector",
+      "src": "/static/images/case-studies-dd-tile.png",
+      "subtitle": "Consumer Website",
+      "id": "downdetector"
+    }
   ]
 }

@@ -1,0 +1,30 @@
+# Password protection for /work/ (the enterprise case studies).
+#
+# deploy.sh fills in __HTPASSWD_FILE__ from WORK_HTPASSWD in .env.deploy and
+# refuses to upload the site if it is still a placeholder. Create the password
+# file yourself on the server (see README). If the file is missing, Apache
+# answers with an error instead of showing the pages.
+
+AuthType Basic
+AuthName "Case studies"
+AuthUserFile __HTPASSWD_FILE__
+Require valid-user
+
+# Keep these pages out of search engines and shared caches.
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow, noarchive"
+  Header set Cache-Control "private, no-store"
+</IfModule>
+
+Options -Indexes
+
+# Single-page app: any address under /work/ that is not a real file loads
+# /work/index.html, and the app's router shows the right study.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /work/
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /work/index.html [L]
+</IfModule>
