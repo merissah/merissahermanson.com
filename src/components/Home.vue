@@ -59,14 +59,14 @@
             <img-feed img-category="study" :reveal="true">
               <template #default>
                 <b-col sm="6" v-for="study in lockedStudies" :key="study.slug" class="portfolio-item" :style="{ order: tileOrder[study.slug] }" v-reveal:wipe="((tileOrder[study.slug] - 1) % 2) * 90">
-                  <a :href="`/work/${study.slug}`">
+                  <router-link :to="summaryRoute(study.slug)">
                     <b-img v-if="study.thumb" fluid :src="study.thumb" :alt="study.title" />
                     <template v-else>
                       <!-- Empty image the shape of the other thumbnails, so this tile sizes like them -->
                       <b-img fluid :src="blankThumb" alt="" />
                       <div class="coming-soon">
                         <h4>{{ study.title }}</h4>
-                        <p>Coming soon</p>
+                        <p>Case study</p>
                       </div>
                     </template>
                     <span class="lock-badge"><span class="lock-icon" aria-hidden="true"></span>Password</span>
@@ -74,11 +74,11 @@
                       <div class="info-content-wrap">
                         <div class="info-content">
                           <h3>{{ study.title }}</h3>
-                          <p>Password protected</p>
+                          <p>Read the summary</p>
                         </div>
                       </div>
                     </div>
-                  </a>
+                  </router-link>
                 </b-col>
               </template>
             </img-feed>
@@ -141,11 +141,16 @@ import ParticleSphere from './ParticleSphere'
 // Titles and public thumbnails only; the studies themselves are in the
 // separate /work/ bundle.
 import studies from '../work/studies'
+import summaries from '../summaries'
   export default {
     name: 'home',
     components: { NavBar, ImgFeed, MainFooter, DotGrid, ParticleSphere },
     resource: 'Home',
     methods: {
+      // Locked tiles open the public summary, which links on to the full study
+      summaryRoute (slug) {
+        return summaries[slug] ? summaries[slug].route : `/work/${slug}`
+      },
       // Same smooth scroll the nav links use
       scrollTo (target) {
         $(target).animatescroll()

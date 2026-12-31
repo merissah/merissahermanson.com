@@ -4,6 +4,8 @@ import Home from '@/components/Home'
 import Art from '@/components/Art'
 import Design from '@/components/Design'
 import DownDetector from '@/components/DownDetector'
+import StudySummary from '@/components/StudySummary'
+import summaries from '@/summaries'
 
 Vue.use(Router)
 
@@ -23,9 +25,9 @@ export default new Router({
     { path: '/index', name: 'index', component: Home },
     { path: '/paintings', name: 'art', component: Art },
     { path: '/study/downDetector', name: 'down-detector', component: DownDetector, props: true },
-    { path: '/study/ddEnterprise', component: toWork('dd-enterprise') },
+    // Public summaries of the password-protected studies, which link on to /work/.
+    ...Object.values(summaries).map(s => ({ path: s.route, component: StudySummary, props: { slug: s.slug } })),
     { path: '/study/caseStudies', component: toWork('') },
-    { path: '/study/speedtestIntelligence', component: toWork('speedtest-intelligence') },
     { path: '/study/cellAnalytics', component: toWork('') },
     { path: '/work', component: toWork('') },
     { path: '/work/*', component: toWork('') },

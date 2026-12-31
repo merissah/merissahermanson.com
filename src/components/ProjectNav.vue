@@ -43,15 +43,20 @@ export default {
     inWorkApp () {
       return (this.$router.options.base || '').startsWith('/work')
     },
+    // On the public site a password-protected study opens its public summary
+    target (project) {
+      return !this.inWorkApp() && project.summary ? project.summary : project.path
+    },
     isWork (project) {
-      return project.path.startsWith('/work/')
+      return this.target(project).startsWith('/work/')
     },
     tag (project) {
       return this.isWork(project) === this.inWorkApp() ? 'router-link' : 'a'
     },
     linkProps (project) {
-      if (this.tag(project) === 'a') return { href: project.path }
-      return { to: this.inWorkApp() ? project.path.slice('/work'.length) : project.path }
+      const path = this.target(project)
+      if (this.tag(project) === 'a') return { href: path }
+      return { to: this.inWorkApp() ? path.slice('/work'.length) : path }
     },
     toTop () {
       window.scrollTo(0, 0)

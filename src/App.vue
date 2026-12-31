@@ -1,14 +1,19 @@
 <template>
   <div id="app">
-    <transition name="fade" mode="out-in" appear>
+    <transition name="fade" mode="out-in" :appear="!prerendered">
       <router-view :key="$route.fullPath"/>
     </transition>
   </div>
 </template>
 
 <script>
+// A pre-rendered page (scripts/prerender.mjs) is already on screen when the
+// app starts, so skip the first fade-in instead of flashing it out and back.
+const prerendered = document.getElementById('app')?.hasAttribute('data-prerendered')
+
 export default {
-  name: 'App'
+  name: 'App',
+  data: () => ({ prerendered })
 }
 </script>
 

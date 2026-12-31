@@ -1,0 +1,21 @@
+# Root .htaccess for merissahermanson.com, copied to dist/.htaccess by
+# scripts/prerender.mjs. (/work/ and /photography/ have their own.)
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Real files and folders are served as they are.
+  RewriteRule ^(index|spa)\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Pre-rendered pages: /design/me is served from /design/me.html.
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+?)/?$ /$1.html [L]
+
+  # Every other address gets the app's empty shell, which routes in the browser.
+  RewriteRule . /spa.html [L]
+</IfModule>
