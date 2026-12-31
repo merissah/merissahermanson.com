@@ -25,20 +25,31 @@ if [[ ! -f dist/index.html ]]; then
   exit 1
 fi
 
-# /work/ (the case studies) is password protected by dist/work/.htaccess.
-# Point it at the password file on the server: WORK_HTPASSWD in .env.deploy,
-# an absolute path outside the web folder. Never upload /work/ unprotected.
+# /work/ (the case studies) is password protected: dist/work/.htaccess sends
+# anyone without the work_auth cookie to dist/work/login.php. Two settings in
+# .env.deploy fill in its placeholders:
+#   WORK_HTPASSWD  absolute path of the password file on the server (outside
+#                  the web folder), made with htpasswd -B
+#   WORK_TOKEN     the secret cookie value: 64 hex characters (see README)
+# Never upload /work/ unprotected.
 WORK_HTPASSWD="${WORK_HTPASSWD:-}"
-if [[ ! -f dist/work/.htaccess ]]; then
-  echo "dist/work/.htaccess is missing - run 'npm run build'." >&2
+WORK_TOKEN="${WORK_TOKEN:-}"
+if [[ ! -f dist/work/.htaccess || ! -f dist/work/login.php ]]; then
+  echo "dist/work/.htaccess or dist/work/login.php is missing - run 'npm run build'." >&2
   exit 1
 fi
 if [[ "$WORK_HTPASSWD" != /* ]]; then
   echo "Set WORK_HTPASSWD in .env.deploy to the absolute path of the /work/ password file on the server." >&2
   exit 1
 fi
-sed -i.bak "s#__HTPASSWD_FILE__#${WORK_HTPASSWD}#" dist/work/.htaccess && rm dist/work/.htaccess.bak
-if grep -q "__HTPASSWD_FILE__" dist/work/.htaccess || ! grep -q "^Require valid-user" dist/work/.htaccess; then
+if [[ ! "$WORK_TOKEN" =~ ^[0-9a-f]{64}$ ]]; then
+  echo "Set WORK_TOKEN in .env.deploy to 64 hex characters (see README)." >&2
+  exit 1
+fi
+sed -i.bak -e "s#__HTPASSWD_FILE__#${WORK_HTPASSWD}#" -e "s#__WORK_TOKEN__#${WORK_TOKEN}#" dist/work/.htaccess && rm dist/work/.htaccess.bak
+if grep -qE "__HTPASSWD_FILE__|__WORK_TOKEN__" dist/work/.htaccess \
+  || ! grep -qF "RewriteCond %{HTTP_COOKIE} !(^|;\s*)work_auth=${WORK_TOKEN}(;|\$)" dist/work/.htaccess \
+  || ! grep -q "^RewriteRule \^(\.\*)\$ login\.php" dist/work/.htaccess; then
   echo "dist/work/.htaccess is not set up for password protection - not deploying." >&2
   exit 1
 fi

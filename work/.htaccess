@@ -1,14 +1,18 @@
 # Password protection for /work/ (the enterprise case studies).
 #
-# deploy.sh fills in __HTPASSWD_FILE__ from WORK_HTPASSWD in .env.deploy and
-# refuses to upload the site if it is still a placeholder. Create the password
-# file yourself on the server (see README). If the file is missing, Apache
-# answers with an error instead of showing the pages.
-
-AuthType Basic
-AuthName "Case studies"
-AuthUserFile __HTPASSWD_FILE__
-Require valid-user
+# Visitors sign in on login.php, which checks the password against the
+# password file on the server and sets the work_auth cookie. Without that
+# cookie, every address under /work/ (pages, images, video, demos) redirects
+# to the login page.
+#
+# deploy.sh fills in the two placeholders below from .env.deploy and refuses
+# to upload the site if either is still a placeholder:
+#   __HTPASSWD_FILE__  WORK_HTPASSWD, the password file (see README)
+#   __WORK_TOKEN__     WORK_TOKEN, the secret cookie value
+# login.php reads both from this file, so it holds no secrets of its own.
+# Changing WORK_TOKEN and redeploying signs everyone out.
+#
+# password-file: __HTPASSWD_FILE__
 
 # Keep these pages out of search engines and shared caches.
 <IfModule mod_headers.c>
@@ -18,13 +22,21 @@ Require valid-user
 
 Options -Indexes
 
+# Not wrapped in <IfModule>: if mod_rewrite were missing, Apache should fail
+# with an error rather than serve the studies unprotected.
+RewriteEngine On
+RewriteBase /work/
+
+# The login page itself is always reachable.
+RewriteRule ^login\.php$ - [L]
+
+# Everything else needs the cookie.
+RewriteCond %{HTTP_COOKIE} !(^|;\s*)work_auth=__WORK_TOKEN__(;|$)
+RewriteRule ^(.*)$ login.php?next=$1 [R=302,L]
+
 # Single-page app: any address under /work/ that is not a real file loads
 # /work/index.html, and the app's router shows the right study.
-<IfModule mod_rewrite.c>
-  RewriteEngine On
-  RewriteBase /work/
-  RewriteRule ^index\.html$ - [L]
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /work/index.html [L]
-</IfModule>
+RewriteRule ^index\.html$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /work/index.html [L]

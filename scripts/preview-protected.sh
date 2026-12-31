@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
-# Preview the built site (dist/) with the /work/ password prompt working, using
-# the Apache web server that comes with macOS and the real dist/work/.htaccess.
+# Preview the built site (dist/) with /work/ password protected, using the
+# Apache web server that comes with macOS and dist/work/.htaccess.
+#
+# The live site signs visitors in on work/login.php, but macOS has no PHP, so
+# this preview swaps the cookie check for the browser's own password prompt.
+# Everything else in dist/work/.htaccess is used as is. To try the real login
+# page, deploy (see README).
 #
 # Usage:  npm run build && npm run preview:protected
 #         then open http://localhost:8092/work/  (Ctrl+C stops it)
@@ -23,10 +28,18 @@ if [[ ! -f "$DIR/htpasswd" ]]; then
   htpasswd -B -c "$DIR/htpasswd" "$name"
 fi
 
-# A copy of the build, with the password file pointed at the local one.
+# A copy of the build. In its work/.htaccess, the cookie check (the work_auth
+# RewriteCond and the redirect to login.php after it) becomes a basic password
+# prompt that uses the local password file.
 rm -rf "$DIR/site"
 cp -R dist "$DIR/site"
-sed -i '' "s#__HTPASSWD_FILE__#$DIR/htpasswd#" "$DIR/site/work/.htaccess"
+awk -v pw="$DIR/htpasswd" '
+  /^RewriteCond %\{HTTP_COOKIE\}/ { skip = 1; next }
+  skip && /^RewriteRule/ { skip = 0; next }
+  /^RewriteEngine On/ { print "AuthType Basic\nAuthName \"Case studies (local preview)\"\nAuthUserFile " pw "\nRequire valid-user\n" }
+  { print }
+' dist/work/.htaccess > "$DIR/site/work/.htaccess"
+grep -q "^Require valid-user" "$DIR/site/work/.htaccess" || { echo "Could not set up the preview password." >&2; exit 1; }
 
 M=/usr/libexec/apache2
 cat > "$DIR/httpd.conf" <<EOF

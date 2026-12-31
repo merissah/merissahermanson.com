@@ -35,6 +35,7 @@ const copyWorkDir = () => ({
       }
     }
     cpSync(`${root}work/.htaccess`, `${root}dist/work/.htaccess`)
+    cpSync(`${root}work/login.php`, `${root}dist/work/login.php`)
   }
 })
 
