@@ -23,29 +23,46 @@
     <section id="about">
       <b-container class="container">
         <h2 v-reveal>About</h2>
+        <hr class="about-rule" v-reveal:line="150" />
+        <div class="about-intro" v-reveal>
+          <img class="about-photo" src="/static/images/about-merissa.jpg" alt="Merissa Hermanson" width="240" height="240" />
+          <div class="about-story">
+            <p>I’m Merissa, a product design leader in the greater Seattle area. Product design brings together my two loves: art and psychology. I find people fascinating, and I love using visual communication to make their work easier.</p>
+            <p>Art came first. I painted through high school and college, earned a Bachelor of Fine Arts, and photographed people professionally, from families and babies to portraits and a few weddings. Some of that work is below. I started my career as a graphic designer, building online training and mobile health apps, then moved into product design. For years I was the only designer on my teams, doing everything from user research to front-end code. Since then I’ve grown from principal designer to senior manager. I lead design system and cross-product teams, and design complex enterprise software, including AI experiences.</p>
+          </div>
+        </div>
+        <div class="about-more">
+        <p class="about-lead" v-reveal>I bring three habits to every team:</p>
         <b-row>
           <b-col md="4" v-reveal="0">
-            <img class="about-icon" src="/static/images/dark/about-leadership.svg" alt="" width="72" height="72" />
             <div class="title">
-              <h3>Design leadership</h3>
-              <p>Great products come from great teams. I build trust through clear expectations, coaching, and candid feedback, helping designers grow while aligning Product, Engineering, and Research around a shared vision of the customer experience.</p>
+              <div class="about-habit">
+                <img class="about-icon" src="/static/images/dark/about-leadership.svg" alt="" width="40" height="40" />
+                <h3>People first</h3>
+              </div>
+              <p>Great work comes from teams with trust and room to grow.</p>
             </div>
           </b-col>
           <b-col md="4" v-reveal="90">
-            <img class="about-icon" src="/static/images/dark/about-ai.svg" alt="" width="72" height="72" />
             <div class="title">
-              <h3>AI-assisted design</h3>
-              <p>AI is changing how products are made. I lean into it to find the most effective ways to work faster, collaborate more closely with Engineering, smooth the hand-off from design to code, and raise the quality of every design.</p>
+              <div class="about-habit">
+                <img class="about-icon" src="/static/images/dark/about-ai.svg" alt="" width="40" height="40" />
+                <h3>AI-assisted design</h3>
+              </div>
+              <p>I use AI to move faster, work more closely with engineering, and raise quality.</p>
             </div>
           </b-col>
           <b-col md="4" v-reveal="180">
-            <img class="about-icon" src="/static/images/dark/about-data.svg" alt="" width="72" height="72" />
             <div class="title">
-              <h3>Data-driven design</h3>
-              <p>Even in the age of AI, designers are still solving problems for people. Data is always better than guessing. Testing designs with real users shows how well they solve the problem, and iterating on what we learn leads to the best solutions.</p>
+              <div class="about-habit">
+                <img class="about-icon" src="/static/images/dark/about-data.svg" alt="" width="40" height="40" />
+                <h3>Data over guessing</h3>
+              </div>
+              <p>Test with real people, learn and iterate.</p>
             </div>
           </b-col>
         </b-row>
+        </div>
       </b-container>
     </section>
     <section id="portfolio">
@@ -475,20 +492,68 @@ $dk-accent: #7A6AEE;
     h2 {
       padding-top: 24px;
     }
+    /* Short centered rule, like the other section titles */
+    hr.about-rule {
+      margin: 8px auto 0;
+    }
 
+    /* Photo beside the story; stacks on small screens */
+    .about-intro {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      max-width: 960px;
+      margin: 32px auto 0;
+      text-align: left;
+    }
+    .about-photo {
+      flex: none;
+      width: 240px;
+      height: 240px;
+      max-height: none;
+      margin: 0;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .about-story p {
+      padding: 0;
+      margin: 0 0 16px;
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+    /* Habits share the intro's width, left aligned */
+    .about-more {
+      max-width: 960px;
+      margin: 0 auto;
+      text-align: left;
+    }
+    p.about-lead {
+      padding: 56px 0 0;
+      margin: 0;
+    }
+
+    /* Icon beside each habit's title, centered on it */
+    .about-habit {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 24px 0 8px;
+    }
     .about-icon {
       display: block;
-      width: 72px;
-      height: 72px;
-      margin: 20px auto 0;
+      flex: none;
+      width: 40px;
+      height: 40px;
+      margin: 0;
     }
     h3 {
       margin: 0;
-      padding: 30px 0;
+      padding: 0;
       font-size: 21.6px;
     }
     p {
-      padding: 18px 0 50px;
+      padding: 0 0 40px;
       margin: 0;
       font-size: 16px;
       line-height: 24px;
@@ -612,6 +677,14 @@ $dk-accent: #7A6AEE;
     #start.hero h1.hero-name {
       font-size: 38px;
       line-height: 46px;
+    }
+    #about .about-intro {
+      flex-direction: column;
+      gap: 24px;
+    }
+    #about .about-photo {
+      width: 180px;
+      height: 180px;
     }
     /* Painting and Photography stay side by side, just more compact */
     #other-works .other-cards {
