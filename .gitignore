@@ -39,3 +39,11 @@ yarn-error.log*
 
 # Local password preview (scripts/preview-protected.sh)
 /.preview-protected/
+
+# Source for the navigation study's interactive demos (includes design system
+# packages that can't be published). Build them into work/private/demos/nav.
+/demos/
+/static/demos/
+
+# Private working notes. Never commit or deploy.
+/_private/
