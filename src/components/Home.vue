@@ -59,7 +59,7 @@
             <img-feed img-category="study" :reveal="true">
               <template #default>
                 <b-col sm="6" v-for="study in lockedStudies" :key="study.slug" class="portfolio-item" :style="{ order: tileOrder[study.slug] }" v-reveal:wipe="((tileOrder[study.slug] - 1) % 2) * 90">
-                  <router-link :to="summaryRoute(study.slug)">
+                  <component :is="tileLink(study.slug).tag" v-bind="tileLink(study.slug).props">
                     <b-img v-if="study.thumb" fluid :src="study.thumb" :alt="study.title" />
                     <template v-else>
                       <!-- Empty image the shape of the other thumbnails, so this tile sizes like them -->
@@ -74,11 +74,11 @@
                       <div class="info-content-wrap">
                         <div class="info-content">
                           <h3>{{ study.title }}</h3>
-                          <p>Read the summary</p>
+                          <p>{{ signedIn || !summaries[study.slug] ? 'Read the case study' : 'Read the summary' }}</p>
                         </div>
                       </div>
                     </div>
-                  </router-link>
+                  </component>
                 </b-col>
               </template>
             </img-feed>
@@ -142,14 +142,20 @@ import ParticleSphere from './ParticleSphere'
 // separate /work/ bundle.
 import studies from '../work/studies'
 import summaries from '../summaries'
+import { isSignedIn } from '../workSignIn'
   export default {
     name: 'home',
     components: { NavBar, ImgFeed, MainFooter, DotGrid, ParticleSphere },
     resource: 'Home',
+    mounted () {
+      this.signedIn = isSignedIn()
+    },
     methods: {
-      // Locked tiles open the public summary, which links on to the full study
-      summaryRoute (slug) {
-        return summaries[slug] ? summaries[slug].route : `/work/${slug}`
+      // Locked tiles open the public summary, which links on to the full study.
+      // Visitors already signed in to /work/ go straight to the full study.
+      tileLink (slug) {
+        if (this.signedIn || !summaries[slug]) return { tag: 'a', props: { href: `/work/${slug}` } }
+        return { tag: 'router-link', props: { to: summaries[slug].route } }
       },
       // Same smooth scroll the nav links use
       scrollTo (target) {
@@ -158,12 +164,19 @@ import summaries from '../summaries'
     },
     data() {
       return {
-        // The navigation study has no public thumbnail yet, so its tile shows text
+        // The Splunk studies have no public thumbnails yet, so their tiles show text
         blankThumb: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1080' height='762'/%3E",
-        lockedStudies: [{ slug: 'navigation', title: 'Splunk Unified Navigation', thumb: '' }, ...studies],
-        // Homepage order of the case study tiles: the public Downdetector study is 3
+        summaries,
+        // Set after mounting: pre-rendered pages are built signed out
+        signedIn: false,
+        lockedStudies: [
+          { slug: 'navigation', title: 'Splunk Unified Navigation', thumb: '' },
+          { slug: 'ai-framework', title: 'Splunk AI Assistant Framework', thumb: '' },
+          ...studies
+        ],
+        // Homepage order of the case study tiles: the public Downdetector study is 4
         // (set in the styles below).
-        tileOrder: { navigation: 1, 'speedtest-intelligence': 2, 'dd-enterprise': 4 },
+        tileOrder: { navigation: 1, 'ai-framework': 2, 'speedtest-intelligence': 3, 'dd-enterprise': 5 },
         reads: [
           {img: '/static/images/read-manager.jpg', title: 'The Making of a Manager by Julie Zhuo'},
           {img: '/static/images/read-leaders-eat-last.jpg', title: 'Leaders Eat Last by Simon Sinek'},
@@ -186,9 +199,9 @@ import summaries from '../summaries'
 <style lang="scss" scoped>
 /* Locked case study cards (link to the password-protected /work/ folder) */
 /* Case study thumbnails are all 1080 x 762 so the tiles match each other */
-/* The public Downdetector tile comes from img-feed; it goes third */
+/* The public Downdetector tile comes from img-feed; it goes fourth */
 #case-studies ::v-deep .portfolio-item {
-  order: 3;
+  order: 4;
 }
 .lock-badge {
   position: absolute;
@@ -226,7 +239,7 @@ import summaries from '../summaries'
   }
 }
 
-/* Navigation study tile: text in place of a thumbnail */
+/* Splunk study tiles: text in place of a thumbnail */
 .coming-soon {
   position: absolute;
   inset: 0;

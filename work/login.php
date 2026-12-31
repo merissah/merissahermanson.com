@@ -35,8 +35,13 @@ $destination = $base . $next;
 $secure = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
 $cookie = ['path' => $base, 'secure' => $secure, 'httponly' => true, 'samesite' => 'Lax'];
 
+// The public site's hint that this browser is signed in (see src/workSignIn.js).
+// The /work/ app sets it; this page clears it whenever the visitor isn't signed in.
+$clearHint = fn () => setcookie('work_signed_in', '', ['expires' => time() - 3600, 'path' => '/', 'secure' => $secure, 'samesite' => 'Lax']);
+
 if (isset($_GET['logout'])) {
     setcookie('work_auth', '', ['expires' => time() - 3600] + $cookie);
+    $clearHint();
     header('Location: ' . $base . 'login.php', true, 303);
     exit;
 }
@@ -45,6 +50,7 @@ if (hash_equals($token, (string)($_COOKIE['work_auth'] ?? ''))) {
     header('Location: ' . $destination, true, 303);
     exit;
 }
+$clearHint();
 
 function password_matches(string $file, string $password): bool
 {

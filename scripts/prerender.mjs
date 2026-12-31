@@ -38,6 +38,7 @@ const PAGES = [
   { path: '/study/downDetector' },
   // Public summaries of the password-protected studies (src/summaries.js)
   { path: '/study/navigation' },
+  { path: '/study/aiFramework' },
   { path: '/study/speedtestIntelligence' },
   { path: '/study/ddEnterprise' },
   { path: '/design/ts' },

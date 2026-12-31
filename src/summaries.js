@@ -99,6 +99,74 @@ const summaries = {
     ]
   },
 
+  'ai-framework': {
+    slug: 'ai-framework',
+    route: '/study/aiFramework',
+    title: 'Splunk AI Assistant Framework',
+    company: 'Splunk',
+    description: 'Case study summary: as lead designer and owner of the AI Design Kit, Merissa Hermanson created a shared framework of principles, components and trust patterns that every Splunk product building an AI chat assistant adopted, without a mandate.',
+    lede: 'Five Splunk product teams were building AI chat assistants at the same time, each on their own, and none of them had to share anything. I led the design of a shared framework: principles, components, patterns and prototypes that let every assistant look, behave and earn trust the same way. Teams adopted it because it saved them work, not because anyone required it.',
+    details: [
+      { label: 'Role', value: 'Lead designer and owner of the AI Design Kit, as a Principal Product Designer' },
+      { label: 'Partners', value: 'Product designers from five product areas, UX research, product management, engineering and brand' },
+      { label: 'Timeline', value: 'October 2023 to mid-2024, with the MVP shipped in time for .conf 2024' }
+    ],
+    stats: [
+      { num: '5+', label: 'AI assistants' },
+      { num: '6', label: 'product areas' },
+      { num: '20+', label: 'patterns documented' },
+      { num: '5', label: 'product designers aligned' }
+    ],
+    sections: [
+      {
+        heading: 'The challenge',
+        bullets: [
+          { lead: 'Five assistants at once.', text: 'Search & Reporting, Observability, Security, Dashboards and an internal assistant were all adding generative AI chat in parallel.' },
+          { lead: 'The same problems, solved separately.', text: 'Each team was designing its own input, loading, errors and feedback, and one had decided to build alone for speed.' },
+          { lead: 'No mandate.', text: 'A central AI platform team existed, but product teams didn\'t have to use its work. A shared design had to win by being more useful.' }
+        ]
+      },
+      {
+        heading: 'Leading without authority',
+        bullets: [
+          { lead: 'Weekly designer syncs.', text: 'Designers from each product shared their work and settled shared questions together.' },
+          { lead: 'A living decision log.', text: 'Every decision, its reasoning and its MVP status was written down, so teams didn\'t relitigate it.' },
+          { lead: 'Did the shared work.', text: 'When a question came up, I took it on, so teams got answers they could use right away.' },
+          { lead: 'Open to contributions.', text: 'Any team could propose a pattern for everyone.' }
+        ]
+      },
+      {
+        heading: 'Designing for trust',
+        paragraphs: [
+          'Guided by Splunk\'s Trustworthy AI principles: accountability, transparency, privacy, fairness and resilience.'
+        ],
+        bullets: [
+          { lead: 'Review before running.', text: 'AI-written searches are shown before they run, because searches can be expensive and slow, and experienced users want to check them.' },
+          { lead: 'A record of what the AI wrote.', text: 'Generated code isn\'t edited in place, so incident reports stay accurate.' },
+          { lead: 'Show what the AI is doing.', text: 'Loading messages say what is happening, like "Analyzing incident".' },
+          { lead: 'Fail honestly.', text: 'Guardrails for prompt injection and gibberish, no half answers, a reminder to review results, and feedback on every response.' }
+        ]
+      },
+      {
+        heading: 'The framework',
+        grid: [
+          { label: 'Entry point', title: 'One side panel', text: 'Every assistant opens from the same place and pushes the page over instead of covering it.' },
+          { label: 'Components', title: 'Shared building blocks', text: 'Input, responses, code block, chat history, pinning, feedback and empty states.' },
+          { label: 'Attribution', title: 'Powered by Splunk AI', text: 'A consistent way to mark AI features beyond chat.' },
+          { label: 'Vision', title: 'One global assistant', text: 'A concept for an assistant that follows users across Splunk, still the direction today.' }
+        ]
+      },
+      {
+        heading: 'Outcome',
+        bullets: [
+          { lead: 'Adopted across Splunk:', text: 'every product building an AI chat assistant used the framework, to varying degrees.' },
+          { lead: 'Solved once:', text: 'shared problems were designed once instead of once per team.' },
+          { lead: 'Built to last:', text: 'the kit outlived my time on the team and grew into a second version.' }
+        ]
+      }
+    ]
+  },
+
   'speedtest-intelligence': {
     slug: 'speedtest-intelligence',
     route: '/study/speedtestIntelligence',

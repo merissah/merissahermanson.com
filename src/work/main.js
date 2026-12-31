@@ -8,6 +8,7 @@ import router from './router'
 import BootstrapVue from 'bootstrap-vue'
 import VueHeadful from 'vue-headful'
 import reveal from '../plugins/reveal'
+import { markSignedIn } from '../workSignIn'
 
 import 'bootstrap/dist/css/bootstrap.css'
 import 'bootstrap-vue/dist/bootstrap-vue.css'
@@ -19,6 +20,10 @@ Vue.use(reveal)
 Vue.component('vue-headful', VueHeadful)
 
 Vue.config.productionTip = false
+
+// This app only loads for signed-in visitors: tell the public site, so its
+// case study tiles can link straight to the full studies.
+markSignedIn()
 
 /* eslint-disable no-new */
 new Vue({

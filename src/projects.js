@@ -4,6 +4,7 @@
 // On the public site, a study with a summary links to its public summary instead.
 export default [
   { id: 'navigation', title: 'Splunk Unified Navigation', path: '/work/navigation', summary: '/study/navigation' },
+  { id: 'ai-framework', title: 'Splunk AI Assistant Framework', path: '/work/ai-framework', summary: '/study/aiFramework' },
   { id: 'speedtest-intelligence', title: 'Speedtest Intelligence', path: '/work/speedtest-intelligence', summary: '/study/speedtestIntelligence' },
   { id: 'downdetector', title: 'Downdetector', path: '/study/downDetector' },
   { id: 'dd-enterprise', title: 'Downdetector Enterprise', path: '/work/dd-enterprise', summary: '/study/ddEnterprise' },
