@@ -78,6 +78,11 @@ function personJsonLd () {
     description: PAGES[0].description,
     url: `${SITE}/`,
     sameAs: ['https://www.linkedin.com/in/merissa-hermanson-8758588b/'],
+    worksFor: { '@type': 'Organization', name: 'Splunk, a Cisco company' },
+    alumniOf: [
+      { '@type': 'CollegeOrUniversity', name: 'Tennessee Technological University' },
+      { '@type': 'EducationalOrganization', name: 'Art Institute of Pittsburgh' }
+    ],
     knowsAbout: ['Product design leadership', 'Enterprise software', 'AI experiences', 'Design systems', 'Information architecture', 'UX research']
   })
 }

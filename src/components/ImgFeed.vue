@@ -2,13 +2,20 @@
   <b-row align-v="stretch" class="portfolio-section" :class="{ 'art-grid': art }">
     <b-col sm="6" v-for="(image, i) in images" :key="image.id" class="portfolio-item" :class="art" v-reveal:wipe="reveal ? (i % 2) * 90 : false">
       <router-link v-on:click.native="scrollToTop" v-if="!art" :to="`${imgCategory}/${image.id}`">
-        <b-img fluid :src="image.src" :alt="image.title"/>
-        <div class="info">
-          <div class="info-content-wrap">
-            <div class="info-content">
-              <h3>{{ image.title }}</h3>
+        <div class="tile-media">
+          <b-img fluid :src="image.src" :alt="image.title"/>
+          <div class="info">
+            <div class="info-content-wrap">
+              <div class="info-content">
+                <h3>{{ image.title }}</h3>
+              </div>
             </div>
           </div>
+        </div>
+        <div v-if="captions && caption(image)" class="tile-caption">
+          <p class="tile-company">{{ caption(image).company }}</p>
+          <h4 class="tile-title">{{ caption(image).title }}</h4>
+          <p class="tile-blurb">{{ caption(image).blurb }}</p>
         </div>
       </router-link>
       <a v-if="art" :href="image.src.replace('-sm','')">
@@ -30,11 +37,13 @@
 
 <script>
 import '../plugins/resource/simplelightbox.js'
+import projects from '../projects'
 
 export default {
   name: 'img-feed',
   resource: 'ImgFeed',
-  props: ['imgCategory', 'art', 'reveal'],
+  // captions: show the company, title and one-line description under each tile
+  props: ['imgCategory', 'art', 'reveal', 'captions'],
 
   data() {
     return {
@@ -57,11 +66,14 @@ export default {
   beforeDestroy() {
     if (this.lightbox) this.lightbox.destroy()
   },
-  methods: { 
-           scrollToTop() {
-                window.scrollTo(0,0);
-           }
-        }
+  methods: {
+    scrollToTop() {
+      window.scrollTo(0,0);
+    },
+    caption(image) {
+      return projects.find(p => p.path === `/${this.imgCategory}/${image.id}`)
+    }
+  }
 }
 </script>
 <style lang="scss" scoped>

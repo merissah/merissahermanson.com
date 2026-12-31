@@ -13,6 +13,7 @@
       <div class="hero-inner">
         <div class="hero-main">
           <h1 class="hero-name">Merissa Hermanson</h1>
+          <p class="hero-role">Senior Manager, Product Design</p>
           <p class="hero-intro">Product design leader with 16+ years shaping complex enterprise software, AI experiences, and design systems. Combines hands-on design expertise with strategic leadership to build strong teams, align stakeholders, and turn ambiguous customer and business problems into cohesive product strategies and scalable experiences.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="/#about" @click.prevent="scrollTo('#about')">See my profile</a>
@@ -73,27 +74,33 @@
               <h3 v-reveal:label>Case studies</h3>
               <hr v-reveal:line="150" />
             </b-col>
-            <img-feed img-category="study" :reveal="true">
+            <img-feed img-category="study" :reveal="true" :captions="true">
               <template #default>
                 <b-col sm="6" v-for="study in lockedStudies" :key="study.slug" class="portfolio-item" :style="{ order: tileOrder[study.slug] }" v-reveal:wipe="((tileOrder[study.slug] - 1) % 2) * 90">
                   <component :is="tileLink(study.slug).tag" v-bind="tileLink(study.slug).props">
-                    <b-img v-if="study.thumb" fluid :src="study.thumb" :alt="study.title" />
-                    <template v-else>
-                      <!-- Empty image the shape of the other thumbnails, so this tile sizes like them -->
-                      <b-img fluid :src="blankThumb" alt="" />
-                      <div class="coming-soon">
-                        <h4>{{ study.title }}</h4>
-                        <p>Case study</p>
-                      </div>
-                    </template>
-                    <span class="lock-badge"><span class="lock-icon" aria-hidden="true"></span>Password</span>
-                    <div class="info">
-                      <div class="info-content-wrap">
-                        <div class="info-content">
-                          <h3>{{ study.title }}</h3>
-                          <p>{{ signedIn || !summaries[study.slug] ? 'Read the case study' : 'Read the summary' }}</p>
+                    <div class="tile-media">
+                      <b-img v-if="study.thumb" fluid :src="study.thumb" :alt="study.title" />
+                      <template v-else>
+                        <!-- Empty image the shape of the other thumbnails, so this tile sizes like them -->
+                        <b-img fluid :src="blankThumb" alt="" />
+                        <div class="coming-soon">
+                          <h4>Coming soon</h4>
+                        </div>
+                      </template>
+                      <span class="lock-badge"><span class="lock-icon" aria-hidden="true"></span>Password</span>
+                      <div class="info">
+                        <div class="info-content-wrap">
+                          <div class="info-content">
+                            <h3>{{ study.title }}</h3>
+                            <p>{{ signedIn || !summaries[study.slug] ? 'Read the case study' : 'Read the summary' }}</p>
+                          </div>
                         </div>
                       </div>
+                    </div>
+                    <div v-if="project(study.slug)" class="tile-caption">
+                      <p class="tile-company">{{ project(study.slug).company }}</p>
+                      <h4 class="tile-title">{{ study.title }}</h4>
+                      <p class="tile-blurb">{{ project(study.slug).blurb }}</p>
                     </div>
                   </component>
                 </b-col>
@@ -102,10 +109,10 @@
           </b-row>
           <b-row class="portfolio-section" id="web">
             <b-col col sm="12">
-              <h3 v-reveal:label>Design</h3>
+              <h3 v-reveal:label>Earlier design work</h3>
               <hr v-reveal:line="150" />
             </b-col>
-            <img-feed img-category="design" :reveal="true"></img-feed>
+            <img-feed img-category="design" :reveal="true" :captions="true"></img-feed>
           </b-row>
       </b-container>
     </section>
@@ -121,6 +128,42 @@
           <img src="/static/images/dark/photography.svg" alt="" width="72" height="72" />
           <h3>Photography</h3>
         </a>
+      </div>
+    </section>
+    <section id="experience">
+      <div class="container">
+        <h2 v-reveal>Experience</h2>
+        <hr class="experience-rule" v-reveal:line="150" />
+        <div class="experience-list">
+          <div v-for="job in experience" :key="job.company" class="experience-company" v-reveal>
+            <div class="experience-org">
+              <h3>{{ job.company }}</h3>
+              <p>{{ job.note }}</p>
+            </div>
+            <div class="experience-roles">
+              <div v-for="role in job.roles" :key="role.title" class="experience-role">
+                <h4>{{ role.title }}<span v-if="role.dates"> · {{ role.dates }}</span></h4>
+                <ul>
+                  <li v-for="item in role.items" :key="item.text">
+                    {{ item.text }}
+                    <component v-if="item.link" :is="projectLink(item.link).tag" v-bind="projectLink(item.link).props" class="experience-link">{{ item.linkText || 'Case study' }} →</component>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="experience-company" v-reveal>
+            <div class="experience-org">
+              <h3>Education</h3>
+            </div>
+            <div class="experience-roles">
+              <ul class="experience-education">
+                <li>Bachelor of Fine Arts, Tennessee Technological University</li>
+                <li>Digital Design Diploma, Art Institute of Pittsburgh</li>
+              </ul>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
     <section id="reading">
@@ -160,6 +203,7 @@ import ParticleSphere from './ParticleSphere'
 import studies from '../work/studies'
 import summaries from '../summaries'
 import { isSignedIn } from '../workSignIn'
+import projects from '../projects'
   export default {
     name: 'home',
     components: { NavBar, ImgFeed, MainFooter, DotGrid, ParticleSphere },
@@ -174,6 +218,15 @@ import { isSignedIn } from '../workSignIn'
         if (this.signedIn || !summaries[slug]) return { tag: 'a', props: { href: `/work/${slug}` } }
         return { tag: 'router-link', props: { to: summaries[slug].route } }
       },
+      // Caption details for a tile, from the shared project list
+      project (id) {
+        return projects.find(p => p.id === id)
+      },
+      // Experience links: locked studies follow the tile rules; public pages link directly
+      projectLink (id) {
+        if (summaries[id] || id === 'navigation' || id === 'ai-framework') return this.tileLink(id)
+        return { tag: 'router-link', props: { to: this.project(id).path } }
+      },
       // Same smooth scroll the nav links use
       scrollTo (target) {
         $(target).animatescroll()
@@ -181,19 +234,86 @@ import { isSignedIn } from '../workSignIn'
     },
     data() {
       return {
-        // The Splunk studies have no public thumbnails yet, so their tiles show text
+        // A study with no public thumbnail yet shows "Coming soon" in its place
         blankThumb: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1080' height='762'/%3E",
         summaries,
         // Set after mounting: pre-rendered pages are built signed out
         signedIn: false,
         lockedStudies: [
           { slug: 'navigation', title: 'Splunk Unified Navigation', thumb: '' },
-          { slug: 'ai-framework', title: 'Splunk AI Assistant Framework', thumb: '' },
-          ...studies
+          { slug: 'ai-framework', title: 'Splunk AI Assistant Framework', thumb: '/static/images/case-studies-ai.png' },
+          // Downdetector Enterprise is left off the home page
+          ...studies.filter(s => s.slug !== 'dd-enterprise')
         ],
         // Homepage order of the case study tiles: the public Downdetector study is 4
         // (set in the styles below).
         tileOrder: { navigation: 1, 'ai-framework': 2, 'speedtest-intelligence': 3, 'dd-enterprise': 5 },
+        // Work history, from the resume. Keep it public-safe: no unreleased
+        // products, ship dates, internal metrics or notes about individuals.
+        experience: [
+          {
+            company: 'Splunk',
+            note: 'Acquired by Cisco · 2020–present',
+            roles: [
+              {
+                title: 'Senior Manager, Product Design',
+                dates: '2024–present',
+                items: [
+                  { text: 'Started a cross-product design team to connect siloed products and own end-to-end customer journeys.' },
+                  { text: 'Led the design systems team of up to nine designers, coached two through promotions and developed my successor as manager.' },
+                  { text: 'Led a refactor of about 75 components into a token-based system with Splunk and Cisco themes.' },
+                  { text: 'Designed Splunk’s global navigation while managing the team.', link: 'navigation' }
+                ]
+              },
+              {
+                title: 'Principal Product Designer',
+                dates: '2020–2024',
+                items: [
+                  { text: 'Designed a shared AI assistant framework adopted across Splunk product teams.', link: 'ai-framework' },
+                  { text: 'Set the global navigation strategy with 10+ teams.' }
+                ]
+              }
+            ]
+          },
+          {
+            company: 'Ookla',
+            note: '2018–2020',
+            roles: [
+              {
+                title: 'Product Designer',
+                items: [
+                  { text: 'As the only product designer, introduced user testing and redesigned the enterprise suite.', link: 'speedtest-intelligence', linkText: 'Speedtest Intelligence' },
+                  { text: 'Modernized Downdetector.com, which was nominated for a 2020 Webby Award.', link: 'downdetector' }
+                ]
+              }
+            ]
+          },
+          {
+            company: 'Mosaik',
+            note: '2014–2018',
+            roles: [
+              {
+                title: 'UI/UX Designer',
+                items: [
+                  { text: 'Brought user testing into the Agile process.' },
+                  { text: 'Led design and front-end development for TowerSource and Map Elements, and the Sensorly rebrand.' }
+                ]
+              }
+            ]
+          },
+          {
+            company: 'ORAU',
+            note: '2011–2014',
+            roles: [
+              {
+                title: 'Graphic Designer, then Instructional Media Developer',
+                items: [
+                  { text: 'Designed two CDC mobile apps and an online NRC training course.' }
+                ]
+              }
+            ]
+          }
+        ],
         reads: [
           {img: '/static/images/read-manager.jpg', title: 'The Making of a Manager by Julie Zhuo'},
           {img: '/static/images/read-leaders-eat-last.jpg', title: 'Leaders Eat Last by Simon Sinek'},
@@ -422,6 +542,16 @@ $dk-accent: #7A6AEE;
       letter-spacing: -0.02em;
       text-align: left;
     }
+    p.hero-role {
+      margin: 4px 0 0;
+      padding: 0;
+      color: $dk-muted;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
     .hero-intro {
       margin: 0;
       padding: 8px 0;
@@ -478,6 +608,7 @@ $dk-accent: #7A6AEE;
     #start.hero .hero-main > :nth-child(1) { animation-delay: 0.05s; }
     #start.hero .hero-main > :nth-child(2) { animation-delay: 0.16s; }
     #start.hero .hero-main > :nth-child(3) { animation-delay: 0.27s; }
+    #start.hero .hero-main > :nth-child(4) { animation-delay: 0.38s; }
     #start.hero .hero-sphere {
       animation: hero-fade 1.6s ease 0.3s both;
     }
@@ -570,6 +701,136 @@ $dk-accent: #7A6AEE;
     .portfolio-section .portfolio-item,
     .portfolio-section .portfolio-item img {
       background-color: $dk-surface;
+    }
+  }
+
+  /* Tiles: image on top, company, title and one-line description below.
+     The hover overlay covers only the image. */
+  #portfolio .portfolio-section .portfolio-item {
+    max-height: none;
+    > a {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      text-decoration: none;
+    }
+  }
+  .tile-media {
+    position: relative;
+    overflow: hidden;
+  }
+  /* Case study images: a thinner border than the other tiles (1.25em, was 2.5em) */
+  #case-studies .tile-media img {
+    width: 100%;
+    max-height: none;
+    padding: 1.25em 1.25em 0;
+  }
+  .tile-caption {
+    padding: 4px 24px 24px;
+    text-align: left;
+    p.tile-company {
+      margin: 0 0 6px;
+      color: $dk-muted;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h4.tile-title {
+      margin: 0 0 6px;
+      color: $dk-text;
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      /* Same easing as the image zoom and overlay */
+      transition: color 0.5s ease-in-out;
+    }
+    p.tile-blurb {
+      margin: 0;
+      color: #9aa7b4; /* between $dk-text and $dk-muted */
+      font-size: 15px;
+      line-height: 22px;
+    }
+  }
+  .portfolio-item:hover .tile-title {
+    color: $dk-accent;
+  }
+
+  /* Experience: company on the left, roles on the right */
+  #experience {
+    padding: 46px 0 56px;
+    background-color: $dk-bg;
+    text-align: center;
+
+    h2 {
+      padding-top: 24px;
+    }
+    hr.experience-rule {
+      margin: 8px auto 0;
+    }
+    .experience-list {
+      max-width: 960px;
+      margin: 32px auto 0;
+      text-align: left;
+    }
+    .experience-company {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 32px;
+      padding: 28px 0;
+      border-top: 1px solid rgba(207, 214, 224, 0.12);
+      &:first-child {
+        border-top: 0;
+      }
+    }
+    .experience-org {
+      h3 {
+        margin: 0 0 4px;
+        padding: 0;
+        font-size: 21.6px;
+      }
+      p {
+        margin: 0;
+        padding: 0;
+        color: $dk-muted;
+        font-size: 14px;
+      }
+    }
+    .experience-role + .experience-role {
+      margin-top: 20px;
+    }
+    h4 {
+      margin: 0 0 8px;
+      color: #fff;
+      font-size: 17px;
+      font-weight: 600;
+      span {
+        color: $dk-muted;
+        font-weight: 400;
+      }
+    }
+    ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    li {
+      margin-bottom: 6px;
+      color: $dk-text;
+      font-size: 16px;
+      line-height: 24px;
+    }
+    ul.experience-education {
+      padding-left: 0;
+      list-style: none;
+      padding-top: 4px;
+    }
+    .experience-link {
+      color: #a89dff;
+      white-space: nowrap;
+      &:hover {
+        color: #fff;
+      }
     }
   }
 
@@ -685,6 +946,10 @@ $dk-accent: #7A6AEE;
     #about .about-photo {
       width: 180px;
       height: 180px;
+    }
+    #experience .experience-company {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
     }
     /* Painting and Photography stay side by side, just more compact */
     #other-works .other-cards {
