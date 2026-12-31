@@ -1,14 +1,104 @@
 // Public summaries of the password-protected case studies, shown at
 // /study/<route>. Each one links to the full study at /work/<slug>.
-//
-// Summaries that must stay out of the public git repo (pre-release work) go in
-// src/work/private/summaries.js (git-ignored), in the same shape, keyed by slug.
-// They are still published on the live site.
-const privateSummaries = Object.values(import.meta.glob('./work/private/summaries.js', { eager: true, import: 'default' }))[0] || {}
+// These are public, so keep pre-release detail out: no release versions or
+// dates, unreleased section names or screenshots.
 
 const OOKLA_NOTE = 'I have omitted and obfuscated business sensitive information in this case study. All information in this case study is my own and does not necessarily reflect the views of Ookla.'
 
 const summaries = {
+  navigation: {
+    slug: 'navigation',
+    route: '/study/navigation',
+    title: 'Splunk Unified Navigation',
+    company: 'Splunk',
+    description: 'Case study summary: Merissa Hermanson persuaded leadership to fund a full redesign instead of a lift and shift, then led Splunk\'s information architecture and navigation redesign for Cisco Cloud Control, backed by 8 research studies with 241 people.',
+    lede: 'Splunk had to move into Cisco Cloud Control\'s shared shell, and executives wanted a quick lift and shift of the existing navigation. I built a working prototype that showed leaders what that would cost users, which won the time for a full redesign. Then I led the redesign of Splunk\'s information architecture and navigation, backed by 8 research studies with 241 people, and aligned more than 10 teams around it.',
+    details: [
+      { label: 'Role', value: 'Lead product designer, the only designer on the project, while managing a senior design team' },
+      { label: 'Partners', value: 'Executive stakeholders, UX research, content design, product management, design system teams and other Splunk product teams' },
+      { label: 'Timeline', value: '10 months, with research from April to September 2026' }
+    ],
+    stats: [
+      { num: '8', label: 'research studies' },
+      { num: '241', label: 'research participants' },
+      { num: '110+', label: 'pages inventoried' },
+      { num: '10+', label: 'teams aligned' }
+    ],
+    sections: [
+      {
+        heading: 'The challenge',
+        bullets: [
+          { lead: 'A platform inside a platform.', text: 'Splunk already has global pages plus apps, and customers usually have 100 or more installed. Nesting it inside Cloud Control meant at least three levels of navigation.' },
+          { lead: 'Pressure to move fast.', text: 'Most Cisco products had one level of navigation and moved in quickly. Executives wanted Splunk to lift and shift its existing navigation the same way.' },
+          { lead: 'A skeptical audience.', text: 'The previous navigation update drew negative customer feedback, so the next change had to add clear value.' }
+        ]
+      },
+      {
+        heading: 'Changing leadership\'s mind',
+        bullets: [
+          { lead: 'Showed, didn\'t argue.', text: 'I vibe coded a working lift-and-shift prototype so leaders could try it themselves.' },
+          { lead: 'Made the cost visible.', text: 'Common tasks grew from 1 to 3 clicks to 3 to 5, and people lost track of which app they were in.' },
+          { lead: 'Won the time to do it right.', text: 'Leadership funded a full redesign of the navigation and information architecture.' }
+        ]
+      },
+      {
+        heading: 'Research behind every key decision',
+        paragraphs: [
+          'Four rounds from April to September 2026, each testing what the last one changed, with current, past and new users, admins and non-admins.'
+        ],
+        grid: [
+          { label: 'Round 1 · 48 people', title: 'Card sort', text: 'Does the structure match how people think?' },
+          { label: 'Round 2 · 64 people', title: 'Sessions and tree test', text: 'Double or nested navigation? Can people find things?' },
+          { label: 'Round 3 · 28 people', title: 'Usability and label tests', text: 'How should the navigation expand and collapse?' },
+          { label: 'Round 4 · 101 people', title: 'Validation', text: 'Does it all work together, and is it better than before?' }
+        ]
+      },
+      {
+        heading: 'Key design decisions',
+        bullets: [
+          { lead: 'A new information architecture.', text: 'More than 110 pages, piled under three overloaded menus, regrouped by how people work.' },
+          { lead: 'Double over nested navigation.', text: 'Research showed it keeps people oriented and takes fewer clicks.' },
+          { lead: 'Room for different work styles.', text: 'Collapse to icons to stay oriented, or hide the navigation for focused work.' },
+          { lead: 'Onboarding over renaming.', text: 'Where labels still confused people, onboarding explains them instead of forcing changes across many teams.' }
+        ]
+      },
+      {
+        heading: 'Leading across 10+ teams',
+        bullets: [
+          { lead: 'Brought teams in at the right time.', text: 'Once the direction was backed by research, but still open to change.' },
+          { lead: 'Turned feedback into evidence.', text: 'Input went straight into the design or into the next round of research.' },
+          { lead: 'Changed the shared component.', text: 'With the design system teams, I updated the shared navigation component, later adopted by every Cisco product in Cloud Control.' }
+        ]
+      },
+      {
+        heading: 'AI throughout the process',
+        bullets: [
+          { lead: 'Research analysis:', text: 'Codex and Dovetail.' },
+          { lead: 'Prototypes:', text: 'vibe coded, for testing and for persuading leadership.' },
+          { lead: 'Onboarding video:', text: 'produced with Claude and ElevenLabs from a live prototype, so updates meant re-recording, not re-editing.' }
+        ]
+      },
+      {
+        heading: 'Outcome',
+        stats: [
+          { num: '1–3', label: 'clicks for common tasks, not 3–5' },
+          { num: '10+', label: 'teams aligned' }
+        ],
+        bullets: [
+          { lead: 'A full redesign,', text: 'not a lift and shift.' },
+          { lead: 'More modern and more intuitive', text: 'than the previous version, according to customers in validation.' },
+          { lead: 'Adopted beyond Splunk:', text: 'every Cisco product in Cloud Control uses the shared component changes.' }
+        ]
+      },
+      {
+        heading: 'Designing while managing',
+        paragraphs: [
+          'I designed hands-on while managing four very senior designers, who mainly needed coaching, prioritization and the occasional escalation. The team comes first: when my own design work gets in the way of supporting them, I delegate it.'
+        ]
+      }
+    ]
+  },
+
   'speedtest-intelligence': {
     slug: 'speedtest-intelligence',
     route: '/study/speedtestIntelligence',
@@ -141,9 +231,7 @@ const summaries = {
         ]
       }
     ]
-  },
-
-  ...privateSummaries
+  }
 }
 
 export default summaries

@@ -95,8 +95,7 @@ import summaries from '../summaries'
 
 // Public summary of a password-protected case study (/work/...), so people and
 // AI tools that can't sign in still get the story. The text lives in
-// src/summaries.js, plus src/work/private/summaries.js for studies whose
-// summary must stay out of the public git repo.
+// src/summaries.js.
 export default {
   name: 'study-summary',
   components: { NavBar, MainFooter, ProjectNav },
