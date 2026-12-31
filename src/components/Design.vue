@@ -1,7 +1,7 @@
 <template>
   <div class="design-page page-dark" :id="post">
     <vue-headful
-      image="/static/images/home.png"
+      image="/static/images/og-home.jpg"
       :title="title + ' | Merissa Hermanson'"
     />
     <nav-bar dark />
@@ -12,6 +12,7 @@
             <p class="study-hero__eyebrow">Design<template v-if="company"> · {{ company }}</template></p>
             <h1>{{ title }}</h1>
             <div class="study-hero__lede" v-html="content"></div>
+            <p class="study-hero__note">Earlier work, from before I moved into design leadership.</p>
             <dl class="study-hero__details">
               <div>
                 <dt>Product</dt>

@@ -1,7 +1,7 @@
 <template>
   <div class="study-page page-dark study-text study-sti">
     <vue-headful
-      image="/static/images/home.png"
+      image="/static/images/og-home.jpg"
       title="Speedtest Intelligence Case Study | Merissa Hermanson"
     />
     <nav-bar dark />

@@ -1,7 +1,7 @@
 <template>
   <div class="study-page page-dark study-text study-dde">
     <vue-headful
-      image="/static/images/home.png"
+      image="/static/images/og-home.jpg"
       title="Downdetector Enterprise Case Study | Merissa Hermanson"
     />
     <nav-bar dark />

@@ -1,7 +1,7 @@
 <template>
   <div class="study-page page-dark study-text study-summary">
     <vue-headful
-      image="/static/images/home.png"
+      image="/static/images/og-home.jpg"
       :title="`${summary.title} Case Study Summary | Merissa Hermanson`"
       :description="summary.description"
     />

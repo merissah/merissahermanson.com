@@ -1,7 +1,7 @@
 <template>
   <div class="home home-dark">
     <vue-headful
-      image="/static/images/home.png"
+      image="/static/images/og-home.jpg"
       title="Merissa Hermanson | Design Leader"
       description="I’m a Senior Manager of Product Design with 16+ years of experience in enterprise software, AI experiences, and design systems. I lead and grow design teams that turn ambiguous customer problems into clear, scalable experiences."
     />
@@ -113,7 +113,7 @@
         <ul class="row">
           <template v-for="(read, i) in reads">
             <li class="col-md-3 col-sm-6 col-6" v-reveal:wipe="(i % 4) * 90">
-              <b-img-lazy fluid v-bind:src="read.img"/>
+              <b-img-lazy fluid v-bind:src="read.img" :alt="read.title"/>
             </li>
           </template>
         </ul>
@@ -165,18 +165,18 @@ import summaries from '../summaries'
         // (set in the styles below).
         tileOrder: { navigation: 1, 'speedtest-intelligence': 2, 'dd-enterprise': 4 },
         reads: [
-          {img: '/static/images/read-manager.jpg'},
-          {img: '/static/images/read-leaders-eat-last.jpg'},
-          {img: '/static/images/read-dare-to-lead.jpg'},
-          {img: '/static/images/read-multipliers.jpg'},
-          {img: '/static/images/read-learning-to-lead.jpg'},
-          {img: '/static/images/read-culture-code.jpg'},
-          {img: '/static/images/read-team-one.jpg'},
-          {img: '/static/images/read-100.jpg'},
-          {img: '/static/images/read-design.jpg'},
-          {img: '/static/images/read-think.jpg'},
-          {img: '/static/images/read-lean.jpg'},
-          {img: '/static/images/read-interviewing.jpg'}
+          {img: '/static/images/read-manager.jpg', title: 'The Making of a Manager by Julie Zhuo'},
+          {img: '/static/images/read-leaders-eat-last.jpg', title: 'Leaders Eat Last by Simon Sinek'},
+          {img: '/static/images/read-dare-to-lead.jpg', title: 'Dare to Lead by Brené Brown'},
+          {img: '/static/images/read-multipliers.jpg', title: 'Multipliers by Liz Wiseman'},
+          {img: '/static/images/read-learning-to-lead.jpg', title: 'Learning to Lead by Ron Williams'},
+          {img: '/static/images/read-culture-code.jpg', title: 'The Culture Code by Daniel Coyle'},
+          {img: '/static/images/read-team-one.jpg', title: 'The User Experience Team of One by Leah Buley'},
+          {img: '/static/images/read-100.jpg', title: '100 Things Every Designer Needs to Know About People by Susan M. Weinschenk'},
+          {img: '/static/images/read-design.jpg', title: 'The Design of Everyday Things by Don Norman'},
+          {img: '/static/images/read-think.jpg', title: "Don't Make Me Think, Revisited by Steve Krug"},
+          {img: '/static/images/read-lean.jpg', title: 'Lean UX by Jeff Gothelf and Josh Seiden'},
+          {img: '/static/images/read-interviewing.jpg', title: 'Interviewing Users by Steve Portigal'}
         ]
       }
     }

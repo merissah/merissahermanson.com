@@ -1,7 +1,7 @@
 <template>
   <div class="study-page page-dark study-text">
     <vue-headful
-      image="/static/images/home.png"
+      image="/static/images/og-home.jpg"
       title="Downdetector Case Study | Merissa Hermanson"
     />
     <nav-bar dark />
@@ -26,7 +26,7 @@
         <section class="port-section" id="challenge">
           <b-container>
             <h2>The challenge</h2>
-            <p>After acquiring Downdetector Ookla wanted to improve the look and feel of the website. The initial goals were to give it a more professional look as well as improve the overall user experience. One of the most valuable aspects of Downdetector was it’s SEO ranking. When users searched for ‘Is Comcast down’ Downdetector would usually be the top result. Whatever we decided to do to improve the website could not negatively impact the SEO and ideally we would find ways to improve it. Being a free service, Downdetector recieved revenue from ads. This was also something that could not be negatively impacted from the redesign.</p>
+            <p>After acquiring Downdetector Ookla wanted to improve the look and feel of the website. The initial goals were to give it a more professional look as well as improve the overall user experience. One of the most valuable aspects of Downdetector was its SEO ranking. When users searched for ‘Is Comcast down’ Downdetector would usually be the top result. Whatever we decided to do to improve the website could not negatively impact the SEO and ideally we would find ways to improve it. Being a free service, Downdetector received revenue from ads. This was also something that could not be negatively impacted from the redesign.</p>
             <ul>
               <li>Fully understand the business’s goals for the redesign</li>
               <li>Collect background information from the team about the product, what they felt the main issues were and why certain decisions were made.</li>
@@ -67,15 +67,15 @@
         <section class="port-section dark">
           <b-container>
             <h2>My role</h2>
-            <p>Starting in March 2019 I lead a redesign of the Downdetector website. I ran the various rounds of user interviews, and user testing, then used those insights throughout the process to inform my design. I worked very closely with the Project Manager, Software Engineers and the Branding Designer. Most decisions were made collectively by me and the Project Manager. </p>
+            <p>Starting in March 2019 I led a redesign of the Downdetector website. I ran the various rounds of user interviews, and user testing, then used those insights throughout the process to inform my design. I worked very closely with the Project Manager, Software Engineers and the Branding Designer. Most decisions were made collectively by me and the Project Manager. </p>
           </b-container>
         </section>
         <section class="port-section white no-shadow" id="kickoff">
           <b-container>
             <h2>Kickoff</h2>
             <p>First impression of the site was that it indeed lacked a professional look and feel. The logo took up a lot of vertical space and wasn’t in the traditional location users are used to. The home page didn’t give much of a description as to what the site was. Did users use the tiles to navigate to the status pages or did they search? The status pages were very busy. It was difficult to know where to look first. How easily were users able to figure out if there was a problem or not? What exactly did the graph represent? Was everything on the page really necessary? Other sections of the website like Companies or Problems seemed redundant, were they actually useful?</p>
-            <p>Meeting with the original team helped answer a lot of questions I had after going through the website. Many of the redundant pages, choice of copy, or seemingly unneeded elements were there for SEO purposes. The website was built with Bootstrap by a developer and there wasn’t much time or attention put into design and branding. Their focus for improvement was focused on improving SEO, add revenue, and improving development infrastructure. </p>
-            <p>Before working on any solutions it was important to fully understand what I was working with. I created a sitemap of the current website to keep track of the current information architecture and keep everyone on the same page</p>
+            <p>Meeting with the original team helped answer a lot of questions I had after going through the website. Many of the redundant pages, choice of copy, or seemingly unneeded elements were there for SEO purposes. The website was built with Bootstrap by a developer and there wasn’t much time or attention put into design and branding. Their focus for improvement was focused on improving SEO, ad revenue, and improving development infrastructure. </p>
+            <p>Before working on any solutions it was important to fully understand what I was working with. I created a sitemap of the current website to keep track of the current information architecture and keep everyone on the same page.</p>
             <h5>Original site user flow</h5>
             <b-img-lazy fluid src="/static/images/dd-flow1.svg" alt="Original website user flow"/>
           </b-container>
@@ -99,7 +99,7 @@
             <small>Left: Status page during a current problem. Right: report a problem modal.</small>
             <h3>Telemetry</h3>
             <p>Google Analytics revealed that only about 10% of users even saw the home page. Users would organically search directly to the status pages with phrases like ‘Is Comcast down’, ‘Is Facebook down’. Most of the site’s traffic came from mobile devices, yet the previous focus had been on desktop and mobile had been mostly an afterthought.</p>
-            <p>Heat Maps helped verify at scale some of the same trends I learned through user testing. On the status pages the report a problem button had the most amount of clicks, followed by the map and then the graph. On the homepage Downdetector actually did a really great job of putting the top problem companies at the top.</p>
+            <p>Heat Maps helped verify at scale some of the same trends I learned through user testing. On the status pages the report a problem button had the most clicks, followed by the map and then the graph. On the homepage Downdetector actually did a really great job of putting the top problem companies at the top.</p>
           </b-container>
         </section>
         <section class="port-section white">
@@ -196,7 +196,7 @@
               </li>
               <li>
                 <h5>Improving clarity</h5>
-                <p>Visual hierarchy, spacing, sizing, and typography were improved to draw the users eye to the most important information first. A descriptive title and subtitle were added to the home page to clarify what the site was and how it could benefit them. Messaging was added to the graph baseline, and other various graphs to better explain what they were. Problems, possible problems, and no problems labeling was made larger and more prominent. The graphs were also color coordinated to further communicate to users if their service was having problems or not.</p>
+                <p>Visual hierarchy, spacing, sizing, and typography were improved to draw the user’s eye to the most important information first. A descriptive title and subtitle were added to the home page to clarify what the site was and how it could benefit them. Messaging was added to the graph baseline, and other various graphs to better explain what they were. Problems, possible problems, and no problems labeling was made larger and more prominent. The graphs were also color coordinated to further communicate to users if their service was having problems or not.</p>
               </li>
               <li>
                 <h5>Improve mobile experience</h5>
