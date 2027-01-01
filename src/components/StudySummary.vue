@@ -128,26 +128,7 @@ export default {
   &.page-dark.study-text .study-hero + .port-section h2 {
     padding-top: 48px;
   }
-  // "Read the full case study": filled violet with a lock, the page's main action
-  .btn-filled {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    &,
-    &.btn-primary {
-      background-color: #7a6aee;
-      border-color: #7a6aee;
-      color: #fff;
-    }
-    &.btn-primary:hover,
-    &.btn-primary:focus,
-    &.btn-primary:active,
-    &.btn-primary:not(:disabled):not(.disabled):active {
-      background-color: #6552e6;
-      border-color: #6552e6;
-      color: #fff;
-    }
-  }
+  // "Read the full case study" uses .btn-filled (main.scss) plus this lock
   // Lock drawn in CSS, the same shape as the home page tiles used
   .btn-lock {
     position: relative;

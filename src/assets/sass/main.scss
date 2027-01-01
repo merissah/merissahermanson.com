@@ -1948,4 +1948,21 @@ $dk-accent: #7A6AEE;
       box-shadow: 0 0 0 3px rgba(122, 106, 238, 0.4);
     }
   }
+  // Filled (.btn-filled with .btn-primary): solid violet for a page's main action
+  .btn-primary.btn-filled {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: $dk-accent;
+    border-color: $dk-accent;
+    color: #fff;
+    &:hover,
+    &:focus,
+    &:active,
+    &:not(:disabled):not(.disabled):active {
+      background-color: #6552e6;
+      border-color: #6552e6;
+      color: #fff;
+    }
+  }
 }

@@ -16,7 +16,7 @@
           <p class="hero-role">Senior Manager, Product Design</p>
           <p class="hero-intro">Product design leader with 16+ years shaping complex enterprise software, AI experiences, and design systems. Combines hands-on design expertise with strategic leadership to build strong teams, align stakeholders, and turn ambiguous customer and business problems into cohesive product strategies and scalable experiences.</p>
           <div class="hero-actions">
-            <router-link class="btn btn-primary" to="/leadership">How I lead</router-link>
+            <router-link class="btn btn-primary btn-filled" to="/leadership">How I lead</router-link>
             <a class="btn btn-secondary" href="/#about" @click.prevent="scrollTo('#about')">See my profile</a>
           </div>
         </div>
