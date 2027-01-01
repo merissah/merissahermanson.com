@@ -113,7 +113,7 @@ const summaries = {
     ],
     stats: [
       { num: '5+', label: 'AI assistants' },
-      { num: '6', label: 'product areas' },
+      { num: '5', label: 'product areas' },
       { num: '20+', label: 'patterns documented' },
       { num: '5', label: 'product designers aligned' }
     ],

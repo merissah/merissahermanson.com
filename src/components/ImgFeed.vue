@@ -3,11 +3,14 @@
     <b-col sm="6" v-for="(image, i) in images" :key="image.id" class="portfolio-item" :class="art" v-reveal:wipe="reveal ? (i % 2) * 90 : false">
       <router-link v-on:click.native="scrollToTop" v-if="!art" :to="`${imgCategory}/${image.id}`">
         <div class="tile-media">
-          <b-img fluid :src="image.src" :alt="image.title"/>
-          <div class="info">
+          <!-- With a caption, the caption names the tile; the image and hover overlay
+               stay out of the page text (the overlay title is drawn by CSS from data-text) -->
+          <b-img fluid :src="image.src" :alt="captions && caption(image) ? '' : image.title"/>
+          <div class="info" :aria-hidden="captions && caption(image) ? 'true' : null">
             <div class="info-content-wrap">
               <div class="info-content">
-                <h3>{{ image.title }}</h3>
+                <h3 v-if="captions && caption(image)" :data-text="image.title"></h3>
+                <h3 v-else>{{ image.title }}</h3>
               </div>
             </div>
           </div>

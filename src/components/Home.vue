@@ -80,20 +80,23 @@
                 <b-col sm="6" v-for="study in lockedStudies" :key="study.slug" class="portfolio-item" :style="{ order: tileOrder[study.slug] }" v-reveal:wipe="((tileOrder[study.slug] - 1) % 2) * 90">
                   <component :is="tileLink(study.slug).tag" v-bind="tileLink(study.slug).props">
                     <div class="tile-media">
-                      <b-img v-if="study.thumb" fluid :src="study.thumb" :alt="study.title" />
+                      <!-- The caption below names the tile, so the image, placeholder and hover
+                           overlay stay out of the page text (labels drawn by CSS from data-text)
+                           and AI tools and screen readers read the title once -->
+                      <b-img v-if="study.thumb" fluid :src="study.thumb" alt="" />
                       <template v-else>
                         <!-- Empty image the shape of the other thumbnails, so this tile sizes like them -->
                         <b-img fluid :src="blankThumb" alt="" />
-                        <div class="coming-soon">
-                          <h4>Coming soon</h4>
+                        <div class="coming-soon" aria-hidden="true">
+                          <h4 data-text="Coming soon"></h4>
                         </div>
                       </template>
                       <span class="lock-badge"><span class="lock-icon" aria-hidden="true"></span>Password</span>
-                      <div class="info">
+                      <div class="info" aria-hidden="true">
                         <div class="info-content-wrap">
                           <div class="info-content">
-                            <h3>{{ study.title }}</h3>
-                            <p>{{ signedIn || !summaries[study.slug] ? 'Read the case study' : 'Read the summary' }}</p>
+                            <h3 :data-text="study.title"></h3>
+                            <p :data-text="signedIn || !summaries[study.slug] ? 'Read the case study' : 'Read the summary'"></p>
                           </div>
                         </div>
                       </div>
@@ -629,12 +632,13 @@ $dk-accent: #7A6AEE;
       margin: 8px auto 0;
     }
 
-    /* Photo beside the story; stacks on small screens */
+    /* Photo centered under the title, story below it */
     .about-intro {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 48px;
-      max-width: 960px;
+      gap: 32px;
+      max-width: 1110px;
       margin: 32px auto 0;
       text-align: left;
     }
@@ -647,6 +651,20 @@ $dk-accent: #7A6AEE;
       border-radius: 50%;
       object-fit: cover;
     }
+    .about-story {
+      width: 100%;
+    }
+    /* Laptop and up: photo back beside the story, still spanning the habits' width */
+    @media (min-width: 992px) {
+      .about-intro {
+        flex-direction: row;
+        gap: 48px;
+      }
+      .about-story {
+        width: auto;
+        flex: 1 1 auto;
+      }
+    }
     .about-story p {
       padding: 0;
       margin: 0 0 16px;
@@ -654,11 +672,11 @@ $dk-accent: #7A6AEE;
         margin-bottom: 0;
       }
     }
-    /* Habits share the intro's width, left aligned */
+    /* Habits use the full container width, so each column fits more text */
     .about-more {
-      max-width: 960px;
+      max-width: 1110px;
       margin: 0 auto;
-      text-align: left;
+      text-align: center;
     }
     a.about-link {
       display: inline-block;
@@ -673,9 +691,13 @@ $dk-accent: #7A6AEE;
       margin: 0;
     }
 
-    /* Icon beside each habit's title, centered on it */
+    /* Each habit centered in its column: icon above the title and text */
+    .title {
+      text-align: center;
+    }
     .about-habit {
       display: flex;
+      flex-direction: column;
       align-items: center;
       gap: 12px;
       padding: 24px 0 8px;
@@ -690,7 +712,8 @@ $dk-accent: #7A6AEE;
     h3 {
       margin: 0;
       padding: 0;
-      font-size: 21.6px;
+      font-size: 18px;
+      line-height: 26px;
     }
     p {
       padding: 0 0 40px;
@@ -715,6 +738,25 @@ $dk-accent: #7A6AEE;
 
   /* Tiles: image on top, company, title and one-line description below.
      The hover overlay covers only the image. */
+  /* Two tiles fill the row edge to edge, so they line up with the About text above */
+  @media (min-width: 576px) {
+    #portfolio .portfolio-section.align-items-stretch {
+      justify-content: space-between;
+    }
+    #portfolio .portfolio-section .portfolio-item {
+      flex: 0 0 calc(50% - 11px);
+      max-width: calc(50% - 11px);
+      margin: 0 0 22px;
+    }
+  }
+  /* Below 992px the tile row runs 15px past the text on each side; pull it in to match */
+  @media (min-width: 576px) and (max-width: 991px) {
+    #portfolio .portfolio-section.align-items-stretch {
+      margin-right: 0;
+      margin-left: 0;
+      padding: 0 15px;
+    }
+  }
   #portfolio .portfolio-section .portfolio-item {
     max-height: none;
     > a {
@@ -727,6 +769,19 @@ $dk-accent: #7A6AEE;
   .tile-media {
     position: relative;
     overflow: hidden;
+  }
+  /* Overlay and placeholder labels drawn from data-text, so they aren't page text */
+  .tile-media [data-text]::before {
+    content: attr(data-text);
+  }
+  /* Earlier design work: every image box shares one shape (most of these images are
+     536x429), so captions start at the same height even when an image is a different shape.
+     Odd-shaped images fit inside the box, sitting on the caption. */
+  #web .tile-media img {
+    width: 100%;
+    aspect-ratio: 536 / 429;
+    object-fit: contain;
+    object-position: center bottom;
   }
   /* Case study images: a thinner border than the other tiles (1.25em, was 2.5em) */
   #case-studies .tile-media img {
