@@ -83,7 +83,7 @@
                       <!-- The caption below names the tile, so the image, placeholder and hover
                            overlay stay out of the page text (labels drawn by CSS from data-text)
                            and AI tools and screen readers read the title once -->
-                      <b-img v-if="study.thumb" fluid :src="study.thumb" alt="" />
+                      <b-img v-if="tileThumb(study)" fluid :src="tileThumb(study)" alt="" @error="$set(failedThumbs, study.slug, true)" />
                       <template v-else>
                         <!-- Empty image the shape of the other thumbnails, so this tile sizes like them -->
                         <b-img fluid :src="blankThumb" alt="" />
@@ -91,7 +91,8 @@
                           <h4 data-text="Coming soon"></h4>
                         </div>
                       </template>
-                      <span class="lock-badge"><span class="lock-icon" aria-hidden="true"></span>Password</span>
+                      <!-- Signed out, the tile opens the public summary; signed in, the full study -->
+                      <span v-if="!signedIn && summaries[study.slug]" class="lock-badge" data-tooltip="The full case study is password protected. Email me for the password.">Summary only</span>
                       <div class="info" aria-hidden="true">
                         <div class="info-content-wrap">
                           <div class="info-content">
@@ -222,6 +223,12 @@ import projects from '../projects'
         if (this.signedIn || !summaries[slug]) return { tag: 'a', props: { href: `/work/${slug}` } }
         return { tag: 'router-link', props: { to: summaries[slug].route } }
       },
+      // Tile image: a private one for signed-in visitors, else the public one (or none)
+      tileThumb (study) {
+        // A stale sign-in hint makes the private image fail; fall back to "Coming soon"
+        if (this.signedIn && study.privateThumb && !this.failedThumbs[study.slug]) return study.privateThumb
+        return study.thumb
+      },
       // Caption details for a tile, from the shared project list
       project (id) {
         return projects.find(p => p.id === id)
@@ -243,8 +250,11 @@ import projects from '../projects'
         summaries,
         // Set after mounting: pre-rendered pages are built signed out
         signedIn: false,
+        failedThumbs: {},
         lockedStudies: [
-          { slug: 'navigation', title: 'Splunk Unified Navigation', thumb: '' },
+          // privateThumb: shown only to visitors signed in to /work/; the image sits behind the
+          // login and stays out of the public repo until the design launches
+          { slug: 'navigation', title: 'Splunk Unified Navigation', thumb: '', privateThumb: '/work/private/images/case-studies-nav.png' },
           { slug: 'ai-framework', title: 'Splunk AI Assistant Framework', thumb: '/static/images/case-studies-ai.png' },
           // Downdetector Enterprise is left off the home page
           ...studies.filter(s => s.slug !== 'dd-enterprise')
@@ -351,7 +361,6 @@ import projects from '../projects'
   z-index: 2;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
   padding: 4px 10px;
   border-radius: 999px;
   background: rgba(13, 24, 32, 0.8);
@@ -359,27 +368,35 @@ import projects from '../projects'
   font-family: 'JetBrains Mono', monospace;
   font-size: 12px;
   letter-spacing: 0.02em;
-}
-.lock-icon {
-  position: relative;
-  width: 10px;
-  height: 8px;
-  margin-top: 4px;
-  border-radius: 2px;
-  background: currentColor;
-  &::before {
-    content: '';
+  cursor: help;
+  /* Tooltip on hover, drawn from data-tooltip */
+  &::after {
+    content: attr(data-tooltip);
     position: absolute;
-    left: 2px;
-    top: -5px;
-    width: 6px;
-    height: 7px;
-    border: 1.5px solid currentColor;
-    border-bottom: 0;
-    border-radius: 3px 3px 0 0;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 230px;
+    padding: 8px 12px;
+    border: 1px solid rgba(207, 214, 224, 0.2);
+    border-radius: 6px;
+    background: #0d1820;
+    color: #cfd6e0;
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: 13px;
+    line-height: 18px;
+    letter-spacing: 0;
+    text-align: left;
+    white-space: normal;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+    pointer-events: none;
+  }
+  &:hover::after {
+    opacity: 1;
+    transform: none;
   }
 }
-
 /* Splunk study tiles: text in place of a thumbnail */
 .coming-soon {
   position: absolute;
@@ -1035,6 +1052,52 @@ $dk-accent: #7A6AEE;
         width: 56px;
         height: 56px;
       }
+    }
+  }
+}
+
+/* Every section uses the hero's margins: 48px sides (24px below 992px),
+   content up to 1344px wide, so edges line up all the way down the page */
+#app .home-dark {
+  .container {
+    max-width: 1440px;
+    padding-right: 48px;
+    padding-left: 48px;
+  }
+  #other-works .other-cards {
+    max-width: 1440px;
+    padding: 0 48px;
+    a {
+      flex: 1 1 0;
+    }
+  }
+  /* No narrower caps inside the sections */
+  .portfolio-section,
+  #about .about-intro,
+  #about .about-more,
+  #experience .experience-list {
+    max-width: none;
+  }
+  /* Wide screens: the 4 tiles in each section sit in one row */
+  @media (min-width: 1400px) {
+    #portfolio .portfolio-section.align-items-stretch {
+      justify-content: flex-start;
+      gap: 0 22px;
+    }
+    #portfolio .portfolio-section .portfolio-item {
+      flex: 0 0 calc((100% - 66px) / 4);
+      max-width: calc((100% - 66px) / 4);
+    }
+  }
+}
+@media screen and (max-width: 991px) {
+  #app .home-dark {
+    .container {
+      padding-right: 24px;
+      padding-left: 24px;
+    }
+    #other-works .other-cards {
+      padding: 0 24px;
     }
   }
 }

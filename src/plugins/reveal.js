@@ -53,7 +53,8 @@ export default {
       : null
 
     // this.$revealAll('h2, p, img') in a page's mounted/updated hook gives
-    // every match the plain fade-up, staggered within each row. Safe to call
+    // every match the plain fade-up (paragraphs and list items just fade),
+    // staggered within each row. Safe to call
     // again after content loads: elements already set up are skipped.
     Vue.prototype.$revealAll = function (selector) {
       if (!io || !this.$el || !this.$el.querySelectorAll) return
@@ -64,7 +65,10 @@ export default {
         const n = counts.get(group) || 0
         counts.set(group, n + 1)
         el.classList.add('rv')
-        el.style.setProperty('--rv-delay', (n % 4) * 90 + 'ms')
+        // Body text only fades: dozens of lines each sliding up on their own reads as jitter
+        if (el.matches('p, li')) el.classList.add('rv-fade')
+        // Stagger in order and stop at the fourth, so a later item never starts before an earlier one
+        el.style.setProperty('--rv-delay', Math.min(n, 3) * 90 + 'ms')
         io.observe(el)
       })
     }

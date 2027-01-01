@@ -16,7 +16,7 @@
               final screens, is password protected.
             </p>
             <div class="study-summary__actions">
-              <a class="btn btn-primary" :href="`/work/${summary.slug}`">Read the full case study</a>
+              <a class="btn btn-primary btn-filled" :href="`/work/${summary.slug}`"><span class="btn-lock" aria-hidden="true"></span>Read the full case study</a>
               <a class="btn btn-secondary" href="mailto:merissa.hermanson@gmail.com">Email me for the password</a>
             </div>
           </div>
@@ -74,7 +74,7 @@
             If you'd like the password, email me.
           </p>
           <div class="study-summary__actions">
-            <a class="btn btn-primary" :href="`/work/${summary.slug}`">Read the full case study</a>
+            <a class="btn btn-primary btn-filled" :href="`/work/${summary.slug}`"><span class="btn-lock" aria-hidden="true"></span>Read the full case study</a>
             <a class="btn btn-secondary" href="mailto:merissa.hermanson@gmail.com">Email me for the password</a>
           </div>
         </b-container>
@@ -127,6 +127,47 @@ export default {
   }
   &.page-dark.study-text .study-hero + .port-section h2 {
     padding-top: 48px;
+  }
+  // "Read the full case study": filled violet with a lock, the page's main action
+  .btn-filled {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    &,
+    &.btn-primary {
+      background-color: #7a6aee;
+      border-color: #7a6aee;
+      color: #fff;
+    }
+    &.btn-primary:hover,
+    &.btn-primary:focus,
+    &.btn-primary:active,
+    &.btn-primary:not(:disabled):not(.disabled):active {
+      background-color: #6552e6;
+      border-color: #6552e6;
+      color: #fff;
+    }
+  }
+  // Lock drawn in CSS, the same shape as the home page tiles used
+  .btn-lock {
+    position: relative;
+    flex: none;
+    width: 10px;
+    height: 8px;
+    margin-top: 4px;
+    border-radius: 2px;
+    background: currentColor;
+    &::before {
+      content: '';
+      position: absolute;
+      left: 2px;
+      top: -5px;
+      width: 6px;
+      height: 7px;
+      border: 1.5px solid currentColor;
+      border-bottom: 0;
+      border-radius: 3px 3px 0 0;
+    }
   }
   // Between the previous / next links and the title
   .study-summary__notice {
