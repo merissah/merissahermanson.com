@@ -1,0 +1,7 @@
+<svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Feedback: two speech bubbles. Same style as about-*.svg. -->
+  <path d="M12 22C12 17.6 15.6 14 20 14H58C62.4 14 66 17.6 66 22V46C66 50.4 62.4 54 58 54H32L18 66V54C14.7 54 12 51.3 12 48V22Z" fill="#7A6AEE"/>
+  <rect x="22" y="26" width="34" height="6" rx="3" fill="#0d1820"/>
+  <rect x="22" y="38" width="22" height="6" rx="3" fill="#0d1820"/>
+  <path d="M72 34H80C84.4 34 88 37.6 88 42V66C88 69.3 85.3 72 82 72V84L68 72H48C43.6 72 40 68.4 40 64V60H58C65.7 60 72 53.7 72 46V34Z" fill="#7A6AEE"/>
+</svg>

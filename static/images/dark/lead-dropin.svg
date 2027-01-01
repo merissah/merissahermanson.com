@@ -1,0 +1,7 @@
+<svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Weekly drop-in: a coffee cup. Same style as about-*.svg. -->
+  <path d="M30 10C26 16 34 20 30 26M44 10C40 16 48 20 44 26M58 10C54 16 62 20 58 26" stroke="#7A6AEE" stroke-width="5" stroke-linecap="round"/>
+  <path d="M14 34H74V62C74 74.2 64.2 84 52 84H36C23.8 84 14 74.2 14 62V34Z" fill="#7A6AEE"/>
+  <path d="M74 40H80C85.5 40 90 44.5 90 50C90 55.5 85.5 60 80 60H74" stroke="#7A6AEE" stroke-width="7"/>
+  <rect x="10" y="86" width="68" height="6" rx="3" fill="#7A6AEE"/>
+</svg>

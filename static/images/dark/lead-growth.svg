@@ -1,0 +1,8 @@
+<svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Growth: rising bars with an arrow. Same style as about-*.svg. -->
+  <rect x="14" y="60" width="16" height="24" rx="3" fill="#7A6AEE"/>
+  <rect x="38" y="46" width="16" height="38" rx="3" fill="#7A6AEE"/>
+  <rect x="62" y="32" width="16" height="52" rx="3" fill="#7A6AEE"/>
+  <path d="M16 44L40 26L52 34L78 14" stroke="#7A6AEE" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M64 12H80V28" stroke="#7A6AEE" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

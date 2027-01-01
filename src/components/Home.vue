@@ -16,7 +16,8 @@
           <p class="hero-role">Senior Manager, Product Design</p>
           <p class="hero-intro">Product design leader with 16+ years shaping complex enterprise software, AI experiences, and design systems. Combines hands-on design expertise with strategic leadership to build strong teams, align stakeholders, and turn ambiguous customer and business problems into cohesive product strategies and scalable experiences.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="/#about" @click.prevent="scrollTo('#about')">See my profile</a>
+            <router-link class="btn btn-primary" to="/leadership">How I lead</router-link>
+            <a class="btn btn-secondary" href="/#about" @click.prevent="scrollTo('#about')">See my profile</a>
           </div>
         </div>
       </div>
@@ -41,7 +42,7 @@
                 <img class="about-icon" src="/static/images/dark/about-leadership.svg" alt="" width="40" height="40" />
                 <h3>People first</h3>
               </div>
-              <p>Great work comes from teams with trust and room to grow.</p>
+              <p>Great work comes from teams with trust and room to grow. <router-link class="about-link" to="/leadership">How I lead</router-link></p>
             </div>
           </b-col>
           <b-col md="4" v-reveal="90">
@@ -182,7 +183,7 @@
     <section id="contact">
       <div class="container">
         <h2 v-reveal>Contact</h2>
-        <p v-reveal="90">Whether you're growing a design team or want to talk about design leadership, I'd be glad to connect.</p>
+        <p v-reveal="90">Whether you're growing a design team or want to talk about <router-link class="contact-link" to="/leadership">design leadership</router-link>, I'd be glad to connect.</p>
         <div class="contact-actions" v-reveal="180">
           <a class="btn btn-primary" href="https://www.linkedin.com/in/merissa-hermanson-8758588b/" target="_blank" rel="noopener">Connect on LinkedIn</a>
           <a class="btn btn-secondary" href="mailto:merissa.hermanson@gmail.com">Email me</a>
@@ -659,6 +660,14 @@ $dk-accent: #7A6AEE;
       margin: 0 auto;
       text-align: left;
     }
+    a.about-link {
+      display: inline-block;
+      color: #b7adff;
+      text-decoration: underline;
+      &::after {
+        content: " \2192";
+      }
+    }
     p.about-lead {
       padding: 56px 0 0;
       margin: 0;
@@ -901,6 +910,10 @@ $dk-accent: #7A6AEE;
   /* Contact */
   #contact {
     background-color: $dk-bg;
+    a.contact-link {
+      color: #b7adff;
+      text-decoration: underline;
+    }
   }
 }
 

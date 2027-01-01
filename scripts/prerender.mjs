@@ -35,6 +35,7 @@ const PAGES = [
     // Same text as index.html's own description.
     description: 'Senior Manager of Product Design with 16+ years of experience in enterprise software, AI experiences, and design systems. I lead and grow design teams that turn ambiguous customer problems into clear, scalable experiences.'
   },
+  { path: '/leadership' },
   { path: '/study/downDetector' },
   // Public summaries of the password-protected studies (src/summaries.js)
   { path: '/study/navigation' },
